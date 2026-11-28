@@ -32,4 +32,4 @@ First public release.
 - All customisation is an appended override sheet driven by `html[data-islands-theme]`, `body[data-islands-glass]` and `body[data-islands-palette]` (last-wins).
 - `package.json` `name`, the `cordis.patch.yml` row name and the `__ModuleLoader__.load({ id })` call in `client.js` are the same string — the client module will not register if they diverge.
 
-[1.0.0]: https://github.com/YG/glass-cards-ui/releases/tag/v1.0.0
+[1.0.0]: https://github.com/donghuaxia/glass-cards-ui/releases/tag/v1.0.0

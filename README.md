@@ -29,19 +29,19 @@ DSH 桌面端 → **Plugins → Add plugin**，选择本仓库目录。
 ### 从 GitHub
 
 ```bash
-dsh plugin --profile desktop add github:YG/glass-cards-ui
+dsh plugin --profile desktop add github:donghuaxia/glass-cards-ui
 ```
 
 ### 从预构建包
 
-下载 [最新 Release](https://github.com/YG/glass-cards-ui/releases/latest/download/glass-cards-ui.tgz) 里的 `glass-cards-ui.tgz`，解压后按「从本地目录」装。
+下载 [最新 Release](https://github.com/donghuaxia/glass-cards-ui/releases/latest/download/glass-cards-ui.tgz) 里的 `glass-cards-ui.tgz`，解压后按「从本地目录」装。
 
 装完刷新（`Ctrl+R` / `⌘R`）。皮肤默认启用，在 **设置 → Glass Cards UI** 里可以随时关掉恢复原生外观。
 
 ### 从源码装
 
 ```bash
-git clone https://github.com/YG/glass-cards-ui.git
+git clone https://github.com/donghuaxia/glass-cards-ui.git
 cd glass-cards-ui
 dsh plugin --profile desktop add .
 ```
@@ -107,4 +107,4 @@ docs/              ← 宿主契约文档
 
 ## 许可
 
-[MIT](LICENSE) © YG
+[MIT](LICENSE) © donghuaxia

@@ -6,16 +6,16 @@
   "type": "module",
   "license": "MIT",
   "author": {
-    "name": "YG",
-    "url": "https://github.com/YG"
+    "name": "donghuaxia",
+    "url": "https://github.com/donghuaxia"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YG/glass-cards-ui.git"
+    "url": "git+https://github.com/donghuaxia/glass-cards-ui.git"
   },
-  "homepage": "https://github.com/YG/glass-cards-ui#readme",
+  "homepage": "https://github.com/donghuaxia/glass-cards-ui#readme",
   "bugs": {
-    "url": "https://github.com/YG/glass-cards-ui/issues"
+    "url": "https://github.com/donghuaxia/glass-cards-ui/issues"
   },
   "keywords": [
     "deepseek",

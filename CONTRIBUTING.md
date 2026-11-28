@@ -11,7 +11,7 @@ Thanks for wanting to help. This is a small, single-file skin, so the process is
 ## Local development
 
 ```bash
-git clone https://github.com/YG/glass-cards-ui.git
+git clone https://github.com/donghuaxia/glass-cards-ui.git
 cd glass-cards-ui
 ```
 

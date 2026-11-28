@@ -29,19 +29,19 @@ DSH desktop → **Plugins → Add plugin** → pick this directory.
 From GitHub:
 
 ```bash
-dsh plugin --profile desktop add github:YG/glass-cards-ui
+dsh plugin --profile desktop add github:donghuaxia/glass-cards-ui
 ```
 
 From the prebuilt archive:
 
-Download `glass-cards-ui.tgz` from the [latest release](https://github.com/YG/glass-cards-ui/releases/latest/download/glass-cards-ui.tgz), unpack it, then install it as a local folder.
+Download `glass-cards-ui.tgz` from the [latest release](https://github.com/donghuaxia/glass-cards-ui/releases/latest/download/glass-cards-ui.tgz), unpack it, then install it as a local folder.
 
 Refresh afterwards (`Ctrl+R` / `⌘R`). The skin is enabled by default; turn it off at **Settings → Glass Cards UI**.
 
 From source:
 
 ```bash
-git clone https://github.com/YG/glass-cards-ui.git
+git clone https://github.com/donghuaxia/glass-cards-ui.git
 cd glass-cards-ui
 dsh plugin --profile desktop add .
 ```
@@ -107,4 +107,4 @@ docs/              ← host contract notes
 
 ## License
 
-[MIT](LICENSE) © YG
+[MIT](LICENSE) © donghuaxia
