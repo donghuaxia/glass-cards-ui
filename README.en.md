@@ -4,6 +4,26 @@
 
 ---
 
+## What it looks like
+
+**Light · island layout** — three columns floating on the canvas. The persistent rail, the bottom workbench and the right starter page are separate islands.
+
+![Light mode](assets/screenshot-light.png)
+
+**Floating control popover** — click the rail button near the middle to switch theme, material, palette and accent in one place.
+
+![Floating control popover](assets/screenshot-panel.png)
+
+**Dark · glass material** — frosted translucent panels with backdrop blur and an accent-tinted ambient glow.
+
+![Dark mode](assets/screenshot-dark.png)
+
+**Settings page** — master switch, theme, card material, global palette, accent, model-selector override, smooth caret.
+
+![Settings page](assets/screenshot-settings.png)
+
+---
+
 ## Features
 
 | | Feature | Details |
