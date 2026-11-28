@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Glass Cards UI",
-    "description": "Glass-glazed card interface skin with an independent light/dark/auto theme switch and full gradient palettes: rounded panels, a persistent rail, and an islanded workspace list."
+    "description": "A floating-island glass-card skin: frosted or solid panels, 13 gradient palettes, and a light/dark switch kept in sync with the host appearance setting."
   }
 }
