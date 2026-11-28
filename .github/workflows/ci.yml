@@ -42,3 +42,25 @@ jobs:
           if (missing.length) { console.error('missing:', missing); process.exit(1); }
           console.log('all declared files present');
           "
+
+      # The client module only registers when these three strings are identical:
+      # package.json `name`, the cordis.patch.yml row `name`, and the id passed
+      # to `__ModuleLoader__.load({ id })` in client.js. A single character of
+      # drift makes the skin silently not load.
+      - name: Verify the three package identities match
+        run: |
+          node -e "
+          const fs = require('fs');
+          const pkg = JSON.parse(fs.readFileSync('package.json','utf8')).name;
+          const patch = fs.readFileSync('cordis.patch.yml','utf8');
+          const row = /^\s*name:\s*'([^']+)'\s*$/m.exec(patch);
+          const client = fs.readFileSync('client.js','utf8');
+          const mod = /__ModuleLoader__\.load\(\{\s*\n\s*id:\s*'([^']+)'/.exec(client);
+          const got = { pkg, row: row && row[1], mod: mod && mod[1] };
+          console.log(got);
+          if (!got.row || !got.mod || got.row !== pkg || got.mod !== pkg) {
+            console.error('package.json name, cordis.patch.yml row name and __ModuleLoader__ id must be identical');
+            process.exit(1);
+          }
+          console.log('identities match:', pkg);
+          "
