@@ -3,6 +3,12 @@
 All notable changes to Glass Cards UI (`Glass-Cards-UI`) are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] — 2026-11-28
+
+### Added
+
+- Four real interface screenshots (`assets/screenshot-light.png`, `screenshot-panel.png`, `screenshot-dark.png`, `screenshot-settings.png`) wired into both READMEs and into `screenshots.json`, so the market list and the repository front page show what the skin actually looks like.
+
 ## [1.0.0] — 2026-11-28
 
 First public release.
@@ -32,4 +38,5 @@ First public release.
 - All customisation is an appended override sheet driven by `html[data-islands-theme]`, `body[data-islands-glass]` and `body[data-islands-palette]` (last-wins).
 - `package.json` `name`, the `cordis.patch.yml` row name and the `__ModuleLoader__.load({ id })` call in `client.js` are the same string — the client module will not register if they diverge.
 
+[1.0.1]: https://github.com/donghuaxia/glass-cards-ui/releases/tag/v1.0.1
 [1.0.0]: https://github.com/donghuaxia/glass-cards-ui/releases/tag/v1.0.0
