@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+*.tgz
+*.tar.gz
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local scratch (dev only, never published)
+_build_*.py
+_patch_*.py
+_remove_*.py
+_verify_*.py
+_check_*.js
+*.bak
+*.bak-*
+islands-css-extracted.css

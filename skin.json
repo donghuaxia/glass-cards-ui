@@ -1,0 +1,11 @@
+{
+  "id": "islands-ui-plus",
+  "name": "Glass Cards UI",
+  "tagline": "琉璃质感卡片界面：独立明暗切换、渐变配色方案、圆角岛屿与常驻左侧栏",
+  "accent": "#4176e6",
+  "bodyAttr": "data-islands-ui",
+  "package": "Glass-Cards-UI",
+  "wiring": {
+    "id": "islands-ui-plus"
+  }
+}

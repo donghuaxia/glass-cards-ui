@@ -1,0 +1,64 @@
+name: Release
+
+# Builds the installable archive and attaches it to the GitHub Release for the
+# tag. The market installs this package from that archive, so the asset name is
+# fixed and version-free: `releases/latest/download/glass-cards-ui.tgz` has to
+# keep resolving after every future release.
+#
+# `git archive` is used instead of `npm pack` on purpose — the package name
+# carries capitals, which the npm registry refuses for newly published
+# packages, and this way the archive is whatever is committed at the tag.
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Syntax check client.js
+        run: node --check client.js
+
+      - name: Validate JSON manifests
+        run: |
+          for f in package.json skin.json screenshots.json locale/zh.json locale/en.json; do
+            node -e "JSON.parse(require('fs').readFileSync('$f','utf8')); console.log('ok $f')"
+          done
+
+      - name: Verify declared files exist
+        run: |
+          node -e "
+          const fs = require('fs');
+          const pkg = JSON.parse(fs.readFileSync('package.json','utf8'));
+          const missing = pkg.files
+            .filter((f) => !f.includes('*') && !f.endsWith('/'))
+            .filter((f) => !fs.existsSync(f));
+          if (missing.length) { console.error('missing:', missing); process.exit(1); }
+          console.log('all declared files present');
+          "
+
+      - name: Pack the installable archive
+        run: |
+          git archive --prefix=package/ --format=tar.gz -o glass-cards-ui.tgz HEAD
+          ls -l glass-cards-ui.tgz
+          tar -tzf glass-cards-ui.tgz | head -50
+
+      - name: Attach the archive to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" glass-cards-ui.tgz \
+            --title "${GITHUB_REF_NAME}" \
+            --generate-notes \
+          || gh release upload "${GITHUB_REF_NAME}" glass-cards-ui.tgz --clobber

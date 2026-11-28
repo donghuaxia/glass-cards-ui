@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest a palette, a control, or a visual tweak
+title: "[feat] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is missing or annoying
+      description: Describe the friction, not only the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+  - type: textarea
+    id: visual
+    attributes:
+      label: Sketch or reference
+      description: A rough drawing or a screenshot of something similar helps a lot.

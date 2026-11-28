@@ -1,0 +1,5 @@
+# dsh-islands-ui-plus bundle patch: one host row; the browser half ships in ./client.js.
+# The row name must match the published package name.
+- insert:
+    - id: islands-ui-plus
+      name: 'Glass-Cards-UI'

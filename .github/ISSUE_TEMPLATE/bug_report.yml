@@ -1,0 +1,69 @@
+name: Bug report
+description: Something looks wrong, or the skin broke after a DSH update
+title: "[bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Environment details matter a lot for a skin — a screenshot plus versions is usually enough to pin the issue down.
+  - type: input
+    id: dsh-version
+    attributes:
+      label: DSH version
+      description: Settings → About, or the version shown in Settings → Glass Cards UI.
+      placeholder: 0.2.2-rc.5
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Glass Cards UI version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Theme mode
+      options:
+        - Light
+        - Dark
+        - Auto
+    validations:
+      required: true
+  - type: input
+    id: palette
+    attributes:
+      label: Palette
+      description: Which palette was active (e.g. Aurora, Classic).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected, and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drag an image in here. Before/after is ideal.
+  - type: checkboxes
+    id: other-plugins
+    attributes:
+      label: Other plugins
+      options:
+        - label: Another islands-style skin is also installed
+        - label: Another theme or skin plugin is installed
+        - label: A sidebar or layout plugin (dsh-better-sidebar, dsh-sidenote, …) is installed

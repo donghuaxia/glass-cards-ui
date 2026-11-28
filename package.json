@@ -1,0 +1,96 @@
+{
+  "name": "Glass-Cards-UI",
+  "version": "1.0.0",
+  "description": "玻璃质感卡片界面皮肤：独立明暗切换、13 套渐变配色、琉璃卡片浮层与常驻左侧栏。Glass-glazed card interface skin with an independent light/dark/auto switch and 13 gradient palettes.",
+  "icon": "./assets/icon-180.png",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "YG",
+    "url": "https://github.com/YG"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YG/glass-cards-ui.git"
+  },
+  "homepage": "https://github.com/YG/glass-cards-ui#readme",
+  "bugs": {
+    "url": "https://github.com/YG/glass-cards-ui/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "theme",
+    "skin",
+    "ui",
+    "web-ui",
+    "islands",
+    "dark-mode",
+    "palette",
+    "gradient",
+    "sidebar"
+  ],
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./skin.json": "./skin.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./icon-180": "./assets/icon-180.png",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "skin.json",
+    "screenshots.json",
+    "locale/*.json",
+    "icon.svg",
+    "assets/",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "docs/host-contracts.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+  },
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [],
+      "immediately": true
+    },
+    "engines": {
+      "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.2-rc.1 <0.3.0-0",
+      "node": ">=20",
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "surfaces": [
+        "web"
+      ]
+    }
+  }
+}
