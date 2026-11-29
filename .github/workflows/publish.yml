@@ -58,22 +58,18 @@ jobs:
       # generated "what commits landed" list. The commit list says what changed
       # in the repository; the changelog says what changed for the person who
       # installs the skin, which is the only thing the release page is for.
-      # `--generate-notes` is kept as the fallback for a tag with no section.
-      - name: Extract the release notes from the CHANGELOG
+      #
+      # There is deliberately no fallback: the script fails when the section is
+      # missing or is not bilingual, and a release with no announcement is worse
+      # than a red workflow, because the red one gets fixed.
+      - name: Extract the bilingual release notes from the CHANGELOG
         run: node .github/scripts/release-notes.mjs "${GITHUB_REF_NAME}" release-notes.md
 
       - name: Attach the archive to the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -s release-notes.md ]; then
-            gh release create "${GITHUB_REF_NAME}" glass-cards-ui.tgz \
-              --title "${GITHUB_REF_NAME}" \
-              --notes-file release-notes.md \
-            || gh release upload "${GITHUB_REF_NAME}" glass-cards-ui.tgz --clobber
-          else
-            gh release create "${GITHUB_REF_NAME}" glass-cards-ui.tgz \
-              --title "${GITHUB_REF_NAME}" \
-              --generate-notes \
-            || gh release upload "${GITHUB_REF_NAME}" glass-cards-ui.tgz --clobber
-          fi
+          gh release create "${GITHUB_REF_NAME}" glass-cards-ui.tgz \
+            --title "${GITHUB_REF_NAME}" \
+            --notes-file release-notes.md \
+          || gh release upload "${GITHUB_REF_NAME}" glass-cards-ui.tgz --clobber
