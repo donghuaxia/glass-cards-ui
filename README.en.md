@@ -18,7 +18,7 @@
 
 ![Dark mode](assets/screenshot-dark.png)
 
-**Settings page** — master switch, theme, card material, global palette, accent, model-selector override, smooth caret.
+**Settings page** — master switch, theme, card material, global palette, accent.
 
 ![Settings page](assets/screenshot-settings.png)
 
@@ -36,7 +36,7 @@
 | 🚪 | **Floating control popover** | A rail button near the middle opens a compact popover for theme, material, palette and accent |
 | 👁 | **Eye-comfort palette** | Warm off-white instead of pure white, soft charcoal instead of near-black |
 
-The island layout, persistent rail, pinned-session shelf, right-click icon management, smooth caret and desktop update entry are all intact.
+The island layout, persistent rail, pinned-session shelf, right-click icon management, smooth caret and desktop update entry are all intact. The smooth caret is now always on: it no longer takes a settings switch, and its color reads the accent directly.
 
 ---
 
@@ -77,7 +77,7 @@ Open **Settings → Glass Cards UI**, or click the **floating control button** n
 3. **Global palette** — 13 palettes + custom colour
 4. **Accent** — 13 accent swatches + custom picker
 
-The settings page has the full set: master switch, model-selector override, smooth caret.
+The settings page leads with the switches you actually touch: master switch, theme, card material, global palette, accent. The model-selector override and the smooth caret no longer need a card — the native model popup carries its own reasoning slider, and the smooth caret stays on.
 
 ---
 
