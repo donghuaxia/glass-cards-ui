@@ -8,6 +8,52 @@ publish.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.4] — 2026-11-30
+
+### 中文
+
+这一版把输入栏从一排裸文字做成一组玻璃胶囊，并把模型与推理等级拆成两个各自独立的按钮。
+
+#### 新增
+
+- **推理等级成为独立按钮。** 注册在 `conversation.input.right` 槽位上，落点就在模型按钮左侧，与宿主原生选择器同级。按钮文字随当前档位变化（`推理：低` / `推理：中` / `推理：高` / `推理：Max`），点开是一张「推理强度」卡片：标题右侧标注当前模型名与「已解锁隐藏档位」，主体是一条分段胶囊（低 / 中 / 高 / Max · 无限算力），选中段用强调色填充并加内描边，末档存在时底部补一行提示。数据仍走 `modelDirectories`，与原生滑块共用一份目录，切档后立即提交。
+- **原生模型菜单直接落在搜索列表。** 宿主的模型弹窗原本是两级：先给「模型 / 推理等级」两行，点进去才是列表。现在点开就落到带搜索框的一屏分组列表。做法是捕获 `mousedown`，在 `MutationObserver` 的微任务里把那一行点掉，赶在浏览器绘制之前完成，因此看不到中间态；展开期整层 `visibility: hidden`，等 `:has(button[role='menuitemradio'])` 成立（也就是真选项出现）才放行，滑轨与团队协作开关一帧都不会露出来。
+- **输入栏每个控件都是玻璃胶囊。** 加号、权限、积分、模型、推理、发送六个按钮统一成胶囊轮廓：上浅下深的渐变底 + `backdrop-filter: blur(18px) saturate(165%)` + 顶部一道 1px 内高光 + 极淡内描边 + 底部收光。强调色分层染色，模型最重、加号与权限最轻、推理胶囊保持中性冷灰，发送键仍是实心强调色、只叠一层白色高光。
+
+#### 调整
+
+- **输入框本身是浮在画布上的卡片。** 填充取 `--isl-surface` 与白色按 22% 混合，18px 圆角，三层极短阴影，不挂 `backdrop-filter`——那会让它和背后的对话在边缘接缝。因为宿主 `composerSeat` 上铺了一层不透明渐变，阴影必须在卡片外的很小余量里画，所以短而淡。
+- **模型按钮与推理按钮彻底分开。** 宿主把模型名和推理等级装同一个按钮里，CSS 拆不出两个可点元素。现在宿主按钮里的等级文字隐藏，推理等级由独立按钮承担，两个按钮各自弹各的菜单。
+- **模型菜单不再实时模糊。** 材质层的模糊强度来自 CSS 变量 `--dsw-menu-backdrop-filter`，任何 `backdrop-filter: none` 声明都覆盖不掉它。改成把这个变量置为 `none`、`--dsw-menu-surface-fill` 指向表面色，菜单改为不透明表面；顺带把展开时的重绘开销降下来。
+- **暗色下的胶囊重新取色。** 旧规则把蓝色强调色直接混进文字，压在同样偏蓝的暗底上，对比度几乎为零。现在暗色用强调色 22%～34% 混表面作底、近白作字，并加一圈内描边，六个按钮都能看清。
+
+#### 修复
+
+- **点模型选择会卡顿。** 自动展开那段原本用 16ms 间隔无条件连点最多 40 次「模型」行，每次点击都让 34 个选项重渲染，于是明显假死。现在最多点两次、间隔放宽到 40ms，并在拿到目标状态后立刻停手。
+- **点开菜单会闪一下旧的根面板。** 见上面的菜单改造：展开期整层不绘制，只有真选项出现才可见。
+
+### English
+
+The composer turns from a row of bare text buttons into a set of glass capsules, and the model and the reasoning level become two separate buttons.
+
+#### Added
+
+- **The reasoning level is its own button.** Registered on the `conversation.input.right` slot, it lands to the left of the model button, level with the shipped selector. Its label tracks the current tier (`Reasoning: Low` / `Mid` / `High` / `Max`), and it opens a "Reasoning strength" card: the model name and "hidden tiers unlocked" sit at the right of the title, the body is a segmented capsule (Low / Mid / High / Max · Unlimited) with the selected segment filled in the accent colour and given an inner rim, and a hint line appears at the bottom when a top tier exists. It reads the same `modelDirectories` entry as the native slider and commits immediately.
+- **The model menu lands on the searchable list.** The shipped popup used to be two levels deep: a pair of rows for "model / reasoning level", then the list behind them. Opening it now lands straight on the searchable, grouped list. The `mousedown` is captured and the row is clicked from a `MutationObserver` microtask, before the browser paints, so no intermediate state is ever drawn; the whole surface stays `visibility: hidden` until `:has(button[role='menuitemradio'])` matches — that is, until real options exist — so neither the rail nor the teamwork switch is ever visible.
+- **Every composer control is a glass capsule.** The add, permission, credits, model, reasoning and send buttons share one capsule silhouette: a light-to-deep vertical gradient, `backdrop-filter: blur(18px) saturate(165%)`, a 1px highlight along the top, a faint inner rim, and a bottom lip. The accent tints them in layers — heaviest on the model, lightest on add and permission, neutral cool grey for reasoning — while the send button stays solid accent with a white highlight layered on top.
+
+#### Changed
+
+- **The composer itself is a card floating on the canvas.** Its fill mixes `--isl-surface` with white at 22%, 18px radius, three very short shadows, and no `backdrop-filter` — that would seam against the conversation behind it. The host paints an opaque gradient on `composerSeat`, so the shadow has only a few pixels of room outside the card and has to stay short and faint.
+- **The model button and the reasoning button are truly separate.** The host packs the model name and the reasoning level into one button, and CSS cannot split one element into two clickable ones. The level text inside the shipped button is now hidden and the reasoning level has its own button, each opening its own menu.
+- **The model menu no longer blurs live.** The material layer's blur strength comes from the `--dsw-menu-backdrop-filter` custom property, which no `backdrop-filter: none` declaration can override. That property is now set to `none` and `--dsw-menu-surface-fill` points at the surface colour, so the menu is an opaque surface; this also removes the repaint cost while it is open.
+- **Dark-mode capsules were re-coloured.** The old rules mixed the blue accent straight into the text, on top of an equally blue-tinted dark fill, leaving almost no contrast. Dark mode now uses the accent at 22–34% over the surface for the fill, near-white for the text and an inner rim, so all six buttons read clearly.
+
+#### Fixed
+
+- **Opening the model selector stuttered.** The auto-expand ran an unconditional 16ms loop that clicked the "model" row up to 40 times, and each click re-rendered 34 options, so the interface froze visibly. It now clicks at most twice, at 40ms, and stops as soon as the target state is reached.
+- **Opening the menu flashed the old root pane.** See the menu rework above: the surface is not painted at all during the transition and only becomes visible once real options exist.
+
 ## [1.0.3] — 2026-11-30
 
 ### 中文

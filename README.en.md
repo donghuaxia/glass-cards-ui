@@ -6,21 +6,21 @@
 
 ## What it looks like
 
-**Light · island layout** — three columns floating on the canvas. The persistent rail, the bottom workbench and the right starter page are separate islands.
+**Light · island layout** — three columns floating on the canvas. The persistent rail, the bottom workbench and the right starter page are separate islands, and every control in the composer is a glass capsule.
 
 ![Light mode](assets/screenshot-light.png)
 
-**Floating control popover** — click the rail button near the middle to switch theme, material, palette and accent in one place.
+**Light · plain canvas** — with the background artwork off, an even light wash is all that is left; the card outline and the highlight along the top of each capsule carry the depth.
 
-![Floating control popover](assets/screenshot-panel.png)
+![Light · plain canvas](assets/screenshot-light-plain.png)
 
 **Dark · glass material** — frosted translucent panels with backdrop blur and an accent-tinted ambient glow.
 
 ![Dark mode](assets/screenshot-dark.png)
 
-**Settings page** — master switch, theme, card material, global palette, accent.
+**Dark · plain canvas** — the same material over a deep charcoal wash; the inner rim and top highlight lift the capsules off the background.
 
-![Settings page](assets/screenshot-settings.png)
+![Dark · plain canvas](assets/screenshot-dark-plain.png)
 
 ---
 
