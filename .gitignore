@@ -28,3 +28,4 @@ _check_*.js
 *.bak
 *.bak-*
 islands-css-extracted.css
+release-notes.md
