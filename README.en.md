@@ -10,17 +10,25 @@
 
 ![Light mode](assets/screenshot-light.png)
 
-**Light · plain canvas** — with the background artwork off, an even light wash is all that is left; the card outline and the highlight along the top of each capsule carry the depth.
+**Light · reasoning** — the model and the reasoning level are two independent capsules; opening the level shows a low / high / Max segmented control with a pale blue slider marking the current tier.
 
-![Light · plain canvas](assets/screenshot-light-plain.png)
+![Light · reasoning](assets/screenshot-light-reasoning.png)
 
-**Dark · glass material** — frosted translucent panels with backdrop blur and an accent-tinted ambient glow.
+**Dark · glass material** — frosted translucent panels with backdrop blur and an accent-tinted ambient glow; the six starter cards on the right use the same material.
 
 ![Dark mode](assets/screenshot-dark.png)
 
-**Dark · plain canvas** — the same material over a deep charcoal wash; the inner rim and top highlight lift the capsules off the background.
+**Dark · plain canvas** — with the background artwork off, a deep charcoal wash is all that is left; the inner rim and top highlight lift the capsules off it.
 
 ![Dark · plain canvas](assets/screenshot-dark-plain.png)
+
+**Palette switching** — the button in the rail opens a popover with theme, material, palette and accent on one screen; one click repaints the whole window.
+
+![Palette switching](assets/screenshot-palette.png)
+
+**Settings** — the frequently used rows come first: the enable switch, theme, card material, palette and accent, each with a one-line explanation.
+
+![Settings page](assets/screenshot-settings.png)
 
 ---
 

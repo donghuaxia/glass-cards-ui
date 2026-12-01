@@ -8,6 +8,60 @@ publish.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.5] — 2026-12-01
+
+### 中文
+
+这一版把玻璃材质推到了每一个弹层：输入栏六颗胶囊统一成一套配方，推理强度卡片、模型菜单、权限弹窗与斜杠命令面板全部改成玻璃卡片；权限与命令面板同时从列表改成宫格。展示图也换成了这一版的六张。
+
+#### 新增
+
+- **推理强度卡片也是玻璃的。** 卡片本体 86% 表面色 + `backdrop-filter: blur(20px) saturate(150%)`，分段轨道改成一条凹槽（强调色 9% 混白 24% 再压一层内阴影）。每个分段都带上下渐变、顶部 1px 内高光、极淡内描边和底部收光，选中段把强调色提到 18%～40% 并加深内描边；暗色下从白 15% 降到 3%。旧的竖向分隔线已删除。
+- **模型选择弹窗自带玻璃。** 只命中带 `--dsh-model-anchor` 的面板，材质层做成 74%→62% 的渐变白膜 + `blur(18px) saturate(155%)`；面板自身不挂滤镜，描边与投影直接画在面上，所以只有一层模糊。搜索框、行悬浮、选中行都重新取了色。
+- **权限弹窗改成玻璃四宫格。** 面板 268px 宽、内边距 8px、圆角 18px，四个选项排成两列（`repeat(2, minmax(0, 1fr))`、间距 6px），每格 122×58：图标在上、文字在下，选中的对勾改成右上角小徽标。材质层同样是玻璃白膜，面板底色改成全透明——否则实心底色会盖住材质层，虚化完全看不见。
+- **斜杠命令面板改成玻璃宫格卡片。** 424px 宽、两列，每个命令是一张 72px 高的小卡：图标 + 中文名 + 英文别名一行，下面两行止的灰说明；分组标题（添加 / 指令）跨两列。同一套玻璃渐变、顶部高光、内描边与底部收光，悬浮与选中各提一档。
+- **新增两张展示图。** 浅色下打开推理强度卡片的状态（`light-reasoning`）、左侧栏配色浮层（`palette`），设置页（`settings`）重新上线；原来那张浅色纯净画布已删除。
+
+#### 调整
+
+- **六颗胶囊共用一套玻璃配方。** 加号、权限、积分、模型、推理五颗胶囊不再各自手写渐变，统一为“顶部强调色 7% 混白 → 底部 13% 混 #e9edf5”的上浅下深渐变 + `blur(16px) saturate(150%)` + 四层阴影；暗色同步成 13%→24% 底 + 18px 模糊。发送键仍然是实心强调色，只叠一层白高光。强调色分层也重排了：模型最重，加号与权限最轻，推理胶囊保持中性冷灰。
+- **经典材质不再带玻璃。** 切到经典时，六颗胶囊一并去掉渐变、去掉虚化、去掉底部收光，只留一层实色底和一圈极淡内描边；积分胶囊因为只有 22px 高，单独降一档。同样的反向覆盖也给了权限弹窗和命令面板。
+- **暗色下 WorkBuddy 的促销标重新取色。** 固定绿压在暗玻璃上只有约 1.6:1，现在底色、字色、内描边全走同一个绿的三档透明度。
+- **展示区重写。** 中英文 README 都换成六段小标题 + 六张图：浅色浮岛布局、浅色推理强度、深色玻璃材质、深色纯净画布、配色切换、设置页。
+
+#### 修复
+
+- **推理胶囊没有玻璃。** 上一版它的 `background-image` 被写成了 `ar-gradient(...)`（`linear-gradient` 的前半截丢了），整条声明作废，所以只剩一层平面底色。
+- **权限四宫格里的文字被压成了图标。** “Enhanced”一项本身没有图标，按位置选择器会把文字当图标缩到 16px；现在按内容判断，只有含 `svg` 的那个 `span` 才当图标。
+- **命令面板的右列被挤出面板外。** `1fr` 的最小值是 `min-content`，长说明把两列撑成 570px / 476px；改成 `minmax(0, 1fr)` 并给说明行 `min-width: 0` 后两列才都是 196px。同时把宿主右对齐的说明改回左对齐。
+- **暗色下权限四宫格只变了颜色。** 暗色规则只写了着色没写布局，宿主的 34px 行高还在，四格会被压回一行；现在把 `display` / `flex-direction` / `height` 一并补齐。
+
+### English
+
+The glass material reaches every popup in this release: the six composer capsules share one recipe, and the reasoning-strength card, the model menu, the permission popup and the slash-command panel all become glass cards. The permission popup and the command panel also turn from lists into grids, and the showcase screenshots are replaced with six new ones.
+
+#### Added
+
+- **The reasoning-strength card is glass too.** The card body is 86% surface colour with `backdrop-filter: blur(20px) saturate(150%)`; the segmented rail becomes a groove (accent at 9% mixed with white at 24%, plus an inner shadow). Each segment carries a vertical gradient, a 1px top highlight, a faint inner rim and a bottom lip; the selected one lifts the accent to 18–40% and deepens the rim, and dark mode drops from white 15% to 3%. The old vertical dividers are gone.
+- **The model menu has its own glass.** Only panels carrying `--dsh-model-anchor` are matched: the material layer is a 74%→62% white film with `blur(18px) saturate(155%)`, while the panel itself carries no filter — its rim and shadow are painted on the surface, so there is only one blur layer. The search field, row hover and the selected row were all re-tinted.
+- **The permission popup becomes a glass four-tile grid.** The panel is 268px wide with 8px padding and an 18px radius; the four options lay out in two columns (`repeat(2, minmax(0, 1fr))`, 6px gap) at 122×58 each — icon on top, label below, and the checkmark moves to a small badge in the top-right corner. The material layer is the same white glass film, and the panel background becomes fully transparent — an opaque fill would cover the material layer and hide the blur entirely.
+- **The slash-command panel becomes glass grid cards.** 424px wide, two columns, each command a 72px-tall card: icon and Chinese name on the first line, the English alias beside it, and the grey description capped at two lines below; the group headings (add / command) span both columns. Same glass gradient, top highlight, inner rim and bottom lip, with hover and selection one step apart.
+- **Two new showcase screenshots.** The reasoning-strength card open in light mode (`light-reasoning`) and the palette popover in the rail (`palette`), plus the settings page (`settings`) back in the set; the previous light plain-canvas shot is removed.
+
+#### Changed
+
+- **The six capsules share one glass recipe.** The add, permission, credits, model and reasoning capsules no longer hand-roll their own gradients: one light-to-deep ramp from accent at 7% mixed with white down to accent at 13% mixed with `#e9edf5`, plus `blur(16px) saturate(150%)` and four shadow layers; dark mode mirrors it at 13%→24% with an 18px blur. The send button stays solid accent with a single white highlight on top. Accent weighting was also re-ordered: heaviest on the model, lightest on add and permission, neutral cool grey for reasoning.
+- **Classic material no longer carries glass.** Switching to classic strips the gradient, the blur and the bottom lip from all six capsules, leaving a flat fill and a very faint inner rim; the credits capsule, being only 22px tall, drops one step further. The same reverse override was applied to the permission popup and the command panel.
+- **WorkBuddy promo badges re-tinted in dark mode.** A fixed green sat on the dark glass at roughly 1.6:1; the fill, the text and the inner rim now all use three opacities of the same green.
+- **Showcase rewritten.** Both READMEs now carry six headings and six images: light island layout, light reasoning strength, dark glass material, dark plain canvas, palette switching, settings page.
+
+#### Fixed
+
+- **The reasoning capsule had no glass.** Its `background-image` had been written as `ar-gradient(...)` — the first half of `linear-gradient` was cut off — so the whole declaration was dropped and only a flat fill remained.
+- **Text in the permission grid was squeezed into an icon slot.** The "Enhanced" entry has no icon of its own, and a positional selector treated its label as one, shrinking the text to 16px; the icon slot is now chosen by content, so only the `span` that actually holds an `svg` is treated as an icon.
+- **The command panel's right column was pushed outside the panel.** The minimum of `1fr` is `min-content`, so long descriptions blew the columns out to 570px / 476px; with `minmax(0, 1fr)` and `min-width: 0` on the description both columns settle at 196px. The description, which the host right-aligns, is back to left alignment.
+- **The dark permission grid only changed colour.** The dark rules set colours without layout, so the host's 34px row height survived and squeezed the four tiles back into one row; `display`, `flex-direction` and `height` are now set as well.
+
 ## [1.0.4] — 2026-11-30
 
 ### 中文

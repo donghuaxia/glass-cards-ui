@@ -1,6 +1,6 @@
 {
   "name": "Glass-Cards-UI",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "浮岛式玻璃卡片皮肤：玻璃材质、13 套渐变配色、与宿主外观双向同步的明暗切换。A floating-island glass-card skin with glass panels, 13 gradient palettes and a light/dark switch kept in sync with the host appearance setting.",
   "icon": "./assets/icon-180.png",
   "type": "module",
