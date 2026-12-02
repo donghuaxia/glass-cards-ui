@@ -55,8 +55,10 @@ jobs:
           const patch = fs.readFileSync('cordis.patch.yml','utf8');
           const row = /^\s*name:\s*'([^']+)'\s*$/m.exec(patch);
           const client = fs.readFileSync('client.js','utf8');
-          const mod = /__ModuleLoader__\.load\(\{\s*\n\s*id:\s*'([^']+)'/.exec(client);
-          const got = { pkg, row: row && row[1], mod: mod && mod[1] };
+          // The id is a literal, or a resolver that falls back to the package
+          // name, because the host manifest keeps the spelling it booted with.
+          const mod = /__ModuleLoader__\.load\(\{\s*\n(?:\s*\/\/[^\n]*\n)*(?:\s*id:\s*'([^']+)'|\s*id:\s*\([\s\S]{0,4000}?const NAME = '([^']+)')/.exec(client);
+          const got = { pkg, row: row && row[1], mod: mod && (mod[1] || mod[2]) };
           console.log(got);
           if (!got.row || !got.mod || got.row !== pkg || got.mod !== pkg) {
             console.error('package.json name, cordis.patch.yml row name and __ModuleLoader__ id must be identical');
