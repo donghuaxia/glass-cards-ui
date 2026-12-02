@@ -8,6 +8,58 @@ publish.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.6] — 2026-12-02
+
+### 中文
+
+这一版统一了三块弹层的表面，修好了模型菜单展开时的闪帧，把斜杠命令面板改成跟随输入框宽度、四卡一行的自适应宫格，并清掉了大约十分之一的死代码。
+
+#### 新增
+
+- **三块弹层共用一套表面。** 模型列表、权限宫格与斜杠命令面板原本各写各的底色，现在与推理强度卡片对齐：面板本体只留圆角、1px 描边和三层投影，真正的表面画在面板内部的材质层上（`inset 0 1px 0` 顶部高光 + 表面色实底），三块的计算样式逐字段相同。
+- **命令面板改成跟随输入框的自适应宫格。** 面板宽度直接继承输入卡片（`left: 0; right: 0`），不再写死 424px；命令排成四卡一行，每张卡 54px 高：图标 + 中文名 + 英文别名排第一行，说明占满第二行并单行省略。高度上限按网格实际结构算（三排卡片 + 两个分组标题行 + 四道间隙），超出滚动。
+
+#### 调整
+
+- **命令卡片的三种状态重新配色。** 静息是顶部强调色 5% 混白到底部 11% 混 `#eaeef6`，悬浮提到 10%/20%，选中 12%/24% 并加一圈强调色描边；暗色从 20%/9% 起，逐档提到 34%/18%。经典材质下退回实色底。
+- **模型菜单不再一闪而过。** 点开时宿主的第一帧永远是根面板（模型、推理等级两行加一个插槽，插槽里正是推理滑轨与团队协作开关），现在用 `MutationObserver` 在菜单插入后的微任务里直接点进模型列表，并在钻取期间把整层设为 `visibility: hidden`，第一帧画出来就已经是搜索列表；900ms 硬兜底防止钻取失败时菜单卡死。
+- **权限宫格去掉了对勾。** 四项的右上角绿勾只命中权限菜单，模型列表的勾选保留。
+- **输入卡片不再自带虚化。** 它是命令面板的 backdrop root，自身挂 `backdrop-filter` 会让面板的材质层没有可采样内容；去掉之后面板才可能虚化背后内容（并且必须先命中带 `data-islands-glass` 的完整前缀，否则会被宿主更高的权重压回去）。
+
+#### 修复
+
+- **命令面板的高度少算了一整类行。** 上限原本按「三排卡片 + 35px 标题余量」设成 212px，但宿主把每个分组标题作为网格里自己的一行（实测 `29px 54px 29px 54px …`），第三排卡片被切成 22px。改为按实际结构计算后三排完整显示。
+- **权限宫格的文字被压成图标、暗色只改颜色不改布局、命令面板右列被挤出面板** 等问题在上一版已修，本版补上了三块表面统一之后的回归。
+
+#### 移除
+
+- **删掉约 5 万字节死代码。** 逐条比对后删除：被后续规则完全覆盖的 33 个 CSS 块、67 条冗余声明、废弃的模型选择弹窗（组件 11KB + 41 条 CSS 规则 + 6 个读写函数）、9 个零引用函数、35 条零引用自定义属性，以及一份从未被读取的宿主属性白名单。文件从 572KB / 6956 行降到 522KB / 6484 行，计算样式逐项复测未变。
+
+### English
+
+This release unifies the surface of three popups, fixes the flash when the model menu opens, turns the slash-command panel into an adaptive grid that follows the composer's width with four cards to a row, and drops roughly a tenth of the file as dead code.
+
+#### Added
+
+- **Three popups share one surface.** The model list, the permission grid and the slash-command panel each used to paint their own fill; they now match the reasoning-strength card: the panel itself keeps only its radius, a 1px rim and three shadow layers, while the real surface is painted on the material layer inside it (`inset 0 1px 0` top highlight over a solid surface fill). All three measure identically, field for field.
+- **The command panel becomes an adaptive grid that follows the composer.** Its width is inherited from the composer card (`left: 0; right: 0`) instead of a hard-coded 424px; commands lay out four to a row at 54px each — icon, Chinese name and English alias on the first line, the description filling the second and ellipsised to one line. The height cap is derived from the grid's real structure (three card rows, two heading rows, four gutters) and the list scrolls beyond it.
+
+#### Changed
+
+- **The command cards are re-tinted in all three states.** Rest is accent at 5% over white down to accent at 11% over `#eaeef6`; hover lifts to 10%/20%; selection to 12%/24% with an accent rim. Dark mode starts at 20%/9% and climbs to 34%/18%. The classic material falls back to a flat fill.
+- **The model menu no longer flashes.** The host's first frame is always the root pane (model and reasoning-level rows plus a slot that holds exactly our reasoning slider and the team-mode switch). A `MutationObserver` now clicks through to the model list in the microtask right after the menu is inserted, and the whole surface is `visibility: hidden` while drilling, so the first painted frame is already the searchable list; a 900ms fallback keeps the menu usable if the drill ever fails.
+- **The permission grid loses its checkmark.** The green tick in the corner of each tile is scoped to the permission menu only; the model list keeps its own.
+- **The composer card no longer carries a blur of its own.** It was the command panel's backdrop root, and a `backdrop-filter` there left the panel's material layer with nothing to sample; removing it lets the panel blur what is behind it. The override has to spell out the full `data-islands-glass` prefix, or a higher-specificity host rule wins.
+
+#### Fixed
+
+- **The command panel's height cap was short by a whole class of rows.** It had been set to 212px for "three card rows plus 35px of heading", but the host lays each group heading as its own grid row (measured `29px 54px 29px 54px …`), so the third row of cards was sliced to 22px. Deriving the cap from the real structure shows three complete rows.
+- **Squeezed permission labels, a dark grid that only changed colour, and a command column pushed outside the panel** were fixed in the previous release; this one adds the regression pass that followed the surface unification.
+
+#### Removed
+
+- **About 50 KB of dead code is gone.** Removed after a line-by-line comparison: 33 CSS blocks fully overridden by later rules, 67 redundant declarations, the retired model-picker popup (an 11 KB component, 41 CSS rules and six read/write functions), nine unreferenced functions, 35 unreferenced custom properties, and a host-attribute allowlist nothing ever read. The file drops from 572 KB / 6,956 lines to 522 KB / 6,484 lines, with every computed style re-measured and unchanged.
+
 ## [1.0.5] — 2026-12-01
 
 ### 中文
