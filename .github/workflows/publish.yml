@@ -5,9 +5,10 @@ name: Release
 # fixed and version-free: `releases/latest/download/glass-cards-ui.tgz` has to
 # keep resolving after every future release.
 #
-# `git archive` is used instead of `npm pack` on purpose — the package name
-# carries capitals, which the npm registry refuses for newly published
-# packages, and this way the archive is whatever is committed at the tag.
+# `git archive` is used instead of `npm pack` on purpose: this way the archive
+# is exactly what is committed at the tag, with no ignore-file or npm-version
+# drift between the release asset and the repository. The npm copy is published
+# by `publish-npm.yml` from the same tree.
 
 on:
   push:

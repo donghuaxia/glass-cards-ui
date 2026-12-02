@@ -1,0 +1,75 @@
+name: Publish to npm
+
+# Publishes the same tree the Release job packs, so the npm tarball and the
+# `glass-cards-ui.tgz` asset on the release page carry identical content.
+#
+# The name has to be lowercase: the registry rejects capital letters in new
+# package names (`name can no longer contain capital letters`), which is why
+# `git archive` was used before this workflow existed.
+#
+# Provenance is on, so the package page shows the build attestation. That
+# requires `id-token: write` and a public repository, both of which hold here.
+#
+# The workflow is skipped when the secret is absent, so a fork or a clone that
+# has not added NPM_TOKEN still gets a green tag build.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://registry.npmjs.org
+
+      - name: Decide whether to publish
+        id: gate
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "NPM_TOKEN is not set; skipping the publish step."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+
+      - name: Check the name the registry will see
+        run: |
+          node -e "
+          const pkg = require('./package.json');
+          if (pkg.name !== pkg.name.toLowerCase()) {
+            console.error('package name must be lowercase, got', pkg.name);
+            process.exit(1);
+          }
+          console.log('name ok:', pkg.name, pkg.version);
+          "
+
+      - name: Pack the archive
+        run: |
+          git archive --prefix=package/ --format=tar.gz -o glass-cards-ui.tgz HEAD
+          ls -l glass-cards-ui.tgz
+
+      - name: Publish
+        if: steps.gate.outputs.publish == 'true'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --provenance --access public
+
+      - name: Report the installed version
+        if: steps.gate.outputs.publish == 'true'
+        run: |
+          sleep 5
+          npm view "$(node -p "require('./package.json').name")" version

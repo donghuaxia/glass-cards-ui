@@ -2,4 +2,4 @@
 # The row name must match the published package name.
 - insert:
     - id: islands-ui-plus
-      name: 'Glass-Cards-UI'
+      name: 'glass-cards-ui'

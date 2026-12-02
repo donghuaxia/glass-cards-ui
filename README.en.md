@@ -54,6 +54,14 @@ From a local folder:
 
 DSH desktop → **Plugins → Add plugin** → pick this directory.
 
+From npm:
+
+```bash
+dsh plugin --profile desktop add glass-cards-ui
+```
+
+The registry name is the lowercase `glass-cards-ui`, matching the repository; DSH still lists it as **Glass Cards UI**.
+
 From GitHub:
 
 ```bash

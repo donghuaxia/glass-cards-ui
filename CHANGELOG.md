@@ -1,12 +1,56 @@
 # Changelog
 
-All notable changes to Glass Cards UI (`Glass-Cards-UI`) are documented here.
+All notable changes to Glass Cards UI (`glass-cards-ui`) are documented here.
 Every release is announced in **both Chinese and English** — the release page
 shows exactly the section below, so a version without both languages does not
 publish.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.7] — 2026-12-02
+
+### 中文
+
+这个版本把插件推进 npm registry，并为此把包名改成小写。
+
+**新增**
+
+- 发布到 npm：`dsh plugin --profile desktop add glass-cards-ui` 一条命令装完，不用再下载 Release 压缩包。包内容与 Release 里的 `glass-cards-ui.tgz` 完全一致（同一个 `git archive` 树）。
+- 新增 `.github/workflows/publish-npm.yml`：推送 `v*` 标签时自动 `npm publish --provenance`，npm 包页面会显示构建来源证明。仓库没有配置 `NPM_TOKEN` 时这一步自动跳过，标签构建依旧是绿的。
+
+**调整**
+
+- 包名 `Glass-Cards-UI` → `glass-cards-ui`。registry 拒绝新包里的大写字母（`name can no longer contain capital letters`），所以这是发布的前提。同时改了 `cordis.patch.yml` 的 row 名、`client.js` 的模块注册 id、`skin.json` 的 `package` 字段——三处必须与包名一致，否则 npm 版会和本地 link 版同时加载。
+- 界面里显示的名字仍是 **Glass Cards UI**，目录、设置页标题、README 标题都没动。
+- README 中英文都加了「从 npm」安装段，排在「从 GitHub」之前。
+
+**修复**
+
+- 无。
+
+---
+
+### English
+
+This release puts the skin on the npm registry, which is also why the package name is lowercase now.
+
+**Added**
+
+- Published to npm: `dsh plugin --profile desktop add glass-cards-ui` installs it in one command, no release archive to download. The package ships the same tree as `glass-cards-ui.tgz` on the release page.
+- Added `.github/workflows/publish-npm.yml`: pushing a `v*` tag runs `npm publish --provenance`, so the package page carries a build attestation. The step skips itself when the repository has no `NPM_TOKEN`, and the tag build stays green.
+
+**Changed**
+
+- Package name `Glass-Cards-UI` → `glass-cards-ui`. The registry refuses capital letters in new package names (`name can no longer contain capital letters`), so this is a precondition for publishing at all. The row name in `cordis.patch.yml`, the module id in `client.js` and the `package` field in `skin.json` moved with it — all three have to match the package name, or the npm copy and the local link copy load side by side.
+- The name shown in the interface is still **Glass Cards UI**; the repository, the settings page heading and the README title are unchanged.
+- Both READMEs gained an npm install route, placed above the GitHub one.
+
+**Fixed**
+
+- Nothing.
+
+---
 
 ## [1.0.6] — 2026-12-02
 

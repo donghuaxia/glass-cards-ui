@@ -54,6 +54,14 @@
 
 DSH 桌面端 → **Plugins → Add plugin**，选择本仓库目录。
 
+### 从 npm
+
+```bash
+dsh plugin --profile desktop add glass-cards-ui
+```
+
+npm 上的包名是小写的 `glass-cards-ui`，和仓库名一致；DSH 里显示的名字仍是 **Glass Cards UI**。
+
 ### 从 GitHub
 
 ```bash

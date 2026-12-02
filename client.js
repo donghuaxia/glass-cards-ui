@@ -7,7 +7,31 @@
  * loader has no filesystem access, so the built client.js is self-contained.
  */
 window.__ModuleLoader__.load({
-  id: 'Glass-Cards-UI',
+  // The loader keys everything by the id the manifest published (see
+  // ClientModuleSystem#arrive: it skips a bundle when loadCache or factories
+  // already hold row.id). Registering under a different spelling makes the
+  // loader fetch and execute the bundle a second time, and the second
+  // register() throws "duplicate factory registration". The manifest id is the
+  // directory name inside the bundle URL, so read it back from currentScript and
+  // fall back to the boot entries, then to the package name.
+  id: (function () {
+    const NAME = 'glass-cards-ui';
+    const matches = (value) => typeof value === 'string' && value.toLowerCase() === NAME;
+    try {
+      const script = document.currentScript;
+      const src = script ? String(script.src || '') : '';
+      const hit = /plugins\/\?\/([^/]+)\/client\.js/.exec(src);
+      if (hit && matches(hit[1])) return hit[1];
+    } catch (err) { /* no currentScript: fall through to the boot entries */ }
+    try {
+      const rows = (window.__DSH_BOOT__ && window.__DSH_BOOT__.entries) || [];
+      for (const row of rows) {
+        const name = row && typeof row === 'object' ? row.id : row;
+        if (matches(name)) return name;
+      }
+    } catch (err) { /* boot manifest not readable: use the package name */ }
+    return NAME;
+  })(),
   factory(require) {
     const React = require('react');
     const ReactDOM = require('react-dom');
@@ -1787,8 +1811,7 @@ const RESIZE_GRACE_MS = 300;
  * @param {boolean} input.skinEnabled - the skin is on (`body[data-islands-ui]`).
  * @param {boolean} input.drawer - the host is in its narrow drawer mode.
  * @param {number} input.width - viewport width.
- * @param {boolean} input.recentResize - a resize happened within the grace window.
- * @param {boolean} input.skinCollapsed - the skin's workspace is currently hidden.
+ * @param {boolean} input.recentResize - a resize happened within the grace  * @param {boolean} input.skinCollapsed - the skin's workspace is currently hidden.
  * @returns {'ignore' | 'clear' | 'collapse' | 'expand'}
  *   ignore: skin off, do nothing;
  *   clear: drawer mode owns the state, show the workspace;
