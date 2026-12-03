@@ -8,6 +8,40 @@ publish.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.8] — 2026-12-03
+
+### 中文
+
+这个版本修的是同一件事的三种表现：浮层把背后的东西透出来。
+
+**修复**
+
+- 模式弹窗不再透字。「探索不全之境」这类弹窗里，卡片文字曾经和背后页面的正文叠在一起。原因是皮肤把宿主动态调色板里的卡片填充重映射成了 42–58% 的半透明，弹窗壳本身又没有自己的底色，于是文字直接穿过去。现在弹窗壳、弹窗里的卡片、选中态都画在不透明底板上。
+- 菜单不再透字。命令面板、模型菜单、权限菜单的底板曾经只有模糊没有底色，背后的对话正文会透上来。现在无论宿主把材质画在哪一层，菜单都是不透明白板。
+- 模式选择菜单不再叠字。此前一条按位置排序的宫格规则把所有非模型菜单都当成了权限菜单，强行排成两列、每行压到 58px 高；模式菜单的描述文字本来就有一百多像素高，于是溢出卡片、压到旁边那一列上。现在按宿主的条目类名把模式菜单排除在外，恢复成它本来的纵向列表。
+- 命令面板现在与输入卡片同宽。它挂在输入卡片的浮层锚点上，那个盒子本来就等于卡片宽度，所以只声明 `width: 100%` 就跟着窗口一起缩放，不需要观察器也不需要测量像素。列数按剩余宽度自动决定：窄的时候保持可读，宽的时候不会把卡片拉成板砖。
+
+**调整**
+
+- 命令面板的列宽下限从 120px 提到 148px。1317 宽的窗口下从五列回到四列，每张卡片宽 157px，标题不再被截断。
+
+### English
+
+This release fixes three faces of one problem: an overlay letting what is behind it show through.
+
+**Fixed**
+
+- Agent-preset dialogs no longer ghost. Inside popups such as the mode picker, card text used to overlap the page copy behind it. The skin remapped the host's dynamic palette so card fills landed at 42–58% alpha, and the dialog shell had no fill of its own, so the text simply showed through. The dialog shell, the cards inside it and their selected state now paint on an opaque plate.
+- Menus no longer ghost. The command palette, the model menu and the permission menu used to carry blur but no base colour, so the conversation behind them bled upward. A menu is now an opaque plate regardless of which layer the host paints its material on.
+- The mode menu stopped stacking its own text. A grid rule written for the permission menu, scoped by exclusion, caught every menu that was not the model menu and forced two columns of 58px rows. The mode menu's descriptions run past a hundred pixels, so they overflowed their cards and landed on the next column. The mode menu is now excluded by the host's own row classes and is back to its native vertical list.
+- The command palette now matches the composer's width. It is mounted on the composer's overlay anchor, a box that already equals the card above it, so declaring `width: 100%` makes it follow the window without an observer or a pixel measurement. Column count follows the space available: readable when narrow, never stretched into bricks when wide.
+
+**Changed**
+
+- The palette's minimum column width moved from 120px to 148px. At a 1317px window that is four columns of 157px instead of five narrow ones, so titles are no longer clipped.
+
+---
+
 ## [1.0.7] — 2026-12-02
 
 ### 中文
