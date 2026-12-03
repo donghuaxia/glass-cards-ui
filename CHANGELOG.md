@@ -8,6 +8,26 @@ publish.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.9] — 2026-12-03
+
+### 中文
+
+这个版本修的是列表被当成选择器排成宫格的毛病。
+
+**修复**
+
+- 侧栏会话菜单恢复成从上到下的一条列表。此前的 2x2 宫格规则是按排除写的——「只要不是模型菜单，就当权限菜单排成两列」，于是收藏、置顶、重命名、分叉、复制 Session ID、在应用中打开、移动到工作区、归档、删除这九项被折成两列，读起来先左后右，顺序被打乱，奇数行还会在左边留下一个空洞。现在宫格只对**恰好四行**的菜单生效，那正是权限选择器；其余菜单保持宿主本来的纵向列表。
+
+### English
+
+This release fixes a list that was being laid out as a chooser.
+
+**Fixed**
+
+- The sidebar session menu is a single column again, top to bottom. The 2x2 grid rule was written by exclusion — any menu that is not the model menu was treated as the permission menu and folded into two columns — so favourite, pin, rename, branch, copy session id, open in app, move to workspace, archive and delete were wrapped into pairs. Reading order became left-then-right, and the odd row left a hole in the left column. The grid now applies only to a menu of **exactly four rows**, which is the permission chooser; every other menu keeps the host's native vertical list.
+
+---
+
 ## [1.0.8] — 2026-12-03
 
 ### 中文
