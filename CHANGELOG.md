@@ -8,6 +8,34 @@ publish.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.11] — 2026-12-03
+
+### 中文
+
+这个版本让正文列和输入卡片并到同一条边线上。
+
+**修复**
+
+- 对话正文比输入框窄一截的问题没有了。宿主给正文列设的上限是 `--dsh-chat-content-width`，又把输入卡片设成这个值加 32px（左右各留 16px），所以卡片永远比上面的文字宽两指，两条边怎么也差一点点，窗口一缩放就更明显。现在正文列的上限改用卡片自己的量度 `--dsh-composer-card-max-width`：列本来就靠 `margin: 0 auto` 居中、宽度写的是 `100%`，只抬高上限就够了，不用钉死任何像素值，两边会一起跟着窗口宽度和拖拽句柄变。
+
+**调整**
+
+- 第 48 段的裁剪表达式补上了漏掉的一对括号。上一版把花括号多写了一个，样式解析器把这个多余的括号吞掉之后，紧跟其后的新规则失去了选择器，输入区底板的裁剪其实一直没有真正生效。这次一并修好。
+
+### English
+
+This release brings the transcript column onto the composer's edge.
+
+**Fixed**
+
+- The transcript is no longer narrower than the input card. The host caps the column at `--dsh-chat-content-width` and then sizes the composer card at that value plus 32 px (16 px of clearance a side), so the card was always a clearance wider than the text above it — two edges that almost line up, which reads as a misalignment at every window size. The column now takes its cap from the card's own measure, `--dsh-composer-card-max-width`; since the column is centred by `margin: 0 auto` and sized by `width: 100%`, raising the cap alone is enough, with no pixel value pinned, and both edges keep tracking the window and the width handle together.
+
+**Changed**
+
+- Section 48's clip expression gained the closing brace it had lost. The previous release wrote one too many, the parser swallowed the extra brace, and the rule that followed was left without a selector — so the composer slab's clipping had never actually applied. Fixed here.
+
+---
+
 ## [1.0.10] — 2026-12-03
 
 ### 中文

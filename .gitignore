@@ -29,3 +29,8 @@ _check_*.js
 *.bak-*
 islands-css-extracted.css
 release-notes.md
+
+# scratch scripts used while editing the skin
+_*.py
+_*.ps1
+
