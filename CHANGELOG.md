@@ -8,6 +8,26 @@ publish.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.10] — 2026-12-03
+
+### 中文
+
+这个版本抹掉了输入卡片背后那条横着的色带。
+
+**修复**
+
+- 输入区底部不再有一条横向硬边。宿主用一层从透明渐到纯色的底板盖在滚动内容上，颜色取自 `--dsw-alias-bg-base`；皮肤把它映射成了面板色，于是这块底板与它坐着的玻璃浮岛不是同一个色，分界线就显成了一条带子，圆角处还会漏出底色。现在底板改成纯模糊：颜色全部交还给下方的玻璃，只在顶部 14px 用遮罩渐入，用来遮住向上滚动的文字。深色与浅色两种主题都已验证过渡连续、无台阶。
+
+### English
+
+This release erases the hard band that sat behind the composer card.
+
+**Fixed**
+
+- The bottom of the composer no longer shows a horizontal seam. The host paints a slab over the scrolling transcript, fading from transparent to the solid value of `--dsw-alias-bg-base`; the skin had mapped that token to a panel colour, so the slab and the glass island it sits on were not the same colour. The boundary read as a band, and the corners leaked the layer below. The slab is now pure frost: all colour is handed back to the glass underneath, with a 14 px mask fade at the top to cover text scrolling up. Verified continuous in both dark and light themes.
+
+---
+
 ## [1.0.9] — 2026-12-03
 
 ### 中文
