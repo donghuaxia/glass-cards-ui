@@ -8,6 +8,42 @@ publish.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.12] — 2026-12-07
+
+### 中文
+
+这个版本把三块主面板统一成真正看得出来的液态玻璃，顺手收拾了选中态、新会话按钮和经典模式的几处不顺眼。
+
+**调整**
+
+- **三块主面板统一成同一套玻璃。** 左会话栏、中间对话区、右引导栏现在用同一种配方：半透明填充、30px 背景模糊、一道 135° 的白色斜向反光、一条细顶高光和发丝级描边。填充透明度压到浅色 56% / 深色 48%，底图和壁纸能真的透过来，玻璃质感一眼可见，不再是看着像实色的平板。顶边只保留一条细线，之前双层高光叠出的粗边没有了。
+- **会话选中行更利落。** 选中态从发灰的蓝底改成干净的浅色底板，左侧加一条强调色引导轨，去掉了叠在圆角外面的一圈描边，深色同步调整。焦点框也不再跑到卡片外面，深色下那一圈悬空的空框消失了。
+- **新会话按钮做成玻璃卡片。** 之前它是个没有底、没有边框的裸按钮，跟旁边的工具按钮格格不入；现在和主操作相称：半透明底板、发光细边、强调色文字，经典模式下自动变回实色。
+- **经典蓝的中性色改成冷色系。** 默认配色去掉 palette 属性后落在暖米黄底上，蓝色按钮配米黄底很别扭；现在画布、表面、描边整套中性色换成同亮度的冷灰蓝，和蓝色强调色真正配套。
+
+**修复**
+
+- **经典模式不再残留玻璃。** 切到经典时原先只是删掉了一个属性，模糊和玻璃高光其实还在，看着仍是玻璃；现在所有模糊和高光一并去掉，真正变成实色卡片。
+- **三块面板顶部边框太粗。** 原来是 1px 描边叠 1px 内高光，两条线并成一条粗边；现在只留一条发丝线，深浅主题都细了下来。
+
+### English
+
+This release brings the three main panels onto one genuinely visible liquid-glass recipe, and tidies up the selection state, the new-session button and a few rough edges in Classic mode.
+
+**Changed**
+
+- **The three main panels share one glass.** The left session rail, the centre transcript and the right guide panel now use a single recipe: a translucent fill, a 30px backdrop blur, a 135° diagonal white reflection, one fine top gleam and a hairline rim. The fill drops to 56% opacity in light mode and 48% in dark, so the wallpaper actually samples through and the glass reads as glass instead of flat paint. Only one hairline remains on the top edge; the thick double highlight is gone.
+- **The selected session row is cleaner.** Selection moves from a muddy blue wash to a clean pale plate with an accent rail on the leading edge, dropping the ring that sat outside the rounded row; dark mode follows. The focus ring no longer escapes the card, so the stray empty box in dark mode is gone.
+- **The new-session button becomes a glass card.** It was a bare button with no fill or border next to fully styled controls; it now matches the primary action: a translucent plate, a lit rim and an accent-weighted label, reverting to a solid plate in Classic.
+- **Classic blue gets cool neutrals.** The default palette used to fall through to a warm beige canvas once the palette attribute was removed, so blue buttons sat on beige paper. The canvas, surface and border neutrals are now a cool ramp at the same luminance, matching the blue accent.
+
+**Fixed**
+
+- **Classic mode no longer keeps glass.** Switching to Classic only removed an attribute; the blur and highlights stayed, so panels still looked like glass. All blur and highlights are now stripped, leaving truly solid cards.
+- **The three panels' top border was too thick.** A 1px border stacked with a 1px inset highlight read as one thick edge; only a hairline remains, thinner in both themes.
+
+---
+
 ## [1.0.11] — 2026-12-03
 
 ### 中文
