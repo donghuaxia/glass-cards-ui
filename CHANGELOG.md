@@ -8,6 +8,28 @@ publish.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.13] — 2026-12-10
+
+### 中文
+
+这个版本只换预览图：把 README 与仓库里的六张截图全部替换成当前版本的实拍，配色、材质和细节都与现在一致。
+
+**调整**
+
+- **六张截图全部换新。** 浅色三张分别展示星云紫、翡翠绿、琥珀橙，深色三张展示星云紫、翡翠绿与雾霭青；旧的截图全部删除，README 的中英文图注也按新画面重写。
+- **应用逻辑没有变化。** 这次不动样式和交互，只是让商店页、README 与实际界面重新对上。
+
+### English
+
+This release only refreshes the preview images: all six screenshots in the README and the repository are replaced with current in-app captures, so colours, materials and details match the shipping build.
+
+**Changed**
+
+- **All six screenshots replaced.** The three light captures show Violet, Emerald and Amber; the three dark captures show Violet, Emerald and Slate. The old images are removed and the Chinese and English README captions are rewritten to match the new shots.
+- **No behaviour change.** No styles or interactions were touched this time — the store page and README simply match the interface again.
+
+---
+
 ## [1.0.12] — 2026-12-07
 
 ### 中文

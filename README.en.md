@@ -6,29 +6,29 @@
 
 ## What it looks like
 
-**Light · island layout** — three columns floating on the canvas. The persistent rail, the bottom workbench and the right starter page are separate islands, and every control in the composer is a glass capsule.
+**Light · Violet** — the default palette floats three panels on the canvas; violet accent lights up the new-session button, icons and composer controls, while the six start-page cards share the same glass material.
 
-![Light mode](assets/screenshot-light.png)
+![Light · Violet](assets/screenshot-light.png)
 
-**Light · reasoning** — the model and the reasoning level are two independent capsules; opening the level shows a low / high / Max segmented control with a pale blue slider marking the current tier.
+**Light · Emerald** — one click swaps to Emerald: canvas, panel strokes, selection and buttons all recolour together, and the light theme stays a clean translucent glass.
 
-![Light · reasoning](assets/screenshot-light-reasoning.png)
+![Light · Emerald](assets/screenshot-light-reasoning.png)
 
-**Dark · glass material** — frosted translucent panels with backdrop blur and an accent-tinted ambient glow; the six starter cards on the right use the same material.
+**Light · Amber** — a warm accent over the cool grey neutral: the selected row, icons, discount badge and composer pills turn amber in one pass.
 
-![Dark mode](assets/screenshot-dark.png)
+![Light · Amber](assets/screenshot-dark.png)
 
-**Dark · plain canvas** — with the background artwork off, a deep charcoal wash is all that is left; the inner rim and top highlight lift the capsules off it.
+**Dark · Violet** — the dark panels use the same glass: translucent fill, backdrop blur, a hairline stroke and a top highlight; violet marks selection and controls instead of flooding the view.
 
-![Dark · plain canvas](assets/screenshot-dark-plain.png)
+![Dark · Violet](assets/screenshot-dark-plain.png)
 
-**Palette switching** — the button in the rail opens a popover with theme, material, palette and accent on one screen; one click repaints the whole window.
+**Dark · Emerald** — Emerald stays clear against the charcoal canvas; the start-page cards, selected row and composer share one material language.
 
-![Palette switching](assets/screenshot-palette.png)
+![Dark · Emerald](assets/screenshot-palette.png)
 
-**Settings** — the frequently used rows come first: the enable switch, theme, card material, palette and accent, each with a one-line explanation.
+**Dark · Slate** — the cool Slate palette unifies the screen in deep blue-grey; glass depth comes from translucency and strokes, not colour gradients.
 
-![Settings page](assets/screenshot-settings.png)
+![Dark · Slate](assets/screenshot-settings.png)
 
 ---
 
