@@ -8,6 +8,26 @@ publish.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.14] — 2026-12-15
+
+### 中文
+
+这个版本让插件能在 DSH 0.3.x 上安装，界面与交互没有任何变化。
+
+**修复**
+
+- **兼容 DSH 0.3.x。** 插件声明的引擎范围原本卡在 `<0.3.0-0`，把整个 0.3 系列挡在门外；现在放宽到 `<0.4.0-0`，覆盖 0.3 全系（含预览版），新引擎上不必再用「允许版本」豁免就能直接安装。
+
+### English
+
+This release lets the plugin install on DSH 0.3.x. Nothing in the interface or interaction changed.
+
+**Fixed**
+
+- **Compatibility with DSH 0.3.x.** The declared engine range was capped at `<0.3.0-0`, which shut out the whole 0.3 line; it is now widened to `<0.4.0-0`, covering all of 0.3 (including prereleases), so the new engine installs it directly without an exact-version exemption.
+
+---
+
 ## [1.0.13] — 2026-12-10
 
 ### 中文

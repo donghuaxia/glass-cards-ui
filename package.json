@@ -1,6 +1,6 @@
 {
   "name": "glass-cards-ui",
-  "version": "1.0.13",
+  "version": "1.0.14",
   "description": "浮岛式玻璃卡片皮肤：玻璃材质、13 套渐变配色、明暗与宿主同步。A floating-island glass skin: glass panels, 13 gradient palettes, host-synced light and dark.",
   "icon": "./assets/icon-180.png",
   "type": "module",
@@ -60,7 +60,7 @@
   ],
   "engines": {
     "node": ">=20",
-    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+    "dsh": ">=0.2.2-rc.1 <0.4.0-0"
   },
   "os": [
     "darwin",
@@ -78,10 +78,10 @@
       "immediately": true
     },
     "engines": {
-      "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+      "dsh": ">=0.2.2-rc.1 <0.4.0-0"
     },
     "compatibility": {
-      "dsh": ">=0.2.2-rc.1 <0.3.0-0",
+      "dsh": ">=0.2.2-rc.1 <0.4.0-0",
       "node": ">=20",
       "platforms": [
         "darwin",
