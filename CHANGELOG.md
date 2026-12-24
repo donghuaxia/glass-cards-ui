@@ -8,6 +8,64 @@ publish.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.15] — 2026-12-24
+
+### 中文
+
+这个版本补齐了 WorkBuddy 模式下的底部状态栏，把会话统计、Token 用量与上下文占用做成一块可展开的仪表盘；侧栏图标的右键管理拆成上、下两份菜单，并顺手修掉了审查中发现的一批隐患。
+
+**新增**
+
+- **底部状态栏常驻。** 状态栏此前只在经典编排器下渲染，WorkBuddy 模式完全不出现；现在直接挂载在宿主始终渲染的底部停靠容器上，两种模式都能看到上下文占用环、账户余额、版本 / 在线状态、提示音与 TOKEN SAVER 统计。提示音面板可调音量、开关各事件提示、试听音色。
+- **会话仪表盘。** 点击底部仪表盘按钮弹出面板：双环形仪表给出上下文占用率与缓存命中率，分段条显示系统 / 工具 / 消息的占比，Token 用量列出未缓存输入、缓存读取、缓存写入、输出与合计，会话统计列出轮次、步数、首字平均延迟与解码速度。数据直接读取宿主的 `contextPressure`、`contextBreakdown`、`tokenUsage`、`sessionStats` 四个会话投影，与原生统计同源。
+
+**调整**
+
+- **底部状态栏与输入框统一为同款圆角，并改为宽屏自适应。** 底部读数收进与输入框对齐的 10px 圆角毛玻璃长条，字号缩小到 10px；各项目之间随可用宽度等距排布，不再把原生统计与插件读数硬挤到两端。屏幕变窄时按宽度依次收起次要项目，宽屏不出现大块空洞，窄屏也不会重叠或裁掉文字。
+- **侧栏右键菜单拆成两份。** 右键上侧栏图标区或空白处打开「上侧栏图标」，勾选切换各功能面板的显隐，按住图标可拖动排序；右键下侧栏的 Glass Cards UI、设置及其下方空白处打开「下侧栏图标」。两份菜单底部可以互相切换，防止一侧全部隐藏后找不回来。
+- **下侧栏也能显隐、自动补位、拖动排序。** Glass Cards UI 与设置两个图标可分别取消或选中；隐藏上面的图标后，下面的图标自动上移到空出的槽位；按住任一图标拖动即可调整上下顺序，顺序与显隐都会保留。
+- **移除添加自定义图标。** 上侧栏菜单底部原来那个「＋ 添加图标」入口和它背后的图标库一并删除。
+
+**修复**
+
+- **权限等菜单的选中高亮恢复。** 选中项强调色依赖宿主的哈希类名；新版宿主把选中类名从 `xxx_selected_` 改成 `xxx_selected`，原来的选择器匹配不到，导致权限四宫格（仅查看 / 工作区内修改 / 完全权限 等）四项全是灰色。现在同时兼容新旧两种命名。
+- **Glass Cards UI 面板残留打开状态。** 把玻璃卡按钮从下侧栏隐藏后，再显示时面板会自己弹出来；现在隐藏即收起，打开期间窗口尺寸变化也会重新对齐位置。
+- **提示音音量滑块误响。** 在滑块上松开 Tab 或修饰键也会触发试听；现在只有方向、Home/End、PageUp/PageDown 这些真正改变音量的按键才试听。
+- **保存侧栏排序在没有 localStorage 时会回弹。** 个别禁用本地存储的壳里写入会失败，此前拖动或隐藏的结果立刻被默认顺序覆盖；现在写在内存里兜底，当前页面内照常生效。
+- **TOKEN SAVER 统计轮询的两处竞态。** 上一会话尚未返回的请求可能把旧计数写进当前会话，现在每次刷新带序号，过期的结果直接丢弃；上游接受连接却迟迟不响应时，每个探测请求 3.5 秒后自动中止，不再永久挂起刷新循环。
+- **Token 数量格式化进位。** 999,999 此前显示成 1000K、999,995,000 显示成 1000.00M，现在按四舍五入进位显示为 1.00M 与 1.00B；数值较小的档位也统一保留一位小数，不再突然丢掉精度。
+- **宿主统计转发加固。** 转发路由不再跟随重定向，上限按实际读到的字节计算并在超限时立即截断（超过 4 MB 返回 413），HEAD 请求不再携带响应体；非数字、空串或布尔值冒充的计数会被丢弃，不再悄悄变成 0 或 1。
+- **代码清理。** 合并了三处重复定义、且被后者遮蔽的勾选图标（更新按钮此前因此忽略了传入的尺寸）；删掉未使用的函数与状态。
+
+### English
+
+This release brings the bottom status strip to WorkBuddy mode, turns session stats, token usage and context occupancy into an expandable dashboard, splits the rail's right-click management into upper and lower menus, and fixes a batch of latent problems found in review.
+
+**Added**
+
+- **The bottom status strip now always shows.** It used to render only under the classic composer variant and was absent in WorkBuddy mode; it now mounts inside the dock container the host always renders, so both modes get the context occupancy ring, account balance, version / online state, chime controls and TOKEN SAVER counters. The chime panel adjusts volume, toggles individual events and previews each tone.
+- **Session dashboard.** The dashboard button in the bottom strip opens a panel with two rings (context occupancy and cache hit rate), a segmented bar for system / tools / messages, token usage (uncached input, cache read, cache write, output, total) and session stats (turns, steps, mean time to first token, decode speed). The numbers come straight from the host's `contextPressure`, `contextBreakdown`, `tokenUsage` and `sessionStats` session projections — the same source as the native stats.
+
+**Changed**
+
+- **Dock matches the composer's corner radius and adapts to wide windows.** The readings sit inside an aligned 10px-radius glass strip with 10px type. Items share the available width evenly instead of pinning native and plugin stats to opposite ends; as the window narrows, secondary items collapse in stages so the strip neither gaps out on wide screens nor overlaps or clips text when space runs short.
+- **Two right-click menus on the rail.** Right-clicking the upper icon area or its blank space opens "Upper rail icons" to toggle feature panels and drag icons into a new order; right-clicking Glass Cards UI, Settings or the blank area below them opens "Lower rail icons". Each menu has a switch to the other, so hiding everything on one side cannot leave it unreachable.
+- **The lower pair now hides, reflows and reorders.** Glass Cards UI and Settings can each be unchecked; when the top one is hidden the other moves up into its slot; drag one onto the other to swap them. Order and visibility are kept in effect.
+- **Add-custom-icon removed.** The "＋ Add icon" entry at the bottom of the upper menu and the icon library behind it are gone.
+
+**Fixed**
+
+- **Selection highlight in permission and other menus restored.** The highlight keyed on the host's hashed selected class; the new host spells it `xxx_selected` rather than `xxx_selected_`, so the selectors matched nothing and all four access-mode cards looked equally grey. Both spellings now match.
+- **Stale open state on the Glass Cards UI popup.** Hiding the glass button and showing it again re-opened the panel by itself; hiding now closes it, and while open it re-anchors itself on resize.
+- **Chime volume slider preview.** Releasing Tab or a modifier on the slider played a tone; now only keys that actually move the slider (arrows, Home/End, PageUp/PageDown) preview.
+- **Rail arrangement sticking without localStorage.** In shells that refuse local storage every hide or drag fell back to the default order; a page-local copy now keeps the arrangement in effect for the session.
+- **Two races in the TOKEN SAVER polling.** A late reply for the previous session could write its counters into the current one; every refresh now carries a ticket and stale replies are dropped. A proxy that accepts the connection but never answers is aborted after 3.5 s per probe instead of hanging the loop forever.
+- **Token formatting carry.** 999,999 used to print as 1000K and 999,995,000 as 1000.00M; values now promote to 1.00M and 1.00B, and smaller tiers keep one decimal consistently.
+- **Host stats relay hardening.** The relay refuses redirects, caps by actual bytes read while streaming (413 above 4 MB), sends no body for HEAD, and rejects non-numeric, blank or boolean counters instead of silently coercing them to 0 or 1.
+- **Clean-up.** Three duplicate check-mark declarations (later ones shadowing earlier ones, so the update disc ignored its size prop) are merged into one; unused functions and state are removed.
+
+---
+
 ## [1.0.14] — 2026-12-15
 
 ### 中文
