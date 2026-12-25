@@ -1,34 +1,36 @@
 # Glass Cards UI
 
-> A floating-island interface skin for DeepSeek Harness with an **independent theme switch**, **gradient palettes** and a **glass material**.
+> A floating-island interface skin for DeepSeek Harness with a **welcome-page activity dashboard**, **adaptive bottom status dock**, **independent theme switch**, **palettes** and **Glass / Classic materials**.
+
+> **Coming next｜Theme font switching is on the way for the next major release.** Stay tuned.
 
 ---
 
 ## What it looks like
 
-**Light · Violet** — the default palette floats three panels on the canvas; violet accent lights up the new-session button, icons and composer controls, while the six start-page cards share the same glass material.
+**Light · Activity overview** — a new-conversation welcome page shows the activity dashboard above the composer: a 26-week activity heatmap, session count, active days and active workspaces at a glance. The card and dialog share the same width and centre line, with the status dock on the same edges; the activity card uses a light hairline with no outer drop shadow.
 
-![Light · Violet](assets/screenshot-light.png)
+![Light · Activity overview](assets/preview-overview.png)
 
-**Light · Emerald** — one click swaps to Emerald: canvas, panel strokes, selection and buttons all recolour together, and the light theme stays a clean translucent glass.
+**Light · Docked guide rail** — opening the right-hand Start panel narrows the welcome column without unbalancing it: the activity card and composer keep matching widths and equal breathing room, while the guide entries settle into one tidy column.
 
-![Light · Emerald](assets/screenshot-light-reasoning.png)
+![Light · Docked guide rail](assets/preview-guide-sidebar.png)
 
-**Light · Amber** — a warm accent over the cool grey neutral: the selected row, icons, discount badge and composer pills turn amber in one pass.
+**Light · Chime settings** — the chime panel floats above the composer with volume, per-event notification switches and nine previewable tones. The guide rail and activity card keep their places rather than being pushed aside by the popup.
 
-![Light · Amber](assets/screenshot-dark.png)
+![Light · Chime settings](assets/preview-chime-settings.png)
 
-**Dark · Violet** — the dark panels use the same glass: translucent fill, backdrop blur, a hairline stroke and a top highlight; violet marks selection and controls instead of flooding the view.
+**Light · Session dashboard** — the bottom dock opens the session dashboard with context occupancy, cache hit rate, token usage and session statistics in one view. A blank new draft honestly reports that no data is available yet.
 
-![Dark · Violet](assets/screenshot-dark-plain.png)
+![Light · Session dashboard](assets/preview-session-dashboard.png)
 
-**Dark · Emerald** — Emerald stays clear against the charcoal canvas; the start-page cards, selected row and composer share one material language.
+**Mint · Overview** — switching to a cool mint palette recolours the canvas, panels, selected states, heatmap and controls together; with the right guide rail open, the activity card stays balanced and width-matched.
 
-![Dark · Emerald](assets/screenshot-palette.png)
+![Mint · Overview](assets/preview-mint-overview.png)
 
-**Dark · Slate** — the cool Slate palette unifies the screen in deep blue-grey; glass depth comes from translucency and strokes, not colour gradients.
+**Lavender · Overview** — the soft lavender palette in light theme carries its calm violet tone through accents, the heatmap, buttons and composer while the guide entries keep their colourful icon accents, keeping the screen fresh for long sessions.
 
-![Dark · Slate](assets/screenshot-settings.png)
+![Lavender · Overview](assets/preview-lavender-overview.png)
 
 ---
 
@@ -36,15 +38,17 @@
 
 | | Feature | Details |
 | :---: | --- | --- |
+| 📊 | **Welcome activity dashboard** | On a new conversation, real host records drive a 26-week activity heatmap and a trend chart with sessions, active days and active workspaces, plus workspace and all-time / last 30 days / last 7 days filters. Counts use local calendar days, and the panel appears only on the welcome page |
 | 🌗 | **Light / dark / auto** | Stays in two-way sync with the host's appearance setting: change either one and the other follows immediately |
 | 🎨 | **13 palettes** | 7 solid (Classic, Violet, Emerald, Amber, Rose, Crimson, Mist) + 6 gradient (Aurora, Sunset, Lavender, Ocean, Peach, Slate). One click swaps canvas, surfaces, borders, hover and text tokens — light and dark adapted separately |
 | ✨ | **Gradient canvas** | The 6 gradient palettes paint the whole backdrop as a diagonal gradient, not just one swatch |
-| 🪟 | **Glass material** | Panels can switch to frosted translucent glass with backdrop blur and an accent-tinted ambient glow — or back to solid cards |
+| 🪟 | **Glass / Classic materials** | Glass keeps frosted translucency, backdrop blur and inner highlights. Classic turns panels, the welcome activity card and the bottom status dock into opaque solid surfaces with no blur or sheen. Dark glass also tones down blur and highlights so it no longer reads as a heavy slab |
+| 🎛 | **Adaptive bottom status dock** | Context ring, account balance, version / online state, chimes, dashboard and TOKEN SAVER sit on one strip that matches both edges of the composer and drops secondary readings as space narrows |
 | 💧 | **Custom colours** | Both the palette card and the accent card carry a colour picker |
 | 🚪 | **Floating control popover** | A rail button near the middle opens a compact popover for theme, material, palette and accent |
 | 👁 | **Eye-comfort palette** | Warm off-white instead of pure white, soft charcoal instead of near-black |
 
-The island layout, persistent rail, pinned-session shelf, right-click icon management, smooth caret and desktop update entry are all intact. The smooth caret is now always on: it no longer takes a settings switch, and its color reads the accent directly.
+The island layout, persistent rail, pinned-session shelf, right-click icon management, smooth caret and desktop update entry are all intact. The activity card and status dock now follow the composer's width and the surrounding panels, and the welcome composition keeps its breathing room as the visible area changes; entering an existing conversation dismisses the activity card immediately. The smooth caret is now always on: it no longer takes a settings switch, and its color reads the accent directly.
 
 ---
 
@@ -99,7 +103,7 @@ The settings page leads with the switches you actually touch: master switch, the
 
 ## Compatibility
 
-- DeepSeek Harness `0.2.2-rc.1` – `0.2.x`
+- DeepSeek Harness `0.2.2-rc.1` – `0.3.x`
 - Node.js ≥ 20
 - macOS / Windows / Linux (Windows uses the native title bar layout)
 

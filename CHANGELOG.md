@@ -8,6 +8,56 @@ publish.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.16] — 2026-12-25
+
+### 中文
+
+这个版本把欢迎页变成一块真正会读数据的活动面板，并重新梳理了活动卡片与底部状态栏的材质、宽度和留白；切换会话、缩放窗口或展开右侧栏时的残影、跳动和透明遮挡也一并修复。
+
+> **更新预告｜下一大版本将带来主题字体更换。** 字体的选择会跟随主题走，不再是这一版的小修小补，而是下一个大版本的重点更新，敬请期待。
+
+**新增**
+
+- **欢迎页活动面板。** 新建会话的欢迎页会在输入框上方显示真实的活动概览，直接读取宿主的会话与工作区记录。**概览**用近 26 周日历热图展示每天的活跃会话；**趋势**用柱状图展示每周的活跃会话，切到近 30 天或近 7 天时改为逐日统计。顶部同时显示会话数、活跃天数和活跃工作区，图表标出峰值与合计，并支持按工作区、全部时间 / 近 30 天 / 近 7 天筛选。统计按本地时区的自然日汇总，跨夏令时不会把会话算到相邻一天；空白草稿和未列入用户会话列表的子代理记录不计入。界面文案跟随宿主语言切换。活动面板只属于欢迎页，进入已有对话后不会出现。
+
+**调整**
+
+- **活动卡片与输入框同宽，并随布局自动让出空间。** 卡片不再使用独立的最大宽度，而是直接贴合输入框对话框的左右边界；窗口缩放、侧栏收合或右栏展开时即时重新对齐。平常欢迎页按整个可见窗口的光学中心摆放，上下留白均衡；底部工作台展开后改为在输入区上方的可用区域内居中，不再下沉贴住底部面板，状态栏与面板之间保留清楚的间隔，上下留白也随之对称。
+- **概览与趋势始终保持同一尺寸。** 两个页签共用同一份实测高度，切换时卡片不会缩小、长高或带动下方输入框跳动；卡片的外部投影已经去掉，只保留轻薄的边界。热图格子与趋势图随宽度连续缩放，窄到最苛刻的卡片宽度时也为较长的趋势脚注预留位置，中英文都不会因页签切换改变外框。
+- **经典与玻璃两种材质彻底分开。** 活动卡片在经典模式使用不透明的主题底色，统计格、按钮与图标全部为实色，没有背景模糊、玻璃反光或顶部高光；玻璃模式保留半透明渐变、磨砂与内高光。底部状态栏采用同一原则：经典模式深浅两色均为实色、无模糊和反光；玻璃浅色保留原来的通透效果，深色则降低模糊与饱和度、收敛描边和顶光，不再糊成厚重的一片。
+- **底部状态栏精确跟随输入框宽度。** 直接用真实对话框的边框盒宽度驱动两侧边缘，并在窗口、侧栏、右栏或材质切换后重新量取；窄屏下仍只保留必要读数，不挤压或裁字。
+
+**修复**
+
+- **切换会话时活动卡片闪现在错误页面。** 从欢迎页进入已有对话时，旧卡片可能在新页面上停留片刻才消失；现在先由样式立即封住旧画面，再等新宿主提交完成后才显示，每个宿主实例也带有独立标记，旧卡片不会串入新页面。
+- **缩放窗口时出现一帧错位。** 宽度刚变化的瞬间，卡片可能仍按上一次宽度算出的高度定位，造成一帧上下留白不均；现在在绘制前完成实测修正，新尺寸的第一帧即保持对齐。
+- **工作区名称变长后卡片压住输入框。** 较长的名称会让筛选器撑宽、标题折成两行，卡片随之长高，但旧的定位仍按原高度计算；现在持续观察卡片自身尺寸并立即重算，标题折行、数据刷新或字体载入都不会让卡片盖住输入区。
+- **右侧边栏全屏时透明叠字。** 右侧面板处于全屏模式时，主题不再把它当作普通玻璃区去透明化，而是保留宿主的不透明表面，避免浮层内容与背后的会话文字重成一片。
+
+### English
+
+This release turns the welcome page into a real, data-driven activity dashboard, and reworks the material, width and breathing room of both that card and the bottom status dock. Ghost overlays, one-frame jumps and transparent overlap around session switches and side panels are fixed along with it.
+
+> **Coming next｜Theme font switching is on the way for the next major release.** Choosing a font will follow the active theme. Rather than a small patch, it is the headline change planned for the next major version — stay tuned.
+
+**Added**
+
+- **Welcome activity dashboard.** A new-conversation welcome page now shows a real activity overview above the composer, read directly from the host's session and workspace records. **Overview** maps active sessions onto a 26-week calendar heatmap; **Trend** plots weekly active sessions as bars, switching to daily buckets for the last 30 or 7 days. The top row shows sessions, active days and active workspaces, while the charts report peak and total; filter by workspace and by all time / last 30 days / last 7 days. Counts follow local calendar days and stay stable across daylight-saving changes; blank drafts and retained subagent rows outside the user's session list are excluded. Labels follow the host language. The dashboard belongs only to the welcome page and never appears inside an existing conversation.
+
+**Changed**
+
+- **The activity card now shares the composer's width and yields space automatically.** Its independent max-width is gone: both edges follow the real composer border box, so resizing the window, collapsing the rail or opening the right panel realigns it immediately. On the normal welcome page it sits at the optical centre of the visible window with equal air above and below. When the bottom workbench opens it centres inside the available hero area instead of sinking against the panel, keeping a clear gap above the workbench and balanced margins around the card.
+- **Overview and Trend keep one size.** Both tabs share the same measured height, so switching never shrinks or grows the card or makes the composer jump. The outer drop shadow is removed, leaving a light, crisp boundary. Heatmap cells and trends scale continuously with width, and even at the narrowest usable card the longer trend footnote is reserved for both views and both languages so the outer box cannot change on a tab click.
+- **Classic and glass are now genuinely separate materials.** In Classic the activity card uses an opaque theme surface, with solid stat tiles, buttons and icons: no backdrop blur, glass sheen or top highlight. Glass keeps the translucent gradient, frost and inner highlight. The bottom status dock follows the same rule: solid surfaces with no blur or sheen in both Classic light and dark; Glass keeps its airy light look, while dark glass now uses lighter blur, gentler saturation, a quieter rim and a softer top gleam instead of a heavy frosted slab.
+- **The bottom status dock tracks the composer's width precisely.** Its edges are driven by the real dialog's border box and remeasured after window, rail, right-panel or material changes. Narrow layouts still keep only the readings that matter, without crowding or clipping text.
+
+**Fixed**
+
+- **The activity card flashing on the wrong page during a session switch.** Leaving the welcome page could leave the old card painted for a moment over the destination; CSS now hides the old surface immediately and it becomes visible again only after React commits the matching host instance, with a per-host token preventing an old card from appearing under a new host.
+- **One-frame misalignment while resizing.** For a frame after a width change the card could still use the height computed at the previous width, leaving uneven air; the measurement correction now commits before paint, so even the first frame at a new size is aligned.
+- **A longer workspace name could make the card cover the composer.** The project selector grew and the header wrapped onto a second row, making the card taller while old positioning used the previous height. The card now observes its own rendered size and recalculates at once, so header wrapping, data refreshes and late font loads keep the gap intact.
+- **Transparent text overlap in a full-screen right sidebar.** When a right-hand panel is in full-screen mode the theme no longer strips its background as though it were ordinary glass; the host's opaque surface is preserved so floating controls never blend into the conversation text underneath.
+
 ## [1.0.15] — 2026-12-24
 
 ### 中文

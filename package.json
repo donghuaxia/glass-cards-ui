@@ -1,7 +1,7 @@
 {
   "name": "glass-cards-ui",
-  "version": "1.0.15",
-  "description": "浮岛式玻璃卡片皮肤：玻璃材质、13 套渐变配色、明暗与宿主同步。A floating-island glass skin: glass panels, 13 gradient palettes, host-synced light and dark.",
+  "version": "1.0.16",
+  "description": "浮岛式界面皮肤：欢迎页活动面板、自适应底部状态栏、玻璃与经典材质、13 套配色及与宿主同步的明暗。A floating-island interface skin with a welcome-page activity dashboard, adaptive status dock, glass and classic materials, 13 palettes and host-synced light and dark.",
   "icon": "./assets/icon-180.png",
   "type": "module",
   "license": "MIT",

@@ -1,7 +1,7 @@
 {
   "id": "islands-ui-plus",
   "name": "Glass Cards UI",
-  "tagline": "浮岛式玻璃卡片界面：玻璃材质、13 套渐变配色、与宿主同步的明暗切换",
+  "tagline": "浮岛式界面皮肤：欢迎页活动面板、自适应状态栏、玻璃与经典材质、13 套配色",
   "accent": "#4176e6",
   "bodyAttr": "data-islands-ui",
   "package": "glass-cards-ui",
