@@ -1,6 +1,6 @@
 {
   "name": "glass-cards-ui",
-  "version": "1.0.17",
+  "version": "1.0.18",
   "description": "浮岛式界面皮肤：欢迎页活动面板、自适应底部状态栏、玻璃与经典材质、13 套配色及与宿主同步的明暗。A floating-island interface skin with a welcome-page activity dashboard, adaptive status dock, glass and classic materials, 13 palettes and host-synced light and dark.",
   "icon": "./assets/icon-180.png",
   "type": "module",

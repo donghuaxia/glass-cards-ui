@@ -3305,6 +3305,7 @@ function createYieldGuard(deps) {
     const WORKSPACE_ATTR = 'data-islands-workspace-collapsed';
     /** Inline no-op that wakes the desktop caption-colour observer. */
     const CAPTION_SYNC_PROPERTY = '--isl-caption-sync';
+    let captionSyncRevision = 0;
     /** Escape hatch, session scoped so the next launch re-runs the check. */
     const FORCE_KEY = 'dsh-islands-ui-plus:force';
     /**
@@ -3605,6 +3606,24 @@ function createYieldGuard(deps) {
     /** "Don't ask again" — session only, never persisted, gone on reload. */
     let yieldPromptMuted = false;
 
+    /**
+     * Ask the desktop caption-colour observer to re-read the active tokens.
+     * It watches body's style and dark-theme attributes, while palette and
+     * material changes only touch the skin's own attributes. A fresh value on
+     * every change guarantees a style mutation even when consecutive skins
+     * share the same brightness (for example two light palettes).
+     */
+    function syncNativeCaption() {
+      const body = document.body;
+      if (body === null) return;
+      if (enabled && !skinSuspended && body.hasAttribute(ATTRIBUTE)) {
+        captionSyncRevision += 1;
+        body.style.setProperty(CAPTION_SYNC_PROPERTY, String(captionSyncRevision));
+      } else {
+        body.style.removeProperty(CAPTION_SYNC_PROPERTY);
+      }
+    }
+
     function syncAttribute() {
       const body = document.body;
       if (body === null) return;
@@ -3615,10 +3634,10 @@ function createYieldGuard(deps) {
         // data-ds-dark-theme, not the skin's data-islands-ui, so the caption is
         // otherwise measured before this attribute turns the token white.
         // Writing the custom property nudges that observer to re-measure.
-        body.style.setProperty(CAPTION_SYNC_PROPERTY, '1');
+        syncNativeCaption();
       } else {
         body.removeAttribute(ATTRIBUTE);
-        body.style.removeProperty(CAPTION_SYNC_PROPERTY);
+        syncNativeCaption();
         // The skin's collapse is its own state; turning the skin off must hand
         // the sidebar back to the host exactly as it was. Publishing through
         // the helper also resets the top bar's aria state.
@@ -3784,6 +3803,7 @@ function createYieldGuard(deps) {
         body.setAttribute('data-islands-accent', '');
         body.style.setProperty('--isl-accent', color);
       }
+      syncNativeCaption();
     }
 
     function storeAccent(color) {
@@ -3904,6 +3924,7 @@ function createYieldGuard(deps) {
         html.removeAttribute('data-islands-dark');
         if (body !== null) body.removeAttribute('data-ds-dark-theme');
       }
+      syncNativeCaption();
     }
 
     function storeTheme(mode) {
@@ -3933,6 +3954,7 @@ function createYieldGuard(deps) {
       if (body === null) return;
       if (id === 'classic') body.removeAttribute('data-islands-palette');
       else body.setAttribute('data-islands-palette', id);
+      syncNativeCaption();
     }
 
     function storePalette(id) {
@@ -3961,6 +3983,7 @@ function createYieldGuard(deps) {
       if (body === null) return;
       if (mode === 'classic') body.removeAttribute('data-islands-glass');
       else body.setAttribute('data-islands-glass', '');
+      syncNativeCaption();
     }
 
     function storeMaterial(mode) {
@@ -8895,6 +8918,31 @@ body[data-islands-ui] [data-menu-material]:not([style*='--dsh-model-anchor']):no
 }
 `;
 
+const ISL_CAPTION_SURFACE_CSS = `/* Native Windows title bar · give Electron the colour the page actually shows.
+   Glass paints the caption strip as the fill token (a translucent surface) over
+   the accent-washed canvas. Chromium composites those layers into an opaque
+   colour; Electron reads the probe's RGBA fill directly when it sets the native
+   titleBarOverlay, so the window buttons ended up brighter than the strip.
+   Resolve the same wash into an opaque token and use it for both surfaces.
+   Classic has no wash and already uses the opaque surface token. */
+body[data-islands-ui][data-islands-glass] {
+  --isl-caption-fill: color-mix(in srgb,
+    var(--isl-surface) 58%,
+    color-mix(in srgb, var(--isl-accent) 15%, var(--isl-canvas)));
+}
+body[data-islands-ui]:not([data-islands-glass]) {
+  --isl-caption-fill: var(--isl-surface);
+}
+body[data-islands-ui] [data-islands-part~='layout-frame']::before {
+  --dsw-specific-sidebar-fill: var(--isl-caption-fill) !important;
+  background-color: var(--isl-caption-fill) !important;
+}
+body[data-islands-ui] > span[style*="background-color: var(--dsw-specific-sidebar-fill)"] {
+  --dsw-specific-sidebar-fill: var(--isl-caption-fill) !important;
+  background-color: var(--isl-caption-fill) !important;
+}
+`;
+
 const ISL_CREDIT_PANEL_CSS = `/* Credit balance popover: centre it horizontally on the WB balance button.
    The widget normally pins the 248px panel to the trigger's left edge. Bind the
    trigger as a CSS anchor so the panel follows its width and position. */
@@ -8906,6 +8954,62 @@ body[data-islands-ui] .dsm-workbuddy-composer-panel[role='dialog'] {
   position-anchor: --isl-credit-trigger;
   left: max(12px, calc(anchor(center) - 124px)) !important;
   right: auto !important;
+}
+`;
+
+const ISL_COMPOSER_FIT_CSS = `/* Composer footer · keep the six island capsules in one quiet row.
+
+   At the default 672px card width the host's 12px gaps and the extra gap around
+   the zero-width activity seat make the trailing group wrap below + / permission.
+   Tighten only this footer's spacing and icon-button padding, and remove the
+   empty activity seat from the flex layout. Its slot selector is semantic, so
+   real activity content still renders (and participates in flex layout). */
+body[data-islands-ui] [data-composer-card] > div:has(.isl-mcTriggerWrap) {
+  column-gap: 6px !important;
+}
+
+body[data-islands-ui] [data-composer-card] > div:has(.isl-mcTriggerWrap) > :first-child,
+body[data-islands-ui] [data-composer-card] > div:has(.isl-mcTriggerWrap) > div:has(.isl-mcTriggerWrap),
+body[data-islands-ui] [data-composer-card] > div:has(.isl-mcTriggerWrap) > div:has(.isl-mcTriggerWrap) > div:has(.isl-effortPillWrap) {
+  gap: 6px !important;
+}
+
+body[data-islands-ui] [data-composer-card] > div:has(.isl-mcTriggerWrap) > div:has(.isl-mcTriggerWrap) > div:has(> [data-slot='conversation.input.activity']:empty) {
+  display: none !important;
+}
+
+body[data-islands-ui] [data-composer-card] > div:has(.isl-mcTriggerWrap) > :first-child > button:first-of-type {
+  min-width: 0 !important;
+  padding-left: 7px !important;
+  padding-right: 7px !important;
+}
+
+body[data-islands-ui] [data-composer-card] > div:has(.isl-mcTriggerWrap) > :first-child > div button {
+  padding-left: 7px !important;
+  padding-right: 7px !important;
+}
+
+body[data-islands-ui] [data-composer-card] .dsm-workbuddy-composer-credits-trigger {
+  padding-left: 6px !important;
+  padding-right: 6px !important;
+}
+
+/* The balance trigger also contains a dim "· 跟随全局" session-mode span.
+   It is easy to miss at 12px, but still reserves roughly a third of the pill,
+   leaving a conspicuous empty tail. Keep the compact composer capsule limited
+   to the balance readout; the full session mode remains in the credits dialog. */
+body[data-islands-ui] [data-composer-card] .dsm-workbuddy-composer-credits-mode {
+  display: none !important;
+}
+
+body[data-islands-ui] [data-composer-card] .isl-effortPill {
+  padding-left: 6px !important;
+  padding-right: 3px !important;
+}
+
+body[data-islands-ui] [data-composer-card] .isl-mcTrigger {
+  padding-left: 3px !important;
+  padding-right: 3px !important;
 }
 `;
 
@@ -13781,6 +13885,7 @@ body[data-islands-ui] .-nJfIa_panel[role="dialog"][aria-label="Token 用量"] {
     function installDockDom() {
       if (typeof document === 'undefined' || document.body === null) return () => {};
       const mounts = new Map();
+      const fitStates = new Map();
       let frame = 0;
 
       const mountReact = (host, element) => {
@@ -13817,19 +13922,25 @@ body[data-islands-ui] .-nJfIa_panel[role="dialog"][aria-label="Token 用量"] {
       // A CSS percentage covers the first frame; this exact measurement also
       // survives sidebars, window resizes, embedded layouts and 经典/玻璃
       // switches without copying a hard-coded width or changing the card.
+      const findComposerCard = (dock) => {
+        let scope = dock.parentElement;
+        for (let depth = 0; scope !== null && scope !== document.body && depth < 4; depth += 1) {
+          if (scope.nodeType === 1) {
+            if (scope.matches && scope.matches('[data-composer-card]')) return scope;
+            for (let i = 0; i < scope.children.length; i += 1) {
+              if (scope.children[i].matches && scope.children[i].matches('[data-composer-card]')) return scope.children[i];
+            }
+            const nested = scope.querySelector('[data-composer-card]');
+            if (nested !== null) return nested;
+          }
+          scope = scope.parentElement;
+        }
+        return null;
+      };
+
       const fitDock = (dock) => {
         try {
-          const parent = dock.parentElement;
-          let card = null;
-          if (parent) {
-            for (let i = 0; i < parent.children.length; i += 1) {
-              if (parent.children[i].matches && parent.children[i].matches('[data-composer-card]')) {
-                card = parent.children[i];
-                break;
-              }
-            }
-            if (card === null) card = parent.querySelector('[data-composer-card]');
-          }
+          const card = findComposerCard(dock);
           if (card === null || typeof card.getBoundingClientRect !== 'function') {
             dock.style.removeProperty('--isl-dock-frame-width');
             return;
@@ -13848,6 +13959,45 @@ body[data-islands-ui] .-nJfIa_panel[role="dialog"][aria-label="Token 用量"] {
         }
       };
 
+      // The host can render the real slot dock itself (new-conversation and
+      // normal conversation variants). Those docks are not in `mounts`, but
+      // they still need the composer width and a resize observer.
+      const trackDock = (dock) => {
+        const card = findComposerCard(dock);
+        const existing = fitStates.get(dock);
+        if (existing !== undefined && existing.card === card) {
+          fitDock(dock);
+          return;
+        }
+        if (existing !== undefined) {
+          try { if (existing.resizeObserver) existing.resizeObserver.disconnect(); } catch (error) {}
+          fitStates.delete(dock);
+        }
+        if (card === null) {
+          fitDock(dock);
+          return;
+        }
+        let resizeObserver = null;
+        try {
+          if (typeof ResizeObserver === 'function') {
+            resizeObserver = new ResizeObserver(() => fitDock(dock));
+            resizeObserver.observe(card);
+          }
+        } catch (error) {
+          resizeObserver = null;
+        }
+        fitStates.set(dock, { card, resizeObserver });
+        fitDock(dock);
+      };
+
+      const untrackDock = (dock) => {
+        const entry = fitStates.get(dock);
+        if (entry === undefined) return;
+        try { if (entry.resizeObserver) entry.resizeObserver.disconnect(); } catch (error) {}
+        try { dock.style.removeProperty('--isl-dock-frame-width'); } catch (error) {}
+        fitStates.delete(dock);
+      };
+
       const mountInto = (dock) => {
         if (mounts.has(dock) || hasHostStatus(dock)) return;
         const host = document.createElement('div');
@@ -13862,20 +14012,7 @@ body[data-islands-ui] .-nJfIa_panel[role="dialog"][aria-label="Token 用量"] {
             sessionId: null,
           }),
         );
-        let resizeObserver = null;
-        try {
-          const parent = dock.parentElement;
-          const card = parent
-            ? Array.prototype.slice.call(parent.children).find((node) => node.matches && node.matches('[data-composer-card]'))
-              || parent.querySelector('[data-composer-card]')
-            : null;
-          if (card !== null && typeof ResizeObserver === 'function') {
-            resizeObserver = new ResizeObserver(() => fitDock(dock));
-            resizeObserver.observe(card);
-          }
-        } catch (error) {}
-        fitDock(dock);
-        mounts.set(dock, { host, unmount, resizeObserver });
+        mounts.set(dock, { host, unmount });
       };
 
       const readPressure = () => {
@@ -13897,16 +14034,19 @@ body[data-islands-ui] .-nJfIa_panel[role="dialog"][aria-label="Token 用量"] {
       const sync = () => {
         frame = 0;
         const docks = Array.prototype.slice.call(document.querySelectorAll('[data-composer-dock]'));
-        for (const dock of docks) mountInto(dock);
-        for (const [dock] of mounts) fitDock(dock);
+        for (const dock of docks) {
+          mountInto(dock);
+          trackDock(dock);
+        }
+        for (const dock of Array.from(fitStates.keys())) {
+          if (docks.indexOf(dock) === -1) untrackDock(dock);
+        }
         for (const [dock, entry] of Array.from(mounts)) {
           // If the host started rendering the real slot dock (composer variant),
           // drop ours so two bars never stack.
           if (docks.indexOf(dock) === -1 || hasHostStatus(dock)) {
-            try { if (entry.resizeObserver) entry.resizeObserver.disconnect(); } catch (error) {}
             entry.unmount();
             try { entry.host.remove(); } catch (error) {}
-            try { dock.style.removeProperty('--isl-dock-frame-width'); } catch (error) {}
             mounts.delete(dock);
           }
         }
@@ -13919,20 +14059,24 @@ body[data-islands-ui] .-nJfIa_panel[role="dialog"][aria-label="Token 用量"] {
 
       const observer = new MutationObserver(schedule);
       observer.observe(document.body, { childList: true, subtree: true, characterData: true });
-      window.addEventListener('resize', readPressure);
+      const onWindowResize = () => {
+        readPressure();
+        schedule();
+      };
+      window.addEventListener('resize', onWindowResize);
       sync();
 
       return () => {
         if (frame !== 0) window.cancelAnimationFrame(frame);
         observer.disconnect();
-        window.removeEventListener('resize', readPressure);
+        window.removeEventListener('resize', onWindowResize);
+        for (const dock of Array.from(fitStates.keys())) untrackDock(dock);
         for (const [dock, entry] of mounts) {
-          try { if (entry.resizeObserver) entry.resizeObserver.disconnect(); } catch (error) {}
           entry.unmount();
           try { entry.host.remove(); } catch (error) {}
-          try { dock.style.removeProperty('--isl-dock-frame-width'); } catch (error) {}
         }
         mounts.clear();
+        fitStates.clear();
       };
     }
 
@@ -14376,6 +14520,7 @@ body[data-islands-ui] .-nJfIa_panel[role="dialog"][aria-label="Token 用量"] {
               if (body !== null) {
                 if (snapshot.active?.colorScheme === 'dark') body.setAttribute('data-ds-dark-theme', '');
                 else body.removeAttribute('data-ds-dark-theme');
+                syncNativeCaption();
               }
             }
             publishPrefs();
@@ -14397,7 +14542,7 @@ body[data-islands-ui] .-nJfIa_panel[role="dialog"][aria-label="Token 用量"] {
           const override = document.createElement('style');
           override.dataset.plugin = 'dsh-islands-ui-plus';
           override.dataset.pluginCss = 'dsh-islands-ui-plus/theme.css';
-          override.textContent = THEME_OVERRIDE_CSS + '\n' + ISL_DOCK_CSS + '\n' + ISL_ACTIVITY_CSS + '\n' + ISL_TYPOGRAPHY_CSS + '\n' + ISL_MODEL_CAROUSEL_CSS + '\n' + ISL_REASONING_WHEEL_CSS + '\n' + ISL_WHEEL_THEME_CSS + '\n' + ISL_ATTACHMENT_PREVIEW_CSS + '\n' + ISL_PERMISSION_MENU_CSS + '\n' + ISL_CREDIT_PANEL_CSS + '\n' + ISL_MODEL_TRIGGER_GLASS_CSS + '\n' + ISL_SLASH_MENU_CSS + '\n' + ISL_STATUS_POPOVER_CSS;
+          override.textContent = THEME_OVERRIDE_CSS + '\n' + ISL_DOCK_CSS + '\n' + ISL_ACTIVITY_CSS + '\n' + ISL_TYPOGRAPHY_CSS + '\n' + ISL_MODEL_CAROUSEL_CSS + '\n' + ISL_REASONING_WHEEL_CSS + '\n' + ISL_WHEEL_THEME_CSS + '\n' + ISL_ATTACHMENT_PREVIEW_CSS + '\n' + ISL_PERMISSION_MENU_CSS + '\n' + ISL_CAPTION_SURFACE_CSS + '\n' + ISL_CREDIT_PANEL_CSS + '\n' + ISL_COMPOSER_FIT_CSS + '\n' + ISL_MODEL_TRIGGER_GLASS_CSS + '\n' + ISL_SLASH_MENU_CSS + '\n' + ISL_STATUS_POPOVER_CSS;
           styleTag = tag;
           document.head.appendChild(tag);
           document.head.appendChild(override);
@@ -14413,6 +14558,7 @@ body[data-islands-ui] .-nJfIa_panel[role="dialog"][aria-label="Token 用量"] {
                document.body.style.removeProperty('--isl-type-leading');
                document.body.style.removeProperty('--isl-type-weight');
                document.body.style.removeProperty('--isl-type-strong-weight');
+               syncNativeCaption();
              }
              document.body?.removeAttribute('data-islands-rail-minimal');
              document.documentElement?.removeAttribute('data-islands-theme');

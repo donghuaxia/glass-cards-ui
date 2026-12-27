@@ -8,6 +8,28 @@ publish.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.18] — 2026-12-27
+
+### 中文
+
+这个版本集中修复了输入区工具条、底部状态栏和桌面标题栏的对齐与配色：六项输入控件在默认窗口宽度下保持一行，余额胶囊只保留紧凑读数，窗口按钮区与页面标题带使用同一底色。
+
+**修复**
+
+- **输入区六项控件保持一行。** 收紧输入卡片底部工具条的间距与图标按钮内边距，并收起没有内容的活动占位；加号、权限、模型、修为、余额与发送控件在默认宽度下不再换行。余额胶囊隐藏重复的“跟随全局”模式后缀并收紧留白，完整模式仍可在用量弹层中查看。
+- **底部状态栏精确贴合输入框。** 同时追踪插件挂载的与宿主原生渲染的状态栏，按真实输入卡片的宽度更新并监听尺寸变化；窗口缩放、侧栏或布局改变后不再沿用旧宽度。
+- **桌面标题栏跟随界面取色。** 切换明暗、配色或玻璃／经典材质后，Windows 原生标题栏与窗口按钮区会重新读取颜色；浅色和深色玻璃都使用与可见标题带一致的不透明合成色，消除右侧窗口按钮区与左侧标题带的色差，经典材质使用与页面相同的实色表面。
+
+### English
+
+This release focuses on the colour and alignment of the composer toolbar, bottom status dock and desktop title bar. Six composer controls stay on one row at the default window width, the balance pill keeps only its compact readout, and the native window buttons share the page caption strip's colour.
+
+**Fixed**
+
+- **Keep the six composer controls on one row.** Footer spacing and icon-button padding are tightened, and the empty activity placeholder is collapsed so the plus, permission, model, reasoning, balance and send controls no longer wrap at the default width. The balance capsule hides its redundant `Follow global` mode suffix and trims its padding; the full mode remains available in the usage popover.
+- **Make the bottom status dock match the composer.** Docks mounted by the skin and docks rendered natively by the host are both tracked against the real composer card's width, with resize observation. Stale widths no longer remain after the window, sidebars or layout change.
+- **Match the desktop title bar to the interface.** After a light/dark, palette or glass/classic change, the Windows native caption and window-button area rereads its colours. Light and dark glass now use the same opaque composite colour as the visible caption strip, removing the brightness mismatch between the window buttons and the strip; classic uses the same solid surface colour as the page.
+
 ## [1.0.17] — 2026-12-27
 
 ### 中文
