@@ -4018,6 +4018,1057 @@ function createYieldGuard(deps) {
       return React.useSyncExternalStore(subscribePrefs, prefsSnapshotOf);
     }
 
+const ISL_TYPOGRAPHY_CSS = `/* ──────────────────────────────────────────────────────────────────────────
+   Typography studio · DSH Islands UI Plus
+   Native ThemeRuntime owns font families and sizes. This layer adds reading
+   rhythm (line-height / weight) tokens on the host's published markdown API,
+   plus the settings surface and the quick-panel shortcut.
+   Everything below is scoped to the islands opt-in / typography attribute.
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* Reading-rhythm tokens consumed by host MarkdownText / tables. The font
+   family and size stay inside each host token; only rhythm is overridden. */
+body[data-islands-ui][data-islands-type] {
+  --dsw-font-markdown-base-font-weight: var(--isl-type-weight, 400);
+  --dsw-font-markdown-base-line-height: var(--isl-type-leading, 1.7);
+  --dsw-font-markdown-base: var(--isl-type-weight, 400) var(--dsh-content-font-size, 14px)/var(--isl-type-leading, 1.7) var(--dsw-font-family);
+  --dsw-font-markdown-base-strong-font-weight: var(--isl-type-strong-weight, 600);
+  --dsw-font-markdown-base-strong-line-height: var(--isl-type-leading, 1.7);
+  --dsw-font-markdown-base-strong: var(--isl-type-strong-weight, 600) var(--dsh-content-font-size, 14px)/var(--isl-type-leading, 1.7) var(--dsw-font-family);
+  --dsw-font-markdown-base-italic-font-weight: var(--isl-type-weight, 400);
+  --dsw-font-markdown-base-italic-line-height: var(--isl-type-leading, 1.7);
+  --dsw-font-markdown-base-italic: italic var(--isl-type-weight, 400) var(--dsh-content-font-size, 14px)/var(--isl-type-leading, 1.7) var(--dsw-font-family);
+  --dsw-font-markdown-base-strong-italic-font-weight: var(--isl-type-strong-weight, 600);
+  --dsw-font-markdown-base-strong-italic-line-height: var(--isl-type-leading, 1.7);
+  --dsw-font-markdown-base-strong-italic: italic var(--isl-type-strong-weight, 600) var(--dsh-content-font-size, 14px)/var(--isl-type-leading, 1.7) var(--dsw-font-family);
+  --dsw-font-markdown-table-font-weight: var(--isl-type-weight, 400);
+  --dsw-font-markdown-table-line-height: var(--isl-type-leading, 1.7);
+  --dsw-font-markdown-table: var(--isl-type-weight, 400) var(--dsh-content-font-size-secondary, 13px)/var(--isl-type-leading, 1.7) var(--dsw-font-family);
+  --dsw-font-markdown-table-head-font-weight: var(--isl-type-strong-weight, 600);
+  --dsw-font-markdown-table-head-line-height: var(--isl-type-leading, 1.7);
+  --dsw-font-markdown-table-head: var(--isl-type-strong-weight, 600) var(--dsh-content-font-size-secondary, 13px)/var(--isl-type-leading, 1.7) var(--dsw-font-family);
+}
+
+/* MarkdownText has a direct strong { font-weight: 600 } rule. The production
+   bundle scopes that class with a CSS-module prefix, so match the stable
+   module suffix as well as the readable development class. Mirror the chosen
+   emphasis weight so the weight control is not silently ignored. */
+body[data-islands-ui][data-islands-type] .markdown strong,
+body[data-islands-ui][data-islands-type] .markdown b,
+body[data-islands-ui][data-islands-type] [class*="_markdown"] strong,
+body[data-islands-ui][data-islands-type] [class*="_markdown"] b {
+  font-weight: var(--isl-type-strong-weight, 700);
+}
+
+/* Short user messages are rendered as plain runs rather than Markdown. They
+   are still reading text: include them in the chosen weight and leading so a
+   long question breathes like the assistant's reply beside it. The host class
+   is CSS-module hashed; its _plainRun suffix survives production builds. */
+body[data-islands-ui][data-islands-type] [class*="_plainRun"] {
+  font-weight: var(--isl-type-weight, 400);
+  line-height: var(--isl-type-leading, 1.7);
+}
+
+/* Settings studio -------------------------------------------------------- */
+.isl-typoPanel {
+  --isl-typo-ink: var(--dsw-alias-label-primary, var(--isl-text, #1b2530));
+  --isl-typo-muted: var(--dsw-alias-label-secondary, var(--isl-text-muted, #6b7788));
+  --isl-typo-accent-ink: color-mix(in srgb, var(--isl-accent) 74%, var(--dsw-alias-label-primary, #1b2530));
+  grid-column: 1 / -1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 16px 16px 15px;
+  border: 1px solid var(--isl-border, rgba(17, 24, 39, .1));
+  border-radius: 16px;
+  background: var(--isl-surface, #fff);
+  color: var(--isl-typo-ink);
+  container-type: inline-size;
+  container-name: isl-typo;
+}
+.isl-typoPanel *, .isl-typoPanel *::before, .isl-typoPanel *::after { box-sizing: border-box; }
+.isl-typoHead { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.isl-typoIdentity { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.isl-typoMark {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--isl-accent) 76%, #fff) 0%, var(--isl-accent) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+  font: 700 19px/1 Georgia, "Times New Roman", serif;
+  letter-spacing: -.06em;
+}
+.isl-typoMark b { font-weight: 400; opacity: .82; margin-left: 1px; }
+.isl-typoTitle { margin: 0; font-size: 14px; line-height: 20px; font-weight: 650; color: var(--isl-typo-ink); }
+.isl-typoDesc { margin: 3px 0 0; font-size: 11.5px; line-height: 17px; color: var(--isl-typo-muted); max-width: 520px; }
+.isl-typoReset {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 29px;
+  padding: 0 10px;
+  border: 1px solid var(--isl-border, rgba(17, 24, 39, .1));
+  border-radius: 9px;
+  background: var(--isl-surface-muted, rgba(17, 24, 39, .035));
+  color: var(--isl-typo-ink);
+  font: 500 11.5px/1 var(--dsw-font-family, inherit);
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+.isl-typoReset:hover:not(:disabled) { border-color: var(--isl-border-strong, rgba(17, 24, 39, .2)); background: var(--isl-hover, rgba(17, 24, 39, .06)); }
+.isl-typoReset:disabled, .isl-typoPreset:disabled, .isl-typoSelect:disabled { opacity: .42; cursor: default; }
+.isl-typoPreset:disabled:active { transform: none; }
+.isl-typoPanel .isl-typoRange:disabled { opacity: .46; cursor: default; }
+.isl-typoReset:focus-visible, .isl-typoPreset:focus-visible, .isl-typoShortcut:focus-visible { outline: 2px solid var(--isl-accent); outline-offset: 2px; }
+
+.isl-typoPresets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.isl-typoPreset {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 8px 9px;
+  border: 1px solid var(--isl-border-soft, var(--isl-border, rgba(17, 24, 39, .1)));
+  border-radius: 12px;
+  background: var(--isl-surface-muted, rgba(17, 24, 39, .035));
+  color: var(--isl-typo-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+.isl-typoPreset:hover { border-color: var(--isl-border-strong, rgba(17, 24, 39, .22)); background: var(--isl-hover, rgba(17, 24, 39, .055)); }
+.isl-typoPreset[aria-pressed='true'] {
+  border-color: var(--isl-accent);
+  background: color-mix(in srgb, var(--isl-accent) 9%, var(--isl-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--isl-accent) 32%, transparent);
+}
+.isl-typoPreset:active { transform: translateY(1px); }
+.isl-typoGlyph {
+  flex: none;
+  width: 35px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  border: 1px solid var(--isl-border-soft, rgba(17, 24, 39, .09));
+  background: var(--isl-surface);
+  color: var(--isl-typo-accent-ink);
+  line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.isl-typoPreset[aria-pressed='true'] .isl-typoGlyph { border-color: color-mix(in srgb, var(--isl-accent) 35%, transparent); }
+.isl-typoPresetText { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.isl-typoPresetName { font-size: 11.5px; line-height: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.isl-typoPresetHint { font-size: 10px; line-height: 14px; color: var(--isl-typo-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.isl-typoBody { display: grid; grid-template-columns: minmax(0, 1fr) 248px; gap: 14px; align-items: stretch; margin-top: 14px; min-width: 0; }
+.isl-typoControls { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.isl-typoLibrary { display: flex; align-items: center; gap: 7px; min-width: 0; min-height: 23px; padding: 0 2px; }
+.isl-typoLibraryLabel {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--isl-typo-accent-ink);
+  font-size: 10.5px;
+  line-height: 16px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.isl-typoLibraryLabel::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--isl-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--isl-accent) 16%, transparent);
+}
+.isl-typoLibraryHint { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--isl-typo-muted); font-size: 10.5px; line-height: 16px; }
+.isl-typoRefresh {
+  flex: none;
+  height: 23px;
+  padding: 0 8px;
+  border: 1px solid var(--isl-border-soft, rgba(17, 24, 39, .09));
+  border-radius: 7px;
+  background: var(--isl-surface);
+  color: var(--isl-typo-ink);
+  font: 500 10.5px/1 var(--dsw-font-family, inherit);
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.isl-typoRefresh:hover:not(:disabled) { border-color: var(--isl-border-strong, rgba(17, 24, 39, .22)); background: var(--isl-surface-muted, rgba(17, 24, 39, .035)); }
+.isl-typoRefresh:disabled { opacity: .52; cursor: default; }
+.isl-typoRefresh:focus-visible { outline: 2px solid var(--isl-accent); outline-offset: 2px; }
+.isl-typoRoles { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.isl-typoRole {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px 9px 8px 10px;
+  border: 1px solid var(--isl-border-soft, rgba(17, 24, 39, .08));
+  border-radius: 11px;
+  background: var(--isl-surface-muted, rgba(17, 24, 39, .03));
+}
+.isl-typoRoleHead { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.isl-typoRoleTag {
+  flex: none;
+  min-width: 29px;
+  height: 23px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--isl-accent) 11%, transparent);
+  color: var(--isl-typo-accent-ink);
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 650;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.isl-typoRoleLabel { flex: none; width: 78px; font-size: 12px; line-height: 18px; font-weight: 600; white-space: nowrap; }
+.isl-typoSelect, .isl-typoWeight {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 0 7px;
+  border: 1px solid var(--isl-border, rgba(17, 24, 39, .12));
+  border-radius: 8px;
+  background: var(--isl-surface);
+  color: var(--isl-typo-ink);
+  font: 400 11.5px/1 var(--dsw-font-family, inherit);
+  cursor: pointer;
+  transition: border-color 140ms ease;
+}
+.isl-typoSelect:hover, .isl-typoWeight:hover { border-color: var(--isl-border-strong, rgba(17, 24, 39, .24)); }
+.isl-typoSelect:focus-visible, .isl-typoWeight:focus-visible, .isl-typoRange:focus-visible { outline: 2px solid var(--isl-accent); outline-offset: 2px; }
+.isl-typoSelect option { background-color: var(--isl-surface); color: var(--isl-typo-ink); }
+.isl-typoRoleLine { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.isl-typoSizeName { flex: none; width: 78px; padding-left: 2px; font-size: 10.5px; line-height: 16px; color: var(--isl-typo-muted); white-space: nowrap; }
+.isl-typoCustom {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid color-mix(in srgb, var(--isl-accent) 28%, var(--isl-border-soft, rgba(17, 24, 39, .09)));
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--isl-accent) 4%, var(--isl-surface));
+}
+.isl-typoCustomLabel { font-size: 10.5px; line-height: 16px; font-weight: 600; color: var(--isl-typo-ink); }
+.isl-typoCustomRow { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.isl-typoInput {
+  flex: 1;
+  min-width: 0;
+  height: 27px;
+  padding: 0 8px;
+  border: 1px solid var(--isl-border, rgba(17, 24, 39, .12));
+  border-radius: 7px;
+  background: var(--isl-surface);
+  color: var(--isl-typo-ink);
+  font: 400 11px/1.4 var(--dsw-font-family, inherit);
+}
+.isl-typoInput::placeholder { color: var(--isl-typo-muted); opacity: .72; }
+.isl-typoInput:hover { border-color: var(--isl-border-strong, rgba(17, 24, 39, .24)); }
+.isl-typoInput:focus-visible { outline: 2px solid var(--isl-accent); outline-offset: 1px; }
+.isl-typoMini {
+  flex: none;
+  height: 27px;
+  padding: 0 9px;
+  border: 1px solid var(--isl-border-soft, rgba(17, 24, 39, .09));
+  border-radius: 7px;
+  background: var(--isl-surface);
+  color: var(--isl-typo-ink);
+  font: 500 10.5px/1 var(--dsw-font-family, inherit);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.isl-typoMini:hover { border-color: var(--isl-border-strong, rgba(17, 24, 39, .22)); background: var(--isl-surface-muted, rgba(17, 24, 39, .035)); }
+.isl-typoMiniPrimary {
+  border-color: color-mix(in srgb, var(--isl-accent) 52%, transparent);
+  background: color-mix(in srgb, var(--isl-accent) 13%, var(--isl-surface));
+  color: var(--isl-typo-accent-ink);
+  font-weight: 650;
+}
+.isl-typoMiniPrimary:hover { border-color: var(--isl-accent); background: color-mix(in srgb, var(--isl-accent) 20%, var(--isl-surface)); }
+.isl-typoMini:focus-visible { outline: 2px solid var(--isl-accent); outline-offset: 2px; }
+.isl-typoCustomHelp { margin: 0; color: var(--isl-typo-muted); font-size: 10px; line-height: 15px; overflow-wrap: anywhere; }
+.isl-typoCustomError { color: #b5472d; }
+.isl-typoValue {
+  flex: none;
+  min-width: 39px;
+  text-align: right;
+  color: var(--isl-typo-accent-ink);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Quiet custom range controls; native keyboard and screen-reader semantics. */
+.isl-typoPanel .isl-typoRange {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  accent-color: var(--isl-accent);
+}
+.isl-typoPanel .isl-typoRange::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(to right, var(--isl-accent) 0 var(--isl-range-pct, 50%), color-mix(in srgb, var(--isl-accent) 14%, var(--isl-border, rgba(17, 24, 39, .12))) var(--isl-range-pct, 50%) 100%);
+}
+.isl-typoPanel .isl-typoRange::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  border: 2px solid var(--isl-accent);
+  background: var(--isl-surface);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .2);
+  transition: transform 120ms ease;
+}
+.isl-typoPanel .isl-typoRange:hover::-webkit-slider-thumb { transform: scale(1.1); }
+.isl-typoPanel .isl-typoRange::-moz-range-track { height: 4px; border-radius: 99px; background: color-mix(in srgb, var(--isl-accent) 16%, var(--isl-border)); }
+.isl-typoPanel .isl-typoRange::-moz-range-progress { height: 4px; border-radius: 99px; background: var(--isl-accent); }
+.isl-typoPanel .isl-typoRange::-moz-range-thumb { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--isl-accent); background: var(--isl-surface); }
+
+.isl-typoMetrics { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); gap: 8px; min-width: 0; }
+.isl-typoMetric {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 7px 9px 7px 10px;
+  border: 1px solid var(--isl-border-soft, rgba(17, 24, 39, .08));
+  border-radius: 11px;
+  background: var(--isl-surface-muted, rgba(17, 24, 39, .03));
+}
+.isl-typoMetricLabel { font-size: 11.5px; line-height: 18px; font-weight: 600; white-space: nowrap; }
+.isl-typoMetric .isl-typoValue { min-width: 44px; margin-left: 2px; }
+.isl-typoWeight { flex: none; height: 26px; width: 82px; padding: 0 4px; font-size: 11px; }
+
+.isl-typoPreview {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--isl-border-soft, rgba(17, 24, 39, .09));
+  border-radius: 13px;
+  background: var(--isl-surface-muted, rgba(17, 24, 39, .035));
+  overflow: hidden;
+}
+.isl-typoPreviewHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 11px; border-bottom: 1px solid var(--isl-border-soft, rgba(17, 24, 39, .08)); min-width: 0; }
+.isl-typoPreviewLabel { display: inline-flex; align-items: center; gap: 6px; flex: none; font-size: 10.5px; line-height: 16px; font-weight: 650; letter-spacing: .035em; color: var(--isl-typo-muted); white-space: nowrap; }
+.isl-typoLiveDot { width: 5px; height: 5px; border-radius: 50%; background: var(--isl-accent); box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--isl-accent) 16%, transparent); }
+.isl-typoPreviewMeta { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--isl-typo-muted); font-size: 10px; line-height: 15px; font-variant-numeric: tabular-nums; }
+.isl-typoPaper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  min-width: 0;
+  margin: 9px;
+  padding: 12px 12px 11px;
+  border: 1px solid var(--isl-border-soft, rgba(17, 24, 39, .08));
+  border-radius: 10px;
+  background: var(--isl-surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .035);
+  overflow: hidden;
+}
+.isl-typoSampleTitle { margin: 0; color: var(--isl-typo-ink); font-weight: 700; line-height: 1.38; overflow-wrap: anywhere; }
+.isl-typoSampleText { margin: 0; color: var(--isl-typo-ink); overflow-wrap: anywhere; }
+.isl-typoSamples { display: flex; flex-direction: column; gap: 6px; margin-top: 1px; min-width: 0; }
+.isl-typoSampleRow { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
+.isl-typoSampleKind { flex: none; width: 30px; color: var(--isl-typo-muted); font: 500 9px/16px var(--dsw-font-family, sans-serif); letter-spacing: .02em; }
+.isl-typoSampleRow code { min-width: 0; padding: 1px 5px; border-radius: 5px; background: var(--isl-surface-muted, rgba(17, 24, 39, .055)); color: var(--isl-typo-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Narrow settings panes: stack controls / preview, then presets. */
+@container isl-typo (max-width: 620px) {
+  .isl-typoPresets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container isl-typo (max-width: 575px) {
+  .isl-typoBody { grid-template-columns: minmax(0, 1fr); }
+  .isl-typoPreview { max-height: 270px; }
+}
+@container isl-typo (max-width: 380px) {
+  .isl-typoPresets { grid-template-columns: minmax(0, 1fr); }
+  .isl-typoHead { gap: 8px; }
+  .isl-typoMetrics { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Compact shortcut in the quick-panel popover. */
+.isl-typoShortcut {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 7px 8px;
+  border: 1px solid var(--isl-border-soft, rgba(17, 24, 39, .09));
+  border-radius: 10px;
+  background: var(--isl-surface-muted, rgba(17, 24, 39, .03));
+  color: var(--dsw-alias-label-primary, inherit);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.isl-typoShortcut:hover { border-color: color-mix(in srgb, var(--isl-accent) 45%, var(--isl-border, transparent)); background: color-mix(in srgb, var(--isl-accent) 7%, var(--isl-surface-muted, transparent)); }
+.isl-typoShortcutGlyph {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--isl-accent) 12%, transparent);
+  color: color-mix(in srgb, var(--isl-accent) 74%, var(--dsw-alias-label-primary, inherit));
+  font: 700 13px/1 Georgia, "Times New Roman", serif;
+  letter-spacing: -.06em;
+}
+.isl-typoShortcutText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.isl-typoShortcutTitle { font-size: 11.5px; line-height: 16px; font-weight: 600; }
+.isl-typoShortcutHint { font-size: 10px; line-height: 14px; opacity: .62; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.isl-typoShortcutChevron { flex: none; opacity: .42; font-size: 15px; line-height: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .isl-typoPanel *, .isl-typoShortcut { transition: none !important; }
+}
+`;
+
+    /* ── Typography studio ────────────────────────────────────────────────
+       Native ThemeRuntime already owns families and sizes (and persists
+       them). This layer gives those controls a friendlier, live-preview
+       home, then adds the reading rhythm the host tokens do not expose:
+       line-height and weight for body text and tables. All writes go to
+       the public theme service; nothing here edits native style nodes. */
+
+    const TYPOGRAPHY_KEY = 'dsh-islands-ui-plus:typography';
+    const TYPOGRAPHY_EVENT = 'dsh-islands-ui-plus:typography-changed';
+    const ISL_TYPO_ROLES = ['text', 'code', 'terminal'];
+    const ISL_TYPO_DEFAULT = { preset: 'inherit', leading: 1.7, weight: 400 };
+    const ISL_TYPO_LIMITS = {
+      text: { min: 10, max: 22, step: 1, fallback: 14 },
+      code: { min: 10, max: 16, step: 1, fallback: 11 },
+      terminal: { min: 10, max: 20, step: 1, fallback: 13 },
+      leading: { min: 1.4, max: 2.1, step: 0.05 },
+    };
+    const ISL_TYPO_WEIGHTS = [400, 500, 600, 700];
+    const ISL_TYPO_OTHER = '__isl_other_local_font__';
+    const ISL_TYPO_FONTS_PATH = '/glass-cards/local-fonts';
+    const ISL_TYPO_FONTS_ID = 'isl-typo-local-fonts';
+
+    /* Match the native normalizer for comparison only. Values handed to the
+       theme service still pass through its own sanitizer. */
+    function islTypoFamily(value) {
+      return String(value ?? '').split(',')
+        .map((name) => name.replace(/["'\\<>\u0000-\u001f\u007f]/gu, '').replace(/\s+/gu, ' ').trim())
+        .filter(Boolean)
+        .map((name) => /^(serif|sans-serif|monospace|cursive|fantasy|system-ui|ui-serif|ui-sans-serif|ui-monospace|ui-rounded|emoji|math|fangsong|-apple-system|blinkmacsystemfont)$/iu.test(name) ? name.toLowerCase() : '"' + name + '"')
+        .join(', ');
+    }
+
+    const ISL_TYPO_FAMILIES = {
+      modern: islTypoFamily('"Segoe UI Variable Text", "Segoe UI", "SF Pro Text", "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC", sans-serif'),
+      humanist: islTypoFamily('"Georgia", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif'),
+      monoModern: islTypoFamily('"Cascadia Code", "JetBrains Mono", "SF Mono", "Fira Code", Consolas, "PingFang SC", "Microsoft YaHei UI", monospace'),
+      monoQuiet: islTypoFamily('"Cascadia Mono", "JetBrains Mono", "SF Mono", Consolas, "PingFang SC", "Microsoft YaHei UI", monospace'),
+    };
+
+    /* System font stacks only: nothing to download, licence, or fetch. Missing
+       faces fall through to the next family in the same list. */
+    const ISL_TYPO_PRESETS = [
+      { id: 'inherit', glyph: 'Aa', glyphFont: 'var(--dsw-font-family, "Segoe UI", sans-serif)', glyphSize: '16px', glyphWeight: 500, leading: 1.7, weight: 400 },
+      { id: 'clarity', glyph: 'Aa', glyphFont: '"Segoe UI Variable Text", "Segoe UI", sans-serif', glyphSize: '19px', glyphWeight: 500, leading: 1.8, weight: 400, families: { text: ISL_TYPO_FAMILIES.modern, code: ISL_TYPO_FAMILIES.monoModern, terminal: ISL_TYPO_FAMILIES.monoModern }, sizes: { text: 15, code: 12, terminal: 13 } },
+      { id: 'humanist', glyph: '文', glyphFont: '"Georgia", "Noto Serif SC", "Songti SC", "SimSun", serif', glyphSize: '20px', glyphWeight: 400, leading: 1.9, weight: 400, families: { text: ISL_TYPO_FAMILIES.humanist, code: ISL_TYPO_FAMILIES.monoQuiet, terminal: ISL_TYPO_FAMILIES.monoQuiet }, sizes: { text: 16, code: 11, terminal: 13 } },
+      { id: 'compact', glyph: 'Aa', glyphFont: '"Segoe UI Variable Text", "Segoe UI", sans-serif', glyphSize: '15px', glyphWeight: 600, leading: 1.55, weight: 400, families: { text: ISL_TYPO_FAMILIES.modern, code: ISL_TYPO_FAMILIES.monoQuiet, terminal: ISL_TYPO_FAMILIES.monoQuiet }, sizes: { text: 13, code: 10, terminal: 12 } },
+    ];
+
+    const ISL_TYPO_PREVIEW_FALLBACK = {
+      text: '"Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif',
+      code: '"Cascadia Code", Consolas, "Microsoft YaHei", monospace',
+      terminal: '"Cascadia Mono", Consolas, "Microsoft YaHei", monospace',
+    };
+
+    const ISL_TYPO_TEXT = {
+      zh: {
+        title: '字体与排版',
+        desc: '选一组舒服的字，马上应用到文字、代码和终端。设置自动保存，也可以细调每一项。',
+        reset: '恢复默认', resetTitle: '恢复宿主默认的字体与排版',
+        roles: { text: '正文与界面', code: '代码', terminal: '终端' },
+        roleTags: { text: 'Aa', code: '</>', terminal: '>_' },
+        sizeName: '字号', familyAria: '选择{role}字体', sizeAria: '调整{role}字号',
+        sizeUnit: 'px', leading: '行高', weight: '字重',
+        leadingAria: '调整正文行高', weightAria: '调整正文字重',
+        familyLabels: { default: '宿主默认', modern: '现代无衬线', humanist: '人文衬线', monoModern: 'Cascadia Code 等宽', monoQuiet: 'Cascadia Mono 等宽' },
+        customFamily: '当前自定义',
+        weightNames: { 400: '常规', 500: '适中', 600: '半粗', 700: '加粗' },
+        weightOption: '{value} · {name}',
+        presetNames: {
+          inherit: { name: '跟随宿主', hint: '原生字体与度量' },
+          clarity: { name: '清晰易读', hint: '现代无衬线 · 舒展' },
+          humanist: { name: '温润人文', hint: '衬线正文 · 书卷气' },
+          compact: { name: '紧凑高效', hint: '小一号 · 更多内容' },
+          custom: { name: '自定义', hint: '保留你的细调' },
+        },
+        presetGroup: '排版预设',
+        previewLabel: '实时预览', previewMeta: '{size}px · {leading}× · {weight}',
+        previewTitle: '清晰，从这一行开始。',
+        previewLead: '让文字有', previewStrong: '清晰的层级', previewTail: '，也有从容的节奏。好排版不抢眼，却让每一次阅读都更省力。',
+        codeTag: 'code', codeSample: 'const calm = true;', terminalTag: 'term', terminalSample: '$ dsh --theme calm',
+        unavailable: '当前宿主未提供字体设置接口，仍可调整行高和字重。',
+        shortcutTitle: '字体与排版', shortcutChevron: '›',
+        stackGroup: '随宿主与预设组合',
+        localGroup: '本机字体 · {count} 款',
+        customGroup: '自定义',
+        customOption: '其他本机字体…',
+        manualFamily: '手动指定',
+        localLibrary: '本机字体', localLoading: '正在读取已安装字体…', refreshing: '读取中…',
+        refresh: '刷新', refreshTitle: '重新读取本机已安装的字体',
+        localReady: '已发现 {count} 款 · 在字体菜单中选择',
+        localReadyTitle: '已读取 {count} 款本机字体。展开任一角色的字体菜单，在本机字体组中直接选择；也可选「其他本机字体…」手动填写。',
+        localEmpty: '未读到字体清单 · 可选「其他本机字体…」手动填写',
+        localUnavailable: '字体清单暂不可用 · 可选「其他本机字体…」手动填写',
+        customTitle: '指定{role}的本机字体',
+        customHelp: '从已安装字体中选择，或直接输入字体名称。',
+        customPlaceholder: '例如 Microsoft YaHei UI 或 LXGW WenKai',
+        customAria: '输入{role}的本机字体名称', apply: '应用', cancel: '取消',
+        customRequired: '请先输入字体名称。',
+        customOne: '一次只能填写一个字体名称，请不要包含逗号。',
+        customTooLong: '字体名称太长了，请检查是否粘贴了多余内容。',
+      },
+      en: {
+        title: 'Typography',
+        desc: 'Pick a comfortable voice for text, code, and terminal. Changes save automatically, and every detail can be tuned.',
+        reset: 'Reset', resetTitle: 'Restore host-default fonts and rhythm',
+        roles: { text: 'Text & UI', code: 'Code', terminal: 'Terminal' },
+        roleTags: { text: 'Aa', code: '</>', terminal: '>_' },
+        sizeName: 'Size', familyAria: 'Choose {role} font', sizeAria: 'Adjust {role} size',
+        sizeUnit: 'px', leading: 'Leading', weight: 'Weight',
+        leadingAria: 'Adjust body line height', weightAria: 'Adjust body font weight',
+        familyLabels: { default: 'Host default', modern: 'Modern sans', humanist: 'Humanist serif', monoModern: 'Cascadia Code mono', monoQuiet: 'Cascadia Mono' },
+        customFamily: 'Current custom',
+        weightNames: { 400: 'Regular', 500: 'Medium', 600: 'Semibold', 700: 'Bold' },
+        weightOption: '{value} · {name}',
+        presetNames: {
+          inherit: { name: 'Follow host', hint: 'Native fonts & rhythm' },
+          clarity: { name: 'Clarity', hint: 'Modern sans · open' },
+          humanist: { name: 'Humanist', hint: 'Serif · bookish calm' },
+          compact: { name: 'Compact', hint: 'Tighter · fit more' },
+          custom: { name: 'Custom', hint: 'Your own tuning' },
+        },
+        presetGroup: 'Typography presets',
+        previewLabel: 'Live preview', previewMeta: '{size}px · {leading}× · {weight}',
+        previewTitle: 'Clarity, in every line.',
+        previewLead: 'Good typography stays quiet: ', previewStrong: 'clearer type', previewTail: ', a calmer rhythm, and less effort on every line.',
+        codeTag: 'code', codeSample: 'const calm = true;', terminalTag: 'term', terminalSample: '$ dsh --theme calm',
+        unavailable: 'This host has no font API; reading rhythm remains available.',
+        shortcutTitle: 'Typography', shortcutChevron: '›',
+        stackGroup: 'Host & curated stacks',
+        localGroup: 'Installed fonts · {count}',
+        customGroup: 'Custom',
+        customOption: 'Other installed font…',
+        manualFamily: 'Manual family',
+        localLibrary: 'Local fonts', localLoading: 'Reading installed fonts…', refreshing: 'Reading…',
+        refresh: 'Refresh', refreshTitle: 'Scan installed fonts again',
+        localReady: '{count} found · choose one in any font menu',
+        localReadyTitle: '{count} local font families found. Open any role menu and choose from Installed fonts, or pick Other installed font… to type a name.',
+        localEmpty: 'No font list found · choose Other installed font… to type one',
+        localUnavailable: 'Font list unavailable · choose Other installed font… to type one',
+        customTitle: 'Choose a local font for {role}',
+        customHelp: 'Pick an installed font or type its family name. The native theme service applies it.',
+        customPlaceholder: 'e.g. Microsoft YaHei UI or LXGW WenKai',
+        customAria: 'Enter the local font family for {role}', apply: 'Apply', cancel: 'Cancel',
+        customRequired: 'Enter a font family name first.',
+        customOne: 'Enter one font family at a time, without commas.',
+        customTooLong: 'That family name is too long. Check for extra pasted text.',
+      },
+    };
+
+    let typographySnapshot = null;
+
+    function islTypoNormalize(value) {
+      const source = value !== null && typeof value === 'object' ? value : {};
+      const leading = Number(source.leading);
+      const weight = Number(source.weight);
+      const preset = typeof source.preset === 'string' && source.preset !== '' ? source.preset : ISL_TYPO_DEFAULT.preset;
+      return {
+        preset,
+        leading: Number.isFinite(leading) ? Math.round(Math.max(ISL_TYPO_LIMITS.leading.min, Math.min(ISL_TYPO_LIMITS.leading.max, leading)) * 100) / 100 : ISL_TYPO_DEFAULT.leading,
+        weight: ISL_TYPO_WEIGHTS.includes(weight) ? weight : ISL_TYPO_DEFAULT.weight,
+      };
+    }
+
+    function typographySnapshotOf() {
+      if (typographySnapshot === null) {
+        let stored = null;
+        try {
+          const raw = window.localStorage.getItem(TYPOGRAPHY_KEY);
+          if (raw !== null) stored = JSON.parse(raw);
+        } catch {
+          /* private mode or malformed draft: use defaults */
+        }
+        typographySnapshot = islTypoNormalize(stored);
+      }
+      return typographySnapshot;
+    }
+
+    function subscribeTypography(listener) {
+      window.addEventListener(TYPOGRAPHY_EVENT, listener);
+      return () => window.removeEventListener(TYPOGRAPHY_EVENT, listener);
+    }
+
+    function publishTypography() {
+      typographySnapshot = null;
+      window.dispatchEvent(new Event(TYPOGRAPHY_EVENT));
+    }
+
+    function useTypography() {
+      return React.useSyncExternalStore(subscribeTypography, typographySnapshotOf);
+    }
+
+    function islTypoStore(next, announce) {
+      typographySnapshot = islTypoNormalize(next);
+      try {
+        window.localStorage.setItem(TYPOGRAPHY_KEY, JSON.stringify(typographySnapshot));
+      } catch {
+        /* private mode: the in-memory snapshot still applies this session */
+      }
+      applyTypographyRhythm(typographySnapshot);
+      if (announce !== false) publishTypography();
+      return typographySnapshot;
+    }
+
+    /* Only the rhythm is local. Families and sizes always flow through the
+       native theme service, so native settings and this studio stay in sync. */
+    function applyTypographyRhythm(local) {
+      const body = document.body;
+      if (body === null) return;
+      const value = islTypoNormalize(local);
+      if (value.preset === 'inherit') {
+        body.removeAttribute('data-islands-type');
+        body.style.removeProperty('--isl-type-leading');
+        body.style.removeProperty('--isl-type-weight');
+        body.style.removeProperty('--isl-type-strong-weight');
+        return;
+      }
+      body.setAttribute('data-islands-type', '');
+      body.style.setProperty('--isl-type-leading', String(value.leading));
+      body.style.setProperty('--isl-type-weight', String(value.weight));
+      body.style.setProperty('--isl-type-strong-weight', value.weight >= 600 ? '700' : '600');
+    }
+
+    function islTypoApi() {
+      const service = typeof themeService === 'undefined' ? null : themeService;
+      if (!service || typeof service.getTheme !== 'function' || typeof service.setFontFamily !== 'function' || typeof service.setFontSize !== 'function') return null;
+      return service;
+    }
+
+    function islTypoNative(api) {
+      if (!api) return { families: { text: '', code: '', terminal: '' }, sizes: { text: ISL_TYPO_LIMITS.text.fallback, code: ISL_TYPO_LIMITS.code.fallback, terminal: ISL_TYPO_LIMITS.terminal.fallback } };
+      let snapshot = null;
+      try { snapshot = api.getTheme(); } catch { snapshot = null; }
+      const families = snapshot && snapshot.fontFamilies ? snapshot.fontFamilies : {};
+      const sizes = snapshot && snapshot.fontSizes ? snapshot.fontSizes : {};
+      return {
+        families: {
+          text: typeof families.text === 'string' ? families.text : '',
+          code: typeof families.code === 'string' ? families.code : '',
+          terminal: typeof families.terminal === 'string' ? families.terminal : '',
+        },
+        sizes: {
+          text: Number.isFinite(Number(sizes.text)) ? Number(sizes.text) : ISL_TYPO_LIMITS.text.fallback,
+          code: Number.isFinite(Number(sizes.code)) ? Number(sizes.code) : ISL_TYPO_LIMITS.code.fallback,
+          terminal: Number.isFinite(Number(sizes.terminal)) ? Number(sizes.terminal) : ISL_TYPO_LIMITS.terminal.fallback,
+        },
+      };
+    }
+
+    function islTypoResolved(local, native, hasApi) {
+      if (local.preset === 'inherit') return 'inherit';
+      if (local.preset === 'custom') return 'custom';
+      const preset = ISL_TYPO_PRESETS.find((item) => item.id === local.preset);
+      if (!preset || !preset.families) return 'custom';
+      if (!hasApi || !native) return local.preset;
+      if (Math.abs(local.leading - preset.leading) > 0.001 || local.weight !== preset.weight) return 'custom';
+      for (const role of ISL_TYPO_ROLES) {
+        if (islTypoFamily(native.families[role]) !== islTypoFamily(preset.families[role])) return 'custom';
+        if (native.sizes[role] !== preset.sizes[role]) return 'custom';
+      }
+      return preset.id;
+    }
+
+    function islTypoRoleLabel(role, copy) {
+      return copy.roles[role];
+    }
+
+    function islTypoApplyNativeFamily(api, role, value) {
+      if (!api || !ISL_TYPO_ROLES.includes(role)) return;
+      const next = islTypoFamily(value);
+      try {
+        if (islTypoFamily(api.getTheme().fontFamilies[role]) !== next) api.setFontFamily(role, next);
+      } catch {
+        try { api.setFontFamily(role, next); } catch { /* host API changed underneath us */ }
+      }
+    }
+
+    function islTypoApplyNativeSize(api, role, value) {
+      if (!api || !ISL_TYPO_ROLES.includes(role)) return;
+      const spec = ISL_TYPO_LIMITS[role];
+      const px = Math.max(spec.min, Math.min(spec.max, Math.round(Number(value))));
+      if (!Number.isFinite(px)) return;
+      try {
+        if (api.getTheme().fontSizes[role] !== px) api.setFontSize(role, px);
+      } catch {
+        try { api.setFontSize(role, px); } catch { /* host API changed underneath us */ }
+      }
+    }
+
+    function islTypoChoosePreset(id) {
+      const preset = ISL_TYPO_PRESETS.find((item) => item.id === id);
+      if (!preset) return;
+      const api = islTypoApi();
+      if (id !== 'inherit' && !api) return;
+      /* Commit local state first: native setters emit theme/change, whose
+         listener reads this snapshot and must already see the new rhythm. */
+      islTypoStore({ preset: preset.id, leading: preset.leading, weight: preset.weight }, false);
+      if (api) {
+        for (const role of ISL_TYPO_ROLES) {
+          islTypoApplyNativeFamily(api, role, preset.families ? preset.families[role] : '');
+          islTypoApplyNativeSize(api, role, preset.sizes ? preset.sizes[role] : ISL_TYPO_LIMITS[role].fallback);
+        }
+      }
+      publishTypography();
+    }
+
+    function islTypoChooseFamily(role, value) {
+      const api = islTypoApi();
+      if (!api || !ISL_TYPO_ROLES.includes(role)) return;
+      const current = typographySnapshotOf();
+      islTypoStore({ preset: 'custom', leading: current.leading, weight: current.weight }, false);
+      islTypoApplyNativeFamily(api, role, value);
+      publishTypography();
+    }
+
+    function islTypoChooseSize(role, value) {
+      const api = islTypoApi();
+      if (!api || !ISL_TYPO_ROLES.includes(role)) return;
+      const spec = ISL_TYPO_LIMITS[role];
+      const px = Math.max(spec.min, Math.min(spec.max, Math.round(Number(value))));
+      if (!Number.isFinite(px)) return;
+      const current = typographySnapshotOf();
+      islTypoStore({ preset: 'custom', leading: current.leading, weight: current.weight }, false);
+      islTypoApplyNativeSize(api, role, px);
+      publishTypography();
+    }
+
+    function islTypoChooseLeading(value) {
+      const current = typographySnapshotOf();
+      const raw = Number(value);
+      if (!Number.isFinite(raw)) return;
+      const leading = Math.round(Math.max(ISL_TYPO_LIMITS.leading.min, Math.min(ISL_TYPO_LIMITS.leading.max, raw)) * 100) / 100;
+      islTypoStore({ preset: 'custom', leading, weight: current.weight });
+    }
+
+    function islTypoChooseWeight(value) {
+      const current = typographySnapshotOf();
+      const weight = Number(value);
+      if (!ISL_TYPO_WEIGHTS.includes(weight)) return;
+      islTypoStore({ preset: 'custom', leading: current.leading, weight });
+    }
+
+    function islTypoFamilyOptions(role, copy) {
+      const options = [{ value: '', label: copy.familyLabels.default }];
+      if (role === 'text') {
+        options.push({ value: ISL_TYPO_FAMILIES.modern, label: copy.familyLabels.modern });
+        options.push({ value: ISL_TYPO_FAMILIES.humanist, label: copy.familyLabels.humanist });
+      } else {
+        options.push({ value: ISL_TYPO_FAMILIES.monoModern, label: copy.familyLabels.monoModern });
+        options.push({ value: ISL_TYPO_FAMILIES.monoQuiet, label: copy.familyLabels.monoQuiet });
+      }
+      return options;
+    }
+
+    /* Keep only clean, distinct family names from the local read-only catalog.
+       An unavailable/failed request returns null so the manual entry stays. */
+    function islTypoReadableFonts(payload) {
+      if (!payload || payload.ok !== true || !Array.isArray(payload.fonts)) return null;
+      const seen = new Set();
+      const fonts = [];
+      for (const value of payload.fonts) {
+        if (typeof value !== 'string') continue;
+        const name = value.replace(/[\u0000-\u001f\u007f]/gu, ' ').replace(/\s+/gu, ' ').trim();
+        if (name === '' || name.length > 96 || /[,"'\\<>`]/u.test(name)) continue;
+        const key = name.toLocaleLowerCase('en-US');
+        if (seen.has(key)) continue;
+        seen.add(key);
+        fonts.push(name);
+      }
+      return fonts;
+    }
+
+    function islTypoRangeStyle(value, min, max) {
+      const pct = Math.max(0, Math.min(100, ((Number(value) - min) / (max - min)) * 100));
+      return { '--isl-range-pct': pct.toFixed(2) + '%' };
+    }
+
+    function islTypoFormat(template, values) {
+      return String(template).replace(/\{(\w+)\}/gu, (match, key) => (key in values ? String(values[key]) : match));
+    }
+
+    function IslandsTypographySettings() {
+      const lang = useLocale() ?? 'en';
+      const copy = String(lang).toLowerCase().startsWith('zh') ? ISL_TYPO_TEXT.zh : ISL_TYPO_TEXT.en;
+      const local = useTypography();
+      const api = islTypoApi();
+      const native = islTypoNative(api);
+      const active = islTypoResolved(local, native, api !== null);
+      const nativeDirty = native.families.text !== '' || native.families.code !== '' || native.families.terminal !== ''
+        || native.sizes.text !== ISL_TYPO_LIMITS.text.fallback || native.sizes.code !== ISL_TYPO_LIMITS.code.fallback || native.sizes.terminal !== ISL_TYPO_LIMITS.terminal.fallback;
+      const canReset = local.preset !== 'inherit' || nativeDirty;
+      const [localFonts, setLocalFonts] = React.useState([]);
+      const [fontStatus, setFontStatus] = React.useState('loading');
+      const fontTicket = React.useRef(0);
+      const [customRole, setCustomRole] = React.useState(null);
+      const [customName, setCustomName] = React.useState('');
+      const [customError, setCustomError] = React.useState('');
+
+      const loadLocalFonts = (refresh) => {
+        const ticket = ++fontTicket.current;
+        setFontStatus('loading');
+        fetch(ISL_TYPO_FONTS_PATH + (refresh ? '?refresh=1' : ''), { method: 'GET', headers: { Accept: 'application/json' }, cache: 'no-store' })
+          .then((response) => {
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            return response.json();
+          })
+          .then((payload) => {
+            if (ticket !== fontTicket.current) return;
+            const list = islTypoReadableFonts(payload);
+            if (list === null) throw new Error('font catalog unavailable');
+            setLocalFonts(list);
+            setFontStatus(list.length > 0 ? 'ready' : 'empty');
+          })
+          .catch(() => {
+            if (ticket !== fontTicket.current) return;
+            setLocalFonts([]);
+            setFontStatus('unavailable');
+          });
+      };
+
+      React.useEffect(() => {
+        loadLocalFonts(false);
+        return () => { fontTicket.current += 1; };
+      }, []);
+
+      const localOptions = localFonts.map((name) => ({ value: islTypoFamily(name), label: name }));
+      const libraryHint = fontStatus === 'loading' ? copy.localLoading
+        : fontStatus === 'ready' ? islTypoFormat(copy.localReady, { count: localFonts.length })
+          : fontStatus === 'empty' ? copy.localEmpty : copy.localUnavailable;
+      const libraryTitle = fontStatus === 'ready' ? islTypoFormat(copy.localReadyTitle, { count: localFonts.length }) : libraryHint;
+
+      const roleCards = ISL_TYPO_ROLES.map((role) => {
+        const spec = ISL_TYPO_LIMITS[role];
+        const options = islTypoFamilyOptions(role, copy);
+        const knownOptions = options.concat(localOptions);
+        const currentFamily = native.families[role];
+        const known = knownOptions.find((option) => islTypoFamily(option.value) === islTypoFamily(currentFamily));
+        const selectedFamily = known ? known.value : currentFamily;
+        const unknown = !known;
+        return h(
+          'div', { className: 'isl-typoRole', key: role },
+          h(
+            'div', { className: 'isl-typoRoleHead' },
+            h('span', { className: 'isl-typoRoleTag', 'aria-hidden': true }, copy.roleTags[role]),
+            h('span', { className: 'isl-typoRoleLabel' }, copy.roles[role]),
+            h(
+              'select',
+              {
+                className: 'isl-typoSelect',
+                value: selectedFamily,
+                disabled: api === null,
+                'aria-label': islTypoFormat(copy.familyAria, { role: copy.roles[role] }),
+                title: native.families[role] || copy.familyLabels.default,
+                onChange: (event) => {
+                  const choice = event.target.value;
+                  if (choice === ISL_TYPO_OTHER) {
+                    setCustomRole(role);
+                    setCustomName('');
+                    setCustomError('');
+                    return;
+                  }
+                  islTypoChooseFamily(role, choice);
+                },
+              },
+              h('optgroup', { key: 'stacks', label: copy.stackGroup }, options.map((option) => h('option', { key: option.value || 'host', value: option.value }, option.label))),
+              localOptions.length > 0 ? h('optgroup', { key: 'local', label: islTypoFormat(copy.localGroup, { count: localOptions.length }) }, localOptions.map((option) => h('option', { key: option.value, value: option.value }, option.label))) : null,
+              h(
+                'optgroup', { key: 'custom', label: copy.customGroup },
+                unknown && currentFamily !== '' ? h('option', { key: 'current', value: currentFamily }, copy.customFamily + ' · ' + currentFamily) : null,
+                h('option', { key: 'other', value: ISL_TYPO_OTHER }, copy.customOption),
+              ),
+            ),
+          ),
+          h(
+            'div', { className: 'isl-typoRoleLine' },
+            h('span', { className: 'isl-typoSizeName' }, copy.sizeName),
+            h('input', {
+              type: 'range', className: 'isl-typoRange', min: spec.min, max: spec.max, step: spec.step,
+              value: native.sizes[role], disabled: api === null,
+              style: islTypoRangeStyle(native.sizes[role], spec.min, spec.max),
+              'aria-label': islTypoFormat(copy.sizeAria, { role: copy.roles[role] }),
+              'aria-valuetext': native.sizes[role] + copy.sizeUnit,
+              onChange: (event) => islTypoChooseSize(role, event.target.value),
+            }),
+            h('output', { className: 'isl-typoValue' }, native.sizes[role] + copy.sizeUnit),
+          ),
+          customRole === role ? h(
+            'form',
+            {
+              className: 'isl-typoCustom',
+              onSubmit: (event) => {
+                event.preventDefault();
+                const name = customName.trim();
+                if (name === '') { setCustomError(copy.customRequired); return; }
+                if (/[,\r\n]/u.test(name)) { setCustomError(copy.customOne); return; }
+                if (name.length > 96) { setCustomError(copy.customTooLong); return; }
+                islTypoChooseFamily(role, name);
+                setCustomRole(null);
+                setCustomName('');
+                setCustomError('');
+              },
+            },
+            h('label', { className: 'isl-typoCustomLabel', htmlFor: 'isl-typo-custom-' + role }, islTypoFormat(copy.customTitle, { role: copy.roles[role] })),
+            h(
+              'div', { className: 'isl-typoCustomRow' },
+              h('input', {
+                id: 'isl-typo-custom-' + role, className: 'isl-typoInput', type: 'text', list: ISL_TYPO_FONTS_ID,
+                value: customName, placeholder: copy.customPlaceholder, spellCheck: false, autoComplete: 'off', autoFocus: true,
+                'aria-label': islTypoFormat(copy.customAria, { role: copy.roles[role] }),
+                onChange: (event) => { setCustomName(event.target.value); if (customError !== '') setCustomError(''); },
+              }),
+              h('button', { type: 'submit', className: 'isl-typoMini isl-typoMiniPrimary' }, copy.apply),
+              h('button', { type: 'button', className: 'isl-typoMini', onClick: () => { setCustomRole(null); setCustomName(''); setCustomError(''); } }, copy.cancel),
+            ),
+            h('p', { className: customError === '' ? 'isl-typoCustomHelp' : 'isl-typoCustomHelp isl-typoCustomError', role: customError === '' ? undefined : 'alert' }, customError === '' ? copy.customHelp : customError),
+          ) : null,
+        );
+      });
+
+      const textSize = native.sizes.text;
+      const inheritLeading = (24 + (textSize - 14)) / textSize;
+      const previewLeading = active === 'inherit' ? inheritLeading : local.leading;
+      const previewWeight = active === 'inherit' ? 400 : local.weight;
+      const previewStrong = previewWeight >= 600 ? 700 : 600;
+      const previewTextFont = native.families.text || ISL_TYPO_PREVIEW_FALLBACK.text;
+      const previewCodeFont = native.families.code || ISL_TYPO_PREVIEW_FALLBACK.code;
+      const previewTerminalFont = native.families.terminal || ISL_TYPO_PREVIEW_FALLBACK.terminal;
+      const selectedName = copy.presetNames[active].name;
+      const leadingText = previewLeading.toFixed(2);
+      const previewMeta = islTypoFormat(copy.previewMeta, { size: textSize, leading: leadingText, weight: previewWeight });
+
+      return h(
+        'section', { className: 'isl-typoPanel', 'aria-labelledby': 'isl-typo-title' },
+        h(
+          'div', { className: 'isl-typoHead' },
+          h(
+            'div', { className: 'isl-typoIdentity' },
+            h('span', { className: 'isl-typoMark', 'aria-hidden': true }, 'A', h('b', null, 'a')),
+            h('div', null, h('h3', { id: 'isl-typo-title', className: 'isl-typoTitle' }, copy.title), h('p', { className: 'isl-typoDesc' }, copy.desc)),
+          ),
+          h('button', { type: 'button', className: 'isl-typoReset', disabled: !canReset, title: copy.resetTitle, 'aria-label': copy.resetTitle, onClick: () => islTypoChoosePreset('inherit') }, copy.reset),
+        ),
+        api === null ? h('p', { className: 'isl-typoDesc', role: 'status' }, copy.unavailable) : null,
+        h(
+          'div', { className: 'isl-typoPresets', role: 'group', 'aria-label': copy.presetGroup },
+          ISL_TYPO_PRESETS.map((preset) => {
+            const words = copy.presetNames[preset.id];
+            return h(
+              'button',
+              {
+                type: 'button', key: preset.id, className: 'isl-typoPreset', 'aria-pressed': active === preset.id,
+                disabled: api === null && preset.id !== 'inherit', title: words.name + ' — ' + words.hint,
+                onClick: () => islTypoChoosePreset(preset.id),
+              },
+              h('span', { className: 'isl-typoGlyph', 'aria-hidden': true, style: { fontFamily: preset.glyphFont, fontSize: preset.glyphSize, fontWeight: preset.glyphWeight } }, preset.glyph),
+              h('span', { className: 'isl-typoPresetText' }, h('span', { className: 'isl-typoPresetName' }, words.name), h('span', { className: 'isl-typoPresetHint' }, words.hint)),
+            );
+          }),
+        ),
+        h(
+          'div', { className: 'isl-typoBody' },
+          h(
+            'div', { className: 'isl-typoControls' },
+            h(
+              'div', { className: 'isl-typoLibrary' },
+              h('span', { className: 'isl-typoLibraryLabel' }, copy.localLibrary),
+              h('span', { className: 'isl-typoLibraryHint', title: libraryTitle }, libraryHint),
+              h('button', { type: 'button', className: 'isl-typoRefresh', disabled: fontStatus === 'loading', title: copy.refreshTitle, onClick: () => loadLocalFonts(true) }, fontStatus === 'loading' ? copy.refreshing : copy.refresh),
+            ),
+            h('div', { className: 'isl-typoRoles' }, roleCards),
+            h(
+              'div', { className: 'isl-typoMetrics' },
+              h(
+                'div', { className: 'isl-typoMetric' },
+                h('span', { className: 'isl-typoMetricLabel' }, copy.leading),
+                h('input', {
+                  type: 'range', className: 'isl-typoRange', min: ISL_TYPO_LIMITS.leading.min, max: ISL_TYPO_LIMITS.leading.max, step: ISL_TYPO_LIMITS.leading.step,
+                  value: local.leading, style: islTypoRangeStyle(local.leading, ISL_TYPO_LIMITS.leading.min, ISL_TYPO_LIMITS.leading.max),
+                  'aria-label': copy.leadingAria, 'aria-valuetext': local.leading.toFixed(2),
+                  onChange: (event) => islTypoChooseLeading(event.target.value),
+                }),
+                h('output', { className: 'isl-typoValue' }, local.leading.toFixed(2) + '×'),
+              ),
+              h(
+                'div', { className: 'isl-typoMetric' },
+                h('span', { className: 'isl-typoMetricLabel' }, copy.weight),
+                h(
+                  'select', { className: 'isl-typoWeight', value: local.weight, 'aria-label': copy.weightAria, onChange: (event) => islTypoChooseWeight(event.target.value) },
+                  ISL_TYPO_WEIGHTS.map((weight) => h('option', { key: weight, value: weight }, islTypoFormat(copy.weightOption, { value: weight, name: copy.weightNames[weight] }))),
+                ),
+              ),
+            ),
+          ),
+          h(
+            'div', { className: 'isl-typoPreview' },
+            h('div', { className: 'isl-typoPreviewHead' }, h('span', { className: 'isl-typoPreviewLabel' }, h('span', { className: 'isl-typoLiveDot', 'aria-hidden': true }), copy.previewLabel), h('span', { className: 'isl-typoPreviewMeta' }, previewMeta)),
+            h(
+              'div', { className: 'isl-typoPaper' },
+              h('p', { className: 'isl-typoSampleTitle', style: { fontFamily: previewTextFont, fontSize: (textSize + 2) + 'px' } }, copy.previewTitle),
+              h('p', { className: 'isl-typoSampleText', style: { fontFamily: previewTextFont, fontSize: textSize + 'px', lineHeight: previewLeading, fontWeight: previewWeight } }, copy.previewLead, h('strong', { style: { fontWeight: previewStrong } }, copy.previewStrong), copy.previewTail),
+              h(
+                'div', { className: 'isl-typoSamples', 'aria-hidden': true },
+                h('div', { className: 'isl-typoSampleRow' }, h('span', { className: 'isl-typoSampleKind' }, copy.codeTag), h('code', { style: { fontFamily: previewCodeFont, fontSize: native.sizes.code + 'px' } }, copy.codeSample)),
+                h('div', { className: 'isl-typoSampleRow' }, h('span', { className: 'isl-typoSampleKind' }, copy.terminalTag), h('code', { style: { fontFamily: previewTerminalFont, fontSize: native.sizes.terminal + 'px' } }, copy.terminalSample)),
+              ),
+            ),
+          ),
+        ),
+        h('datalist', { id: ISL_TYPO_FONTS_ID }, localFonts.map((name) => h('option', { key: name, value: name }))),
+      );
+    }
+
     /** Subscribe to OS dark-mode changes when the user picked 'auto'. */
     function installThemeMediaListener() {
       if (typeof window.matchMedia !== 'function') return () => {};
@@ -5450,6 +6501,11 @@ function createYieldGuard(deps) {
       const label = copy.title;
       const [open, setOpen] = React.useState(false);
       const { theme, palette, material, accent } = usePrefs();
+      const typography = useTypography();
+      const typoCopy = String(lang).toLowerCase().startsWith('zh') ? ISL_TYPO_TEXT.zh : ISL_TYPO_TEXT.en;
+      const typoNative = islTypoNative(islTypoApi());
+      const typoActive = islTypoResolved(typography, typoNative, islTypoApi() !== null);
+      const typoSummary = typoCopy.presetNames[typoActive].name + ' · ' + typoNative.sizes.text + typoCopy.sizeUnit;
       const rail = useRailData();
       const slot = visibleLowerIds(rail).indexOf('glasscard');
       const btnRef = React.useRef(null);
@@ -5515,11 +6571,16 @@ function createYieldGuard(deps) {
       if (slot < 0) return null;
 
       const anchor = btnRef.current?.getBoundingClientRect();
-      // Open straight above the launcher, aligned with the sidebar column —
-      // the compact card fills the empty rail area instead of covering chat.
+      // Open beside the launcher, centred on the icon's vertical midpoint.
+      // Keep the card outside the rail so it never covers the launcher or
+      // climbs into the title bar when the window is short.
       const popStyle = anchor
-        ? { left: anchor.left - 4, bottom: window.innerHeight - anchor.top + 10 }
-        : { left: 60, bottom: 120 };
+        ? {
+            left: anchor.right + 12,
+            top: anchor.top + anchor.height / 2,
+            transform: 'translateY(-50%)',
+          }
+        : { left: 60, top: '50%', transform: 'translateY(-50%)' };
 
       const popNode = open
         ? ReactDOM.createPortal(
@@ -5618,6 +6679,24 @@ function createYieldGuard(deps) {
                     onChange: (event) => chooseAccent(event.target.value),
                   }),
                 ),
+              ),
+              h(
+                'button',
+                {
+                  type: 'button',
+                  className: 'isl-typoShortcut',
+                  title: typoCopy.shortcutTitle + ' — ' + typoSummary,
+                  onClick: () => {
+                    setOpen(false);
+                    openSettings({ section: 'Glass Cards UI' });
+                  },
+                },
+                h('span', { className: 'isl-typoShortcutGlyph', 'aria-hidden': true }, 'Aa'),
+                h('span', { className: 'isl-typoShortcutText' },
+                  h('span', { className: 'isl-typoShortcutTitle' }, typoCopy.shortcutTitle),
+                  h('span', { className: 'isl-typoShortcutHint' }, typoSummary),
+                ),
+                h('span', { className: 'isl-typoShortcutChevron', 'aria-hidden': true }, typoCopy.shortcutChevron),
               ),
             ),
             document.body,
@@ -5862,6 +6941,3777 @@ function createYieldGuard(deps) {
         h(UpdateGlyph, { phase, size: ringed ? 14 : 16 }),
         phase === 'error' ? h('span', { className: 'isl-updateErrorDot', 'aria-hidden': true }) : null,
       );
+    }
+
+const ISL_MODEL_CAROUSEL_CSS = `/* ───────────────────────────────────────────────────────────────────────────
+   Model wheel · a cover-flow selector for the composer's model seat
+   The trigger stays in the composer's quiet pill rhythm. The open panel is a
+   small warm vitrine: one crisp card faces the reader, the rest of the deck
+   recedes on a 3D arc. No new colors replace the palette; the amber accent is
+   the skin's existing peach/coral family.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+body[data-islands-ui] .isl-mcTriggerWrap {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+body[data-islands-ui] .isl-mcTrigger {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  max-width: 188px;
+  padding: 0 7px 0 7px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--isl-surface-muted, rgba(127, 127, 127, 0.09));
+  color: color-mix(in srgb, var(--dsw-alias-label-secondary, #655958) 62%, var(--dsw-alias-label-caption, #998a8c));
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
+}
+
+body[data-islands-ui] .isl-mcTrigger:hover {
+  background: color-mix(in srgb, var(--isl-surface-muted, #f0ecec) 88%, var(--isl-accent, #4176e6));
+  color: var(--dsw-alias-label-primary, #33282a);
+}
+
+body[data-islands-ui] .isl-mcTrigger[aria-expanded='true'] {
+  background: color-mix(in srgb, var(--isl-surface-muted, #f0ecec) 78%, #ee9a7d);
+  color: var(--dsw-alias-label-primary, #33282a);
+  box-shadow: inset 0 0 0 1px rgba(220, 126, 97, 0.18);
+}
+
+body[data-islands-ui] .isl-mcTrigger:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+
+body[data-islands-ui] .isl-mcTrigger:focus-visible,
+body[data-islands-ui] .isl-mcArrow:focus-visible,
+body[data-islands-ui] .isl-mcClose:focus-visible,
+body[data-islands-ui] .isl-mcApply:focus-visible,
+body[data-islands-ui] .isl-mcCard:focus-visible {
+  outline: 2px solid var(--mc-accent, #df8367);
+  outline-offset: 2px;
+}
+
+body[data-islands-ui] .isl-mcTriggerGlyph {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--mc-accent, #e38062), color-mix(in srgb, var(--mc-accent, #e38062) 62%, #ffc19b));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 3px 6px -3px var(--mc-glow, rgba(227, 128, 98, 0.5));
+}
+
+body[data-islands-ui] .isl-mcTriggerLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-islands-ui] .isl-mcTriggerChevron {
+  flex: none;
+  display: inline-flex;
+  opacity: 0.5;
+  transition: transform 0.16s ease;
+}
+
+body[data-islands-ui] .isl-mcTriggerChevron.is-open {
+  opacity: 0.78;
+  transform: rotate(180deg);
+}
+
+/* ---- The vitrine ------------------------------------------------------- */
+
+body[data-islands-ui] .isl-mcPanel {
+  position: fixed;
+  z-index: 1200;
+  isolation: isolate;
+  box-sizing: border-box;
+  padding: 16px 16px 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 26px;
+  color: #31232a;
+  background:
+    radial-gradient(85% 78% at 100% 0%, rgba(255, 198, 172, 0.58), transparent 62%),
+    radial-gradient(62% 60% at 0% 100%, rgba(255, 224, 208, 0.68), transparent 72%),
+    linear-gradient(150deg, rgba(255, 252, 249, 0.978), rgba(255, 244, 237, 0.958));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    0 0 0 1px rgba(148, 86, 70, 0.095),
+    0 34px 72px -30px rgba(94, 44, 40, 0.46),
+    0 16px 38px -19px rgba(94, 44, 40, 0.24);
+  -webkit-backdrop-filter: blur(26px) saturate(146%);
+  backdrop-filter: blur(26px) saturate(146%);
+  font-family: inherit;
+  text-align: left;
+  outline: none;
+  animation: isl-mc-arrive 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes isl-mc-arrive {
+  from { opacity: 0; transform: translateY(9px) scale(0.972); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes isl-mc-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes isl-mc-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(225, 131, 103, 0.32); }
+  50% { box-shadow: 0 0 0 4px rgba(225, 131, 103, 0); }
+}
+
+body[data-islands-ui] .isl-mcHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 38px;
+}
+
+body[data-islands-ui] .isl-mcHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+body[data-islands-ui] .isl-mcEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #a2695e;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 0.155em;
+  text-transform: uppercase;
+}
+
+body[data-islands-ui] .isl-mcPulse {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 1px;
+  border-radius: 50%;
+  background: #e1886d;
+  animation: isl-mc-breathe 2.2s ease-in-out infinite;
+}
+
+body[data-islands-ui] .isl-mcTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+body[data-islands-ui] .isl-mcTitle {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #2e2027;
+  background: none;
+  font: inherit;
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 25px;
+  letter-spacing: -0.025em;
+}
+
+body[data-islands-ui] .isl-mcCount {
+  display: inline-flex;
+  align-items: baseline;
+  padding: 1px 7px;
+  border: 1px solid rgba(160, 105, 88, 0.14);
+  border-radius: 7px;
+  color: #9d6a5d;
+  background: rgba(255, 252, 250, 0.58);
+  font-family: var(--dsh-font-family-code, "Cascadia Code", Consolas, monospace);
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 15px;
+  letter-spacing: 0.02em;
+}
+
+body[data-islands-ui] .isl-mcCountSlash {
+  color: #b7958b;
+  font-weight: 400;
+}
+
+body[data-islands-ui] .isl-mcHeadRight {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+}
+
+body[data-islands-ui] .isl-mcHint {
+  color: #a88c86;
+  font-size: 10px;
+  font-weight: 450;
+  line-height: 16px;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+}
+
+body[data-islands-ui] .isl-mcClose {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 50%;
+  color: #896960;
+  background: rgba(255, 250, 247, 0.55);
+  box-shadow: 0 3px 8px -5px rgba(87, 49, 42, 0.28);
+  font: inherit;
+  cursor: pointer;
+  appearance: none;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+body[data-islands-ui] .isl-mcClose:hover {
+  color: #4d2f2b;
+  background: rgba(255, 255, 255, 0.9);
+  transform: rotate(5deg);
+}
+
+/* ---- The deck --------------------------------------------------------- */
+
+body[data-islands-ui] .isl-mcCarousel {
+  position: relative;
+  height: 178px;
+  margin: 5px -2px 0;
+}
+
+body[data-islands-ui] .isl-mcViewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  perspective: 1100px;
+  perspective-origin: 50% 43%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body[data-islands-ui] .isl-mcViewport.is-dragging {
+  cursor: grabbing;
+}
+
+body[data-islands-ui] .isl-mcViewport.is-busy {
+  cursor: progress;
+}
+
+body[data-islands-ui] .isl-mcStage {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+body[data-islands-ui] .isl-mcCard {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  box-sizing: border-box;
+  width: 248px;
+  height: 156px;
+  margin: 0;
+  padding: 15px 17px 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--mc-accent, #e38062) 23%, #ffffff);
+  border-radius: 21px;
+  color: #32222a;
+  background: linear-gradient(148deg, #ffffff 0%, var(--mc-tint, #fff4ed) 100%);
+  box-shadow:
+    0 24px 38px -22px var(--mc-glow, rgba(227, 128, 98, 0.3)),
+    0 11px 19px -14px rgba(55, 31, 35, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  transition:
+    transform 0.46s cubic-bezier(0.22, 0.78, 0.23, 1),
+    opacity 0.36s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+body[data-islands-ui] .isl-mcViewport.is-dragging .isl-mcCard {
+  transition: none;
+  cursor: grabbing;
+}
+
+body[data-islands-ui] .isl-mcCard::before {
+  content: "";
+  position: absolute;
+  right: -34px;
+  bottom: -42px;
+  width: 138px;
+  height: 138px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--mc-accent, #e38062) 24%, transparent), transparent 68%);
+  opacity: 0.76;
+  pointer-events: none;
+}
+
+body[data-islands-ui] .isl-mcCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 38%);
+  opacity: 0.56;
+  pointer-events: none;
+}
+
+body[data-islands-ui] .isl-mcCard.is-focus {
+  border-color: color-mix(in srgb, var(--mc-accent, #e38062) 35%, #ffffff);
+  box-shadow:
+    0 29px 44px -21px var(--mc-glow, rgba(227, 128, 98, 0.34)),
+    0 13px 23px -15px rgba(55, 31, 35, 0.18),
+    inset 0 1px 0 #ffffff;
+}
+
+body[data-islands-ui] .isl-mcCard > span {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-islands-ui] .isl-mcCardTop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
+  flex: none;
+}
+
+body[data-islands-ui] .isl-mcCardMark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--mc-accent, #e38062), color-mix(in srgb, var(--mc-accent, #e38062) 64%, #ffd0ad));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 8px -4px var(--mc-glow, rgba(227, 128, 98, 0.4));
+}
+
+body[data-islands-ui] .isl-mcCardProvider {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--mc-accent, #e38062) 56%, #4f3a3e);
+  font-size: 8.5px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.105em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+}
+
+body[data-islands-ui] .isl-mcBadge,
+body[data-islands-ui] .isl-mcPrice {
+  flex: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: 17px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 650;
+  line-height: 17px;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+}
+
+body[data-islands-ui] .isl-mcBadge {
+  color: #4c659b;
+  background: rgba(226, 237, 255, 0.86);
+}
+
+body[data-islands-ui] .isl-mcBadge[data-tone='warning'] {
+  color: #955815;
+  background: rgba(255, 235, 201, 0.88);
+}
+
+body[data-islands-ui] .isl-mcBadge[data-tone='success'] {
+  color: #197458;
+  background: rgba(214, 245, 233, 0.9);
+}
+
+body[data-islands-ui] .isl-mcBadge[data-tone='danger'] {
+  color: #a13c4c;
+  background: rgba(255, 227, 232, 0.9);
+}
+
+body[data-islands-ui] .isl-mcPrice {
+  color: color-mix(in srgb, var(--mc-accent, #e38062) 75%, #5c3842);
+  background: color-mix(in srgb, var(--mc-accent, #e38062) 10%, rgba(255, 255, 255, 0.82));
+  font-family: var(--dsh-font-family-code, "Cascadia Code", Consolas, monospace);
+  font-size: 9px;
+  letter-spacing: -0.02em;
+}
+
+body[data-islands-ui] .isl-mcPrice.is-free {
+  color: #15765a;
+  background: rgba(209, 244, 230, 0.86);
+}
+
+body[data-islands-ui] .isl-mcCardBody {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 3px 0 2px;
+}
+
+body[data-islands-ui] .isl-mcCardName {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: #2d2027;
+  font-weight: 650;
+  letter-spacing: -0.034em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+body[data-islands-ui] .isl-mcCardBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 17px;
+  flex: none;
+}
+
+body[data-islands-ui] .isl-mcCardId {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--mc-accent, #e38062) 42%, #806c6e);
+  font-family: var(--dsh-font-family-code, "Cascadia Code", Consolas, monospace);
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+body[data-islands-ui] .isl-mcArrow {
+  position: absolute;
+  top: 50%;
+  z-index: 320;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-top: -15px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  color: #85635d;
+  background: rgba(255, 251, 248, 0.78);
+  box-shadow: 0 7px 16px -9px rgba(80, 46, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font: inherit;
+  cursor: pointer;
+  appearance: none;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease, opacity 0.16s ease;
+}
+
+body[data-islands-ui] .isl-mcArrow.is-left { left: 3px; }
+body[data-islands-ui] .isl-mcArrow.is-right { right: 3px; }
+
+body[data-islands-ui] .isl-mcArrow:hover:not(:disabled) {
+  color: #c26750;
+  background: rgba(255, 255, 255, 0.97);
+  transform: scale(1.08);
+}
+
+body[data-islands-ui] .isl-mcArrow:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+body[data-islands-ui] .isl-mcArrow:disabled {
+  opacity: 0.27;
+  cursor: default;
+  box-shadow: none;
+}
+
+/* ---- The ruler under the deck ---------------------------------------- */
+
+body[data-islands-ui] .isl-mcDial {
+  position: relative;
+  height: 33px;
+  margin: -4px 27px 0;
+  color: #b2887d;
+}
+
+body[data-islands-ui] .isl-mcDialTicks,
+body[data-islands-ui] .isl-mcDialMajor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 17%, #000 83%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 17%, #000 83%, transparent 100%);
+}
+
+body[data-islands-ui] .isl-mcDialTicks {
+  height: 13px;
+  opacity: 0.42;
+  background-image: repeating-linear-gradient(90deg, currentColor 0, currentColor 1px, transparent 1px, transparent 9px);
+  background-repeat: repeat-x;
+  -webkit-mask-position: 0 center;
+  mask-position: 0 center;
+}
+
+body[data-islands-ui] .isl-mcDialMajor {
+  height: 19px;
+  opacity: 0.55;
+  background-image: repeating-linear-gradient(90deg, currentColor 0, currentColor 1px, transparent 1px, transparent 45px);
+  background-repeat: repeat-x;
+}
+
+body[data-islands-ui] .isl-mcDialNeedle {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  width: 2px;
+  height: 21px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f09a7e, #d86a54);
+  box-shadow: 0 0 9px rgba(226, 117, 90, 0.53);
+  pointer-events: none;
+}
+
+body[data-islands-ui] .isl-mcDialNeedle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: #e68468;
+  box-shadow: 0 0 0 2px rgba(255, 246, 240, 0.9);
+}
+
+body[data-islands-ui] .isl-mcDialIndex {
+  position: absolute;
+  left: 50%;
+  top: 19px;
+  transform: translateX(-50%);
+  padding: 0 5px;
+  border-radius: 5px;
+  color: #956c61;
+  background: rgba(255, 249, 245, 0.62);
+  font-family: var(--dsh-font-family-code, "Cascadia Code", Consolas, monospace);
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 13px;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
+/* ---- Current → chosen ------------------------------------------------- */
+
+body[data-islands-ui] .isl-mcFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+body[data-islands-ui] .isl-mcNow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+body[data-islands-ui] .isl-mcNowDot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(226, 132, 103, 0.12);
+}
+
+body[data-islands-ui] .isl-mcNowText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+body[data-islands-ui] .isl-mcNowLabel {
+  color: #a1736a;
+  font-size: 9px;
+  font-weight: 650;
+  line-height: 12px;
+  letter-spacing: 0.115em;
+  text-transform: uppercase;
+}
+
+body[data-islands-ui] .isl-mcNowName {
+  max-width: 245px;
+  overflow: hidden;
+  color: #4b353a;
+  font-size: 12.5px;
+  font-weight: 550;
+  line-height: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+body[data-islands-ui] .isl-mcApply {
+  flex: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 15px 0 13px;
+  border: 0;
+  border-radius: 999px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #e9926d 0%, #df7d60 48%, #d86a61 100%);
+  box-shadow:
+    0 11px 21px -11px rgba(209, 99, 74, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 18px;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+body[data-islands-ui] .isl-mcApply:hover:not(:disabled) {
+  filter: brightness(1.035) saturate(1.04);
+  transform: translateY(-1px);
+  box-shadow:
+    0 14px 24px -11px rgba(209, 99, 74, 0.82),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+body[data-islands-ui] .isl-mcApply:active:not(:disabled) {
+  transform: translateY(0) scale(0.975);
+}
+
+body[data-islands-ui] .isl-mcApply:disabled,
+body[data-islands-ui] .isl-mcApply.is-current {
+  color: #96766d;
+  background: rgba(255, 250, 247, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(137, 94, 82, 0.14);
+  cursor: default;
+  transform: none;
+  filter: none;
+}
+
+body[data-islands-ui] .isl-mcApply.is-busy:disabled {
+  color: #ffffff;
+  background: linear-gradient(135deg, #e9926d 0%, #df7d60 48%, #d86a61 100%);
+  box-shadow: 0 11px 21px -11px rgba(209, 99, 74, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  opacity: 0.8;
+  cursor: progress;
+}
+
+body[data-islands-ui] .isl-mcSpinner {
+  flex: none;
+  display: inline-block;
+  box-sizing: border-box;
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid rgba(255, 255, 255, 0.38);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: isl-mc-spin 0.72s linear infinite;
+}
+
+body[data-islands-ui] .isl-mcSpinner.is-ink {
+  width: 17px;
+  height: 17px;
+  border-color: rgba(212, 112, 85, 0.2);
+  border-top-color: #d87056;
+}
+
+body[data-islands-ui] .isl-mcError {
+  margin: 4px 26px 0;
+  padding: 7px 10px;
+  border: 1px solid rgba(199, 74, 82, 0.16);
+  border-radius: 10px;
+  color: #9f343f;
+  background: rgba(255, 228, 228, 0.78);
+  font-size: 11.5px;
+  line-height: 16px;
+  word-break: break-word;
+}
+
+body[data-islands-ui] .isl-mcEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 178px;
+  color: #9d776e;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* ---- Dark mode: dusk velvet cards instead of ivory paper -------------- */
+
+body[data-islands-ui][data-ds-dark-theme] .isl-mcPanel {
+  color: #f8eee9;
+  border-color: rgba(255, 255, 255, 0.11);
+  background:
+    radial-gradient(85% 78% at 100% 0%, rgba(226, 130, 107, 0.18), transparent 63%),
+    radial-gradient(62% 60% at 0% 100%, rgba(183, 100, 90, 0.11), transparent 72%),
+    linear-gradient(150deg, rgba(46, 38, 44, 0.978), rgba(32, 27, 34, 0.966));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.085),
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 38px 76px -28px rgba(0, 0, 0, 0.72),
+    0 18px 38px -18px rgba(0, 0, 0, 0.48);
+}
+
+body[data-islands-ui][data-ds-dark-theme] .isl-mcEyebrow { color: #dca99e; }
+body[data-islands-ui][data-ds-dark-theme] .isl-mcTitle { color: #fff4ef; }
+body[data-islands-ui][data-ds-dark-theme] .isl-mcCount {
+  color: #e9c5ba;
+  background: rgba(255, 255, 255, 0.065);
+  border-color: rgba(255, 255, 255, 0.11);
+}
+body[data-islands-ui][data-ds-dark-theme] .isl-mcCountSlash { color: #b99b94; }
+body[data-islands-ui][data-ds-dark-theme] .isl-mcHint { color: #b89b93; }
+body[data-islands-ui][data-ds-dark-theme] .isl-mcClose {
+  color: #eddcd7;
+  background: rgba(255, 255, 255, 0.065);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+body[data-islands-ui][data-ds-dark-theme] .isl-mcClose:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.13);
+}
+body[data-islands-ui][data-ds-dark-theme] .isl-mcCard {
+  color: #fbf1ee;
+  border-color: color-mix(in srgb, var(--mc-accent, #e38062) 36%, #5b515a);
+  background: linear-gradient(
+    148deg,
+    color-mix(in srgb, var(--mc-accent, #e38062) 16%, #322a33) 0%,
+    color-mix(in srgb, var(--mc-accent, #e38062) 6%, #201a22) 100%
+  );
+  box-shadow:
+    0 26px 40px -22px rgba(0, 0, 0, 0.78),
+    0 10px 20px -14px rgba(0, 0, 0, 0.46),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+body[data-islands-ui][data-ds-dark-theme] .isl-mcCard.is-focus {
+  border-color: color-mix(in srgb, var(--mc-accent, #e38062) 54%, #665961);
+  box-shadow:
+    0 29px 46px -20px rgba(0, 0, 0, 0.8),
+    0 0 30px -15px var(--mc-glow, rgba(227, 128, 98, 0.3)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.17);
+}
+body[data-islands-ui][data-ds-dark-theme] .isl-mcCard::after {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0) 40%);
+  opacity: 0.72;
+}
+body[data-islands-ui][data-ds-dark-theme] .isl-mcCard::before { opacity: 0.62; }
+body[data-islands-ui][data-ds-dark-theme] .isl-mcCardProvider {
+  color: color-mix(in srgb, var(--mc-accent, #e38062) 48%, #d2c3c8);
+}
+body[data-islands-ui][data-ds-dark-theme] .isl-mcCardName { color: #fff6f2; }
+body[data-islands-ui][data-ds-dark-theme] .isl-mcCardId {
+  color: color-mix(in srgb, var(--mc-accent, #e38062) 45%, #c0b1b7);
+}
+body[data-islands-ui][data-ds-dark-theme] .isl-mcPrice {
+  color: color-mix(in srgb, var(--mc-accent, #e38062) 36%, #fff8f4);
+  background: rgba(255, 255, 255, 0.075);
+}
+body[data-islands-ui][data-ds-dark-theme] .isl-mcPrice.is-free {
+  color: #91e3c0;
+  background: rgba(43, 137, 107, 0.22);
+}
+body[data-islands-ui][data-ds-dark-theme] .isl-mcBadge { color: #b9d2ff; background: rgba(59, 98, 168, 0.28); }
+body[data-islands-ui][data-ds-dark-theme] .isl-mcBadge[data-tone='warning'] { color: #ffd39b; background: rgba(157, 100, 34, 0.35); }
+body[data-islands-ui][data-ds-dark-theme] .isl-mcBadge[data-tone='success'] { color: #9fe6cb; background: rgba(35, 130, 102, 0.32); }
+body[data-islands-ui][data-ds-dark-theme] .isl-mcBadge[data-tone='danger'] { color: #ffc2cd; background: rgba(156, 58, 77, 0.36); }
+body[data-islands-ui][data-ds-dark-theme] .isl-mcArrow {
+  color: #d9bcb3;
+  background: rgba(46, 37, 44, 0.82);
+  border-color: rgba(255, 255, 255, 0.11);
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+body[data-islands-ui][data-ds-dark-theme] .isl-mcArrow:hover:not(:disabled) {
+  color: #ffd8c6;
+  background: rgba(69, 54, 62, 0.97);
+}
+body[data-islands-ui][data-ds-dark-theme] .isl-mcDial { color: #b99b91; }
+body[data-islands-ui][data-ds-dark-theme] .isl-mcDialIndex {
+  color: #cfada3;
+  background: rgba(255, 255, 255, 0.055);
+}
+body[data-islands-ui][data-ds-dark-theme] .isl-mcNowLabel { color: #c09b91; }
+body[data-islands-ui][data-ds-dark-theme] .isl-mcNowName { color: #f0e3de; }
+body[data-islands-ui][data-ds-dark-theme] .isl-mcApply:disabled,
+body[data-islands-ui][data-ds-dark-theme] .isl-mcApply.is-current {
+  color: #bca8a8;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.085);
+}
+body[data-islands-ui][data-ds-dark-theme] .isl-mcApply.is-busy:disabled {
+  color: #ffffff;
+  background: linear-gradient(135deg, #e9926d 0%, #df7d60 48%, #d86a61 100%);
+  box-shadow: 0 11px 21px -11px rgba(72, 25, 18, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+body[data-islands-ui][data-ds-dark-theme] .isl-mcError {
+  color: #ffc5ca;
+  background: rgba(139, 46, 59, 0.34);
+  border-color: rgba(255, 141, 151, 0.2);
+}
+body[data-islands-ui][data-ds-dark-theme] .isl-mcEmpty { color: #c7aaa3; }
+
+/* ---- Compact vitrine: fitted to the composer after live feedback -------- */
+
+body[data-islands-ui] .isl-mcPanel {
+  padding: 12px 13px 11px;
+  border-radius: 22px;
+}
+
+body[data-islands-ui] .isl-mcHead {
+  min-height: 31px;
+  gap: 10px;
+}
+
+body[data-islands-ui] .isl-mcHeading { gap: 0; }
+
+body[data-islands-ui] .isl-mcEyebrow {
+  gap: 5px;
+  font-size: 8px;
+  line-height: 12px;
+}
+
+body[data-islands-ui] .isl-mcPulse {
+  width: 4px;
+  height: 4px;
+}
+
+body[data-islands-ui] .isl-mcTitleRow { gap: 6px; }
+
+body[data-islands-ui] .isl-mcTitle {
+  font-size: 16px;
+  line-height: 21px;
+}
+
+body[data-islands-ui] .isl-mcCount {
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 8.5px;
+  line-height: 14px;
+}
+
+body[data-islands-ui] .isl-mcHeadRight { gap: 7px; }
+
+body[data-islands-ui] .isl-mcHint {
+  font-size: 9px;
+  line-height: 14px;
+  letter-spacing: 0.025em;
+}
+
+body[data-islands-ui] .isl-mcClose {
+  width: 24px;
+  height: 24px;
+}
+
+body[data-islands-ui] .isl-mcCarousel {
+  height: 146px;
+  margin: 3px -2px 0;
+}
+
+body[data-islands-ui] .isl-mcViewport {
+  perspective: 1000px;
+  perspective-origin: 50% 43%;
+}
+
+body[data-islands-ui] .isl-mcCard {
+  width: 196px;
+  height: 124px;
+  padding: 11px 13px 10px;
+  border-radius: 17px;
+}
+
+body[data-islands-ui] .isl-mcCard::before {
+  right: -26px;
+  bottom: -34px;
+  width: 110px;
+  height: 110px;
+}
+
+body[data-islands-ui] .isl-mcCardTop {
+  gap: 5px;
+  min-height: 18px;
+}
+
+body[data-islands-ui] .isl-mcCardMark {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+}
+
+body[data-islands-ui] .isl-mcBadge,
+body[data-islands-ui] .isl-mcPrice {
+  height: 15px;
+  padding: 0 5px;
+  border-radius: 5px;
+  font-size: 8px;
+  line-height: 15px;
+}
+
+body[data-islands-ui] .isl-mcPrice { font-size: 8px; }
+
+body[data-islands-ui] .isl-mcCardBody { padding: 2px 0 1px; }
+
+body[data-islands-ui] .isl-mcCardBottom {
+  gap: 6px;
+  min-height: 14px;
+}
+
+body[data-islands-ui] .isl-mcCardId {
+  font-size: 8.5px;
+  line-height: 14px;
+}
+
+body[data-islands-ui] .isl-mcArrow {
+  width: 26px;
+  height: 26px;
+  margin-top: -13px;
+}
+
+body[data-islands-ui] .isl-mcDial {
+  height: 28px;
+  margin: -3px 23px 0;
+}
+
+body[data-islands-ui] .isl-mcDialTicks { height: 11px; }
+body[data-islands-ui] .isl-mcDialMajor { height: 16px; }
+
+body[data-islands-ui] .isl-mcDialNeedle {
+  top: -1px;
+  height: 18px;
+}
+
+body[data-islands-ui] .isl-mcDialIndex {
+  top: 16px;
+  padding: 0 4px;
+  font-size: 8.5px;
+  line-height: 12px;
+}
+
+body[data-islands-ui] .isl-mcFoot {
+  gap: 8px;
+  margin-top: 2px;
+}
+
+body[data-islands-ui] .isl-mcNow { gap: 6px; }
+
+body[data-islands-ui] .isl-mcNowDot {
+  width: 6px;
+  height: 6px;
+}
+
+body[data-islands-ui] .isl-mcNowLabel {
+  font-size: 8px;
+  line-height: 11px;
+}
+
+body[data-islands-ui] .isl-mcNowName {
+  max-width: 210px;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+body[data-islands-ui] .isl-mcApply {
+  gap: 5px;
+  height: 31px;
+  padding: 0 12px 0 10px;
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+body[data-islands-ui] .isl-mcSpinner {
+  width: 12px;
+  height: 12px;
+}
+
+body[data-islands-ui] .isl-mcError {
+  margin: 3px 22px 0;
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 10.5px;
+  line-height: 15px;
+}
+
+body[data-islands-ui] .isl-mcEmpty {
+  gap: 7px;
+  height: 146px;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+/* ---- Pocket wheel: a tighter, collision-free sliding deck --------------
+   The first compact pass kept perspective rotation and overlapping depth.
+   This pass uses a flat track: a 140px hero plus 68%-wide shoulders, with a
+   123.6px stride and a 6px minimum gap at every point of the snap. ------- */
+
+body[data-islands-ui] .isl-mcPanel {
+  padding: 8px 9px 7px;
+  border-radius: 18px;
+}
+
+body[data-islands-ui] .isl-mcHead {
+  align-items: center;
+  min-height: 20px;
+  gap: 8px;
+}
+
+body[data-islands-ui] .isl-mcEyebrow { display: none; }
+body[data-islands-ui] .isl-mcTitleRow { gap: 5px; }
+
+body[data-islands-ui] .isl-mcTitle {
+  font-size: 15px;
+  line-height: 19px;
+  letter-spacing: -0.02em;
+}
+
+body[data-islands-ui] .isl-mcCount {
+  padding: 0 4px;
+  border-radius: 5px;
+  font-size: 7.5px;
+  line-height: 12px;
+}
+
+body[data-islands-ui] .isl-mcHeadRight { gap: 6px; }
+
+body[data-islands-ui] .isl-mcHint {
+  font-size: 8px;
+  line-height: 12px;
+  letter-spacing: 0.02em;
+}
+
+body[data-islands-ui] .isl-mcClose {
+  width: 20px;
+  height: 20px;
+}
+
+body[data-islands-ui] .isl-mcClose svg {
+  width: 11px;
+  height: 11px;
+}
+
+body[data-islands-ui] .isl-mcCarousel {
+  height: 102px;
+  margin: 1px -2px 0;
+}
+
+body[data-islands-ui] .isl-mcViewport {
+  perspective: none;
+}
+
+body[data-islands-ui] .isl-mcStage {
+  transform-style: flat;
+}
+
+body[data-islands-ui] .isl-mcCard {
+  width: 140px;
+  height: 90px;
+  padding: 8px 10px 7px;
+  border-radius: 14px;
+  box-shadow:
+    0 15px 26px -18px var(--mc-glow, rgba(227, 128, 98, 0.3)),
+    0 6px 12px -9px rgba(55, 31, 35, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  transition:
+    transform 0.36s cubic-bezier(0.2, 0.82, 0.24, 1),
+    opacity 0.28s ease,
+    box-shadow 0.24s ease,
+    border-color 0.24s ease;
+}
+
+body[data-islands-ui] .isl-mcCard::before {
+  right: -20px;
+  bottom: -26px;
+  width: 86px;
+  height: 86px;
+}
+
+body[data-islands-ui] .isl-mcCard.is-focus {
+  box-shadow:
+    0 17px 28px -17px var(--mc-glow, rgba(227, 128, 98, 0.34)),
+    0 7px 14px -9px rgba(55, 31, 35, 0.16),
+    inset 0 1px 0 #ffffff;
+}
+
+body[data-islands-ui] .isl-mcCardTop {
+  gap: 4px;
+  min-height: 15px;
+}
+
+body[data-islands-ui] .isl-mcCardMark {
+  width: 15px;
+  height: 15px;
+  border-radius: 5px;
+}
+
+body[data-islands-ui] .isl-mcCardMark svg {
+  width: 10px;
+  height: 10px;
+}
+
+body[data-islands-ui] .isl-mcCardProvider {
+  font-size: 7px;
+  line-height: 14px;
+  letter-spacing: 0.075em;
+}
+
+body[data-islands-ui] .isl-mcBadge,
+body[data-islands-ui] .isl-mcPrice {
+  height: 12px;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 7px;
+  line-height: 12px;
+  letter-spacing: 0.005em;
+}
+
+body[data-islands-ui] .isl-mcPrice { font-size: 7px; }
+body[data-islands-ui] .isl-mcCardBody { padding: 1px 0 0; }
+
+body[data-islands-ui] .isl-mcCardBottom {
+  gap: 4px;
+  min-height: 11px;
+}
+
+body[data-islands-ui] .isl-mcCardId {
+  font-size: 7px;
+  line-height: 11px;
+}
+
+/* Movement stays on the track; the redundant over-card arrows are removed
+   from the pocket layout. Wheel, drag, card click and arrow keys all remain. */
+body[data-islands-ui] .isl-mcArrow { display: none; }
+
+body[data-islands-ui] .isl-mcDial {
+  height: 22px;
+  margin: -2px 18px 0;
+}
+
+body[data-islands-ui] .isl-mcDialTicks { height: 9px; opacity: 0.3; }
+body[data-islands-ui] .isl-mcDialMajor { height: 14px; opacity: 0.44; }
+
+body[data-islands-ui] .isl-mcDialNeedle {
+  top: -1px;
+  width: 1.5px;
+  height: 15px;
+  margin-left: -0.75px;
+}
+
+body[data-islands-ui] .isl-mcDialNeedle::after {
+  bottom: -2px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  box-shadow: 0 0 0 1.5px rgba(255, 246, 240, 0.9);
+}
+
+body[data-islands-ui] .isl-mcDialIndex {
+  top: 12px;
+  padding: 0 3px;
+  border-radius: 4px;
+  font-size: 7.5px;
+  line-height: 10px;
+  letter-spacing: 0.06em;
+}
+
+body[data-islands-ui] .isl-mcFoot {
+  gap: 6px;
+  margin-top: 2px;
+}
+
+body[data-islands-ui] .isl-mcNow { gap: 5px; }
+
+body[data-islands-ui] .isl-mcNowDot {
+  width: 5px;
+  height: 5px;
+  box-shadow: 0 0 0 2px rgba(226, 132, 103, 0.11);
+}
+
+body[data-islands-ui] .isl-mcNowLabel {
+  font-size: 7px;
+  line-height: 10px;
+  letter-spacing: 0.08em;
+}
+
+body[data-islands-ui] .isl-mcNowName {
+  max-width: 188px;
+  font-size: 10px;
+  line-height: 14px;
+}
+
+body[data-islands-ui] .isl-mcApply {
+  gap: 4px;
+  height: 24px;
+  padding: 0 9px 0 8px;
+  font-size: 10px;
+  line-height: 14px;
+}
+
+body[data-islands-ui] .isl-mcApply svg {
+  width: 11px;
+  height: 11px;
+}
+
+body[data-islands-ui] .isl-mcSpinner {
+  width: 10px;
+  height: 10px;
+  border-width: 1.3px;
+}
+
+body[data-islands-ui] .isl-mcError {
+  margin: 2px 12px 0;
+  padding: 4px 6px;
+  border-radius: 7px;
+  font-size: 10px;
+  line-height: 14px;
+}
+
+body[data-islands-ui] .isl-mcEmpty {
+  gap: 6px;
+  height: 102px;
+  font-size: 10.5px;
+  line-height: 15px;
+}
+
+@media (max-width: 640px) {
+  body[data-islands-ui] .isl-mcHint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-islands-ui] .isl-mcPanel { animation: none; }
+  body[data-islands-ui] .isl-mcCard { transition-duration: 0.01ms; }
+  body[data-islands-ui] .isl-mcPulse { animation: none; }
+  body[data-islands-ui] .isl-mcSpinner { animation-duration: 1.6s; }
+}
+
+/* Center every text row inside the model cards. Scope to the model panel so
+   the reasoning wheel, which shares the chassis class, keeps its own layout. */
+body[data-islands-ui] #isl-mc-panel .isl-mcCard:not(.isl-rwCard) {
+  text-align: center;
+}
+
+body[data-islands-ui] #isl-mc-panel .isl-mcCard:not(.isl-rwCard) .isl-mcCardTop {
+  justify-content: center;
+  text-align: center;
+}
+
+body[data-islands-ui] #isl-mc-panel .isl-mcCard:not(.isl-rwCard) .isl-mcCardProvider {
+  flex: 0 1 auto;
+  text-align: center;
+}
+
+body[data-islands-ui] #isl-mc-panel .isl-mcCard:not(.isl-rwCard) .isl-mcCardBody {
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+}
+
+body[data-islands-ui] #isl-mc-panel .isl-mcCard:not(.isl-rwCard) .isl-mcCardName {
+  width: 100%;
+  text-align: center;
+}
+
+body[data-islands-ui] #isl-mc-panel .isl-mcCard:not(.isl-rwCard) .isl-mcCardBottom {
+  justify-content: center;
+  text-align: center;
+}
+
+body[data-islands-ui] #isl-mc-panel .isl-mcCard:not(.isl-rwCard) .isl-mcCardId {
+  flex: 0 1 auto;
+  text-align: center;
+}
+`;
+
+const ISL_REASONING_WHEEL_CSS = `/* ── 修道 · five coloured realms on the pocket-wheel chassis ──────────────
+   Geometry, motion and collision-free spacing stay shared with the model
+   wheel. Each reasoning card wears the vector mark picked for its realm above
+   a centred realm label: 聚气 green, 灵泉 blue, 金珠 yellow, 莲胎
+   purple, 游龙 red. One accent per realm and a quiet coloured wash on panel.
+   Realm order → palette: 练气 green · 筑基 blue · 金丹 yellow · 元婴 purple
+   · 化神 red. Text is centred both horizontally and vertically on each card. */
+
+body[data-islands-ui] .isl-rwPanel {
+  --rw-ui-font: var(--dsw-font-family, "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif);
+  border-color: color-mix(in srgb, var(--rw-accent, #d8a11a) 22%, #fffaf3);
+  background:
+    radial-gradient(86% 76% at 100% 0%, color-mix(in srgb, var(--rw-accent, #d8a11a) 14%, transparent), transparent 62%),
+    radial-gradient(64% 62% at 0% 100%, rgba(255, 239, 215, 0.55), transparent 72%),
+    linear-gradient(150deg, rgba(255, 253, 248, 0.985), rgba(253, 248, 239, 0.972));
+}
+
+body[data-islands-ui] .isl-rwPanel .isl-mcTitle {
+  color: #342522;
+  font-family: var(--rw-ui-font);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 19px;
+  letter-spacing: -0.02em;
+}
+
+body[data-islands-ui] .isl-rwPanel .isl-mcCount {
+  color: color-mix(in srgb, var(--rw-deep, #805a00) 78%, #8f6e62);
+  border-color: color-mix(in srgb, var(--rw-accent, #d8a11a) 20%, rgba(160, 105, 88, 0.12));
+  background: color-mix(in srgb, var(--rw-accent, #d8a11a) 8%, rgba(255, 252, 248, 0.72));
+}
+
+body[data-islands-ui] .isl-rwPanel .isl-mcCountSlash {
+  color: color-mix(in srgb, var(--rw-deep, #805a00) 34%, #b7958b);
+}
+
+/* Each realm gets a more saturated paper wash than the model cards so its
+   colour is readable at a glance even on the 68%-scale shoulders. */
+body[data-islands-ui] .isl-rwCard {
+  padding: 8px 10px 7px;
+  text-align: center;
+  color: var(--rw-ink, #563b12);
+  border-color: color-mix(in srgb, var(--mc-accent, #d8a11a) 40%, #fffdf8);
+  background:
+    radial-gradient(104% 96% at 50% 0%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 66%),
+    linear-gradient(
+      148deg,
+      #fffefa 0%,
+      var(--mc-tint, #fff2c1) 56%,
+      color-mix(in srgb, var(--mc-accent, #d8a11a) 21%, var(--mc-tint, #fff2c1)) 100%
+    );
+  box-shadow:
+    0 15px 26px -17px var(--mc-glow, rgba(216, 161, 26, 0.4)),
+    0 6px 12px -9px rgba(55, 31, 35, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+body[data-islands-ui] .isl-rwCard::before {
+  right: -17px;
+  bottom: -28px;
+  width: 94px;
+  height: 94px;
+  background: radial-gradient(
+    circle at 38% 34%,
+    color-mix(in srgb, var(--mc-accent, #d8a11a) 40%, transparent),
+    transparent 66%
+  );
+  opacity: 0.82;
+}
+
+body[data-islands-ui] .isl-rwCard.is-focus {
+  border-color: color-mix(in srgb, var(--mc-accent, #d8a11a) 70%, #ffffff);
+  box-shadow:
+    0 17px 28px -15px var(--mc-glow, rgba(216, 161, 26, 0.4)),
+    0 7px 14px -8px rgba(55, 31, 35, 0.18),
+    inset 0 1px 0 #ffffff,
+    inset 0 0 0 1px color-mix(in srgb, var(--mc-accent, #d8a11a) 23%, transparent);
+}
+
+body[data-islands-ui] .isl-rwBody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  text-align: center;
+}
+
+/* The picked glyph is the card's hero: a 46px art box whose drawn strokes
+   read clearly on the 140×90 centre card and stay crisp at 68% on a shoulder.
+   Tint follows the realm accent, with a little deep ink for light-background
+   contrast and a faint coloured lift instead of a hard icon tile. */
+body[data-islands-ui] .isl-rwIcon {
+  display: block;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  color: color-mix(in srgb, var(--mc-accent, #d8a11a) 84%, var(--rw-deep, #805a00));
+  filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--mc-accent, #d8a11a) 22%, transparent));
+}
+
+body[data-islands-ui] .isl-rwIcon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+body[data-islands-ui] .isl-rwName {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 0 0 0.04em;
+  overflow: visible;
+  color: var(--rw-ink, #563b12);
+  font-family: var(--rw-ui-font);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: 0.04em;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+  -webkit-line-clamp: unset;
+}
+
+/* The needle, current dot and enter button borrow the focused realm's hue. */
+body[data-islands-ui] .isl-rwPanel .isl-mcDial {
+  color: color-mix(in srgb, var(--rw-deep, #805a00) 36%, #c7afa3);
+}
+
+body[data-islands-ui] .isl-rwPanel .isl-mcDialNeedle {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--rw-accent, #d8a11a) 68%, #ffffff), var(--rw-deep, #805a00));
+  box-shadow: 0 0 9px color-mix(in srgb, var(--rw-accent, #d8a11a) 52%, transparent);
+}
+
+body[data-islands-ui] .isl-rwPanel .isl-mcDialNeedle::after {
+  background: var(--rw-accent, #d8a11a);
+  box-shadow: 0 0 0 1.5px rgba(255, 248, 240, 0.94);
+}
+
+body[data-islands-ui] .isl-rwPanel .isl-mcNowDot {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--mc-accent, #d8a11a) 20%, transparent);
+}
+
+body[data-islands-ui] .isl-rwPanel .isl-mcApply:not(:disabled),
+body[data-islands-ui] .isl-rwPanel .isl-mcApply.is-busy:disabled {
+  color: #ffffff;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--rw-deep, #805a00) 84%, var(--rw-accent, #d8a11a)) 0%,
+    var(--rw-deep, #805a00) 52%,
+    color-mix(in srgb, var(--rw-deep, #805a00) 84%, #000000) 100%
+  );
+  box-shadow:
+    0 11px 21px -11px color-mix(in srgb, var(--rw-deep, #805a00) 74%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+body[data-islands-ui] .isl-rwPanel .isl-mcApply:hover:not(:disabled) {
+  filter: brightness(1.065) saturate(1.04);
+  box-shadow:
+    0 14px 24px -11px color-mix(in srgb, var(--rw-deep, #805a00) 78%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+/* Dusk mode keeps the ink-and-paper metaphor with deeper, saturated washes. */
+body[data-islands-ui][data-ds-dark-theme] .isl-rwPanel {
+  border-color: color-mix(in srgb, var(--rw-accent, #d8a11a) 24%, rgba(255, 255, 255, 0.11));
+  background:
+    radial-gradient(85% 78% at 100% 0%, color-mix(in srgb, var(--rw-accent, #d8a11a) 18%, transparent), transparent 63%),
+    radial-gradient(62% 60% at 0% 100%, rgba(183, 100, 90, 0.10), transparent 72%),
+    linear-gradient(150deg, rgba(44, 37, 43, 0.982), rgba(30, 26, 32, 0.972));
+}
+
+body[data-islands-ui][data-ds-dark-theme] .isl-rwPanel .isl-mcTitle { color: #fff4ec; }
+body[data-islands-ui][data-ds-dark-theme] .isl-rwPanel .isl-mcCount {
+  color: color-mix(in srgb, var(--rw-accent, #d8a11a) 36%, #f1e4dc);
+  border-color: rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.065);
+}
+body[data-islands-ui][data-ds-dark-theme] .isl-rwPanel .isl-mcCountSlash { color: #b99b94; }
+
+body[data-islands-ui][data-ds-dark-theme] .isl-rwCard {
+  border-color: color-mix(in srgb, var(--mc-accent, #d8a11a) 54%, #514651);
+  background: linear-gradient(
+    148deg,
+    color-mix(in srgb, var(--mc-accent, #d8a11a) 29%, #332a35) 0%,
+    color-mix(in srgb, var(--mc-accent, #d8a11a) 12%, #201a23) 100%
+  );
+  box-shadow:
+    0 17px 27px -17px var(--mc-glow, rgba(216, 161, 26, 0.4)),
+    0 6px 13px -9px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+body[data-islands-ui][data-ds-dark-theme] .isl-rwCard.is-focus {
+  border-color: color-mix(in srgb, var(--mc-accent, #d8a11a) 72%, #665961);
+  box-shadow:
+    0 18px 30px -16px var(--mc-glow, rgba(216, 161, 26, 0.4)),
+    0 0 30px -15px var(--mc-glow, rgba(216, 161, 26, 0.4)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.19),
+    inset 0 0 0 1px color-mix(in srgb, var(--mc-accent, #d8a11a) 27%, transparent);
+}
+
+body[data-islands-ui][data-ds-dark-theme] .isl-rwCard::before { opacity: 0.74; }
+
+body[data-islands-ui][data-ds-dark-theme] .isl-rwIcon {
+  color: color-mix(in srgb, var(--mc-accent, #d8a11a) 76%, #fff8ef);
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.3));
+}
+
+body[data-islands-ui][data-ds-dark-theme] .isl-rwName {
+  color: color-mix(in srgb, var(--mc-accent, #d8a11a) 46%, #fff8ef);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-islands-ui] .isl-rwCard {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* Taiji seal inside the realm trigger: a small, quiet mark ahead of 修道.
+   The dark fish inherits the pill ink; the paper fish stays pale in the
+   light theme and turns to a muted slate on the dark glass. */
+body[data-islands-ui] .isl-effortPillTaiji {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+body[data-islands-ui] .isl-effortPillTaiji svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+body[data-islands-ui] .isl-rwTaijiDark {
+  fill: currentColor;
+}
+
+body[data-islands-ui] .isl-rwTaijiPaper {
+  fill: var(--isl-rw-taiji-paper, #fbfffd);
+}
+
+body[data-islands-ui] .isl-rwTaijiRing {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+}
+
+body[data-islands-ui][data-ds-dark-theme] .isl-effortPillTaiji {
+  --isl-rw-taiji-paper: #33454b;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.22));
+}
+`;
+
+const ISL_WHEEL_THEME_CSS = `/* ── 随主题换装：模型选择与修道境界的底色 ─────────────────────────────────
+   The two wheels were first painted with fixed peach / ivory paper. This
+   final layer derives every surface from the live Islands theme instead:
+   --isl-surface* supplies the paper, --isl-accent supplies its tint. The
+   palette controller already updates those variables for every light/dark
+   palette and the custom accent picker updates --isl-accent in place.
+
+   Identity stays where it belongs: provider marks keep their own gradients
+   on the model wheel; the five realms keep their green / blue / yellow /
+   purple / red borders, brush names, icons, needle and enter button. Only
+   the stage behind them changes with the theme.
+
+   The :is(...) below matches both modes while carrying dark-mode-level
+   specificity, so this later sheet wins over both earlier rule sets without
+   !important. Dark token values are supplied separately underneath. */
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) {
+  --isl-wh-ink: color-mix(in srgb, var(--isl-accent) 24%, #222832);
+  --isl-wh-ink-strong: color-mix(in srgb, var(--isl-accent) 16%, #151a22);
+  --isl-wh-ink-soft: color-mix(in srgb, var(--isl-accent) 22%, #65707b);
+  --isl-wh-ink-faint: color-mix(in srgb, var(--isl-accent) 18%, #7d8894);
+  --isl-wh-accent-ink: color-mix(in srgb, var(--isl-accent) 72%, #16212a);
+  --isl-wh-line: color-mix(in srgb, var(--isl-accent) 18%, var(--isl-border-strong, rgba(25, 35, 45, 0.17)));
+  --isl-wh-edge: color-mix(in srgb, var(--isl-accent) 40%, var(--isl-surface));
+  --isl-wh-edge-strong: color-mix(in srgb, var(--isl-accent) 58%, var(--isl-surface));
+  --isl-wh-glow: color-mix(in srgb, var(--isl-accent) 18%, transparent);
+  --isl-wh-shadow: color-mix(in srgb, var(--isl-accent) 8%, rgba(25, 32, 42, 0.24));
+  --isl-wh-inset: rgba(255, 255, 255, 0.76);
+  --isl-wh-glass: color-mix(in srgb, var(--isl-surface) 84%, transparent);
+  --isl-wh-glass-strong: color-mix(in srgb, var(--isl-surface) 94%, var(--isl-accent));
+  --isl-wh-panel-top: color-mix(in srgb, var(--isl-surface) 92%, #ffffff);
+  --isl-wh-panel-bottom: color-mix(in srgb, var(--isl-surface-muted) 94%, var(--isl-accent));
+  --isl-wh-card-top: color-mix(in srgb, var(--isl-surface) 94%, #ffffff);
+  --isl-wh-card-bottom: color-mix(in srgb, var(--isl-surface-muted) 95%, var(--isl-accent));
+  --isl-wh-card-focus-top: color-mix(in srgb, var(--isl-surface) 92%, #ffffff);
+  --isl-wh-card-focus-bottom: color-mix(in srgb, var(--isl-surface-muted) 90%, var(--isl-accent));
+  --isl-wh-card-sheen: color-mix(in srgb, var(--isl-surface) 90%, #ffffff);
+  --isl-wh-button-hi: color-mix(in srgb, var(--isl-accent) 76%, #17212b);
+  --isl-wh-button-mid: color-mix(in srgb, var(--isl-accent) 88%, #101820);
+  --isl-wh-button-lo: color-mix(in srgb, var(--isl-accent) 68%, #0d1620);
+}
+
+body[data-islands-ui][data-ds-dark-theme] {
+  --isl-wh-ink: color-mix(in srgb, var(--isl-accent) 24%, #e8eef5);
+  --isl-wh-ink-strong: color-mix(in srgb, var(--isl-accent) 16%, #ffffff);
+  --isl-wh-ink-soft: color-mix(in srgb, var(--isl-accent) 26%, #b4c0cd);
+  --isl-wh-ink-faint: color-mix(in srgb, var(--isl-accent) 22%, #94a3b8);
+  --isl-wh-accent-ink: color-mix(in srgb, var(--isl-accent) 44%, #f8fafc);
+  --isl-wh-line: color-mix(in srgb, var(--isl-accent) 18%, var(--isl-border-strong, rgba(205, 214, 228, 0.17)));
+  --isl-wh-edge: color-mix(in srgb, var(--isl-accent) 38%, var(--isl-surface-muted));
+  --isl-wh-edge-strong: color-mix(in srgb, var(--isl-accent) 52%, var(--isl-surface-muted));
+  --isl-wh-glow: color-mix(in srgb, var(--isl-accent) 16%, transparent);
+  --isl-wh-shadow: color-mix(in srgb, var(--isl-accent) 6%, rgba(0, 0, 0, 0.62));
+  --isl-wh-inset: rgba(255, 255, 255, 0.10);
+  --isl-wh-glass: color-mix(in srgb, var(--isl-surface-muted) 86%, transparent);
+  --isl-wh-glass-strong: color-mix(in srgb, var(--isl-surface-muted) 94%, var(--isl-accent));
+  --isl-wh-panel-top: color-mix(in srgb, var(--isl-surface) 96%, #ffffff);
+  --isl-wh-panel-bottom: color-mix(in srgb, var(--isl-surface-sunken) 94%, var(--isl-accent));
+  --isl-wh-card-top: color-mix(in srgb, var(--isl-surface-muted) 94%, var(--isl-accent));
+  --isl-wh-card-bottom: color-mix(in srgb, var(--isl-surface-sunken) 94%, var(--isl-accent));
+  --isl-wh-card-focus-top: color-mix(in srgb, var(--isl-surface-muted) 90%, var(--isl-accent));
+  --isl-wh-card-focus-bottom: color-mix(in srgb, var(--isl-surface-sunken) 88%, var(--isl-accent));
+  --isl-wh-card-sheen: color-mix(in srgb, var(--isl-surface) 90%, var(--isl-accent));
+}
+
+/* ── Shared glass stage and chrome ─────────────────────────────────────── */
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel {
+  color: var(--isl-wh-ink);
+  border-color: var(--isl-wh-line);
+  background:
+    radial-gradient(85% 78% at 100% 0%, color-mix(in srgb, var(--isl-accent) 8%, transparent), transparent 66%),
+    radial-gradient(62% 60% at 0% 100%, color-mix(in srgb, var(--isl-accent) 3%, transparent), transparent 72%),
+    linear-gradient(150deg, var(--isl-wh-panel-top), var(--isl-wh-panel-bottom));
+  box-shadow:
+    inset 0 1px 0 var(--isl-wh-inset),
+    0 0 0 1px color-mix(in srgb, var(--isl-accent) 8%, transparent),
+    0 30px 64px -34px var(--isl-wh-shadow),
+    0 14px 32px -22px color-mix(in srgb, var(--isl-accent) 6%, rgba(20, 28, 38, 0.16));
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel .isl-mcEyebrow {
+  color: var(--isl-wh-accent-ink);
+}
+
+@keyframes isl-wh-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--isl-accent) 38%, transparent); }
+  50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--isl-accent) 0%, transparent); }
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel .isl-mcPulse {
+  background: var(--isl-accent);
+  animation-name: isl-wh-breathe;
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel .isl-mcTitle {
+  color: var(--isl-wh-ink-strong);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel .isl-mcCount {
+  color: var(--isl-wh-accent-ink);
+  border-color: color-mix(in srgb, var(--isl-accent) 26%, var(--isl-wh-line));
+  background: color-mix(in srgb, var(--isl-surface) 62%, transparent);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel .isl-mcCountSlash {
+  color: var(--isl-wh-ink-faint);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel .isl-mcHint {
+  color: var(--isl-wh-ink-soft);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel .isl-mcClose {
+  color: var(--isl-wh-accent-ink);
+  border-color: var(--isl-wh-line);
+  background: var(--isl-wh-glass);
+  box-shadow: 0 3px 8px -5px var(--isl-wh-shadow);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel .isl-mcClose:hover {
+  color: var(--isl-wh-ink-strong);
+  background: var(--isl-wh-glass-strong);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcTrigger[aria-expanded='true'] {
+  color: var(--isl-wh-ink-strong);
+  background: color-mix(in srgb, var(--isl-surface-muted) 72%, var(--isl-accent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--isl-accent) 34%, transparent);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcArrow {
+  color: var(--isl-wh-accent-ink);
+  border-color: var(--isl-wh-line);
+  background: var(--isl-wh-glass);
+  box-shadow: 0 7px 16px -9px var(--isl-wh-shadow), inset 0 1px 0 var(--isl-wh-inset);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcArrow:hover:not(:disabled) {
+  color: var(--isl-wh-ink-strong);
+  background: var(--isl-wh-glass-strong);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel .isl-mcNowLabel {
+  color: var(--isl-wh-ink-soft);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel .isl-mcNowName {
+  color: var(--isl-wh-ink);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel .isl-mcEmpty {
+  color: var(--isl-wh-ink-soft);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcSpinner.is-ink {
+  border-color: color-mix(in srgb, var(--isl-accent) 20%, transparent);
+  border-top-color: var(--isl-accent);
+}
+
+/* ── Model wheel: theme-paper cards, provider colour stays on the mark ──── */
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel:not(.isl-rwPanel) .isl-mcCard {
+  color: var(--isl-wh-ink-strong);
+  border-color: var(--isl-wh-line);
+  background: linear-gradient(148deg, var(--isl-wh-card-top) 0%, var(--isl-wh-card-bottom) 100%);
+  box-shadow:
+    0 24px 38px -22px var(--isl-wh-glow),
+    0 11px 19px -14px var(--isl-wh-shadow),
+    inset 0 1px 0 var(--isl-wh-inset);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel:not(.isl-rwPanel) .isl-mcCard::before {
+  background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--isl-accent) 18%, transparent), transparent 68%);
+  opacity: 0.42;
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel:not(.isl-rwPanel) .isl-mcCard.is-focus {
+  border-color: var(--isl-wh-edge-strong);
+  background: linear-gradient(148deg, var(--isl-wh-card-focus-top) 0%, var(--isl-wh-card-focus-bottom) 100%);
+  box-shadow:
+    0 29px 44px -21px var(--isl-wh-glow),
+    0 13px 23px -15px var(--isl-wh-shadow),
+    inset 0 1px 0 var(--isl-wh-inset);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel:not(.isl-rwPanel) .isl-mcCardProvider {
+  color: var(--isl-wh-accent-ink);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel:not(.isl-rwPanel) .isl-mcCardName {
+  color: var(--isl-wh-ink-strong);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel:not(.isl-rwPanel) .isl-mcCardId {
+  color: var(--isl-wh-ink-faint);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel:not(.isl-rwPanel) .isl-mcPrice:not(.is-free) {
+  color: var(--isl-wh-accent-ink);
+  background: color-mix(in srgb, var(--isl-surface) 90%, var(--isl-accent));
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel:not(.isl-rwPanel) .isl-mcDial {
+  color: var(--isl-wh-ink-faint);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel:not(.isl-rwPanel) .isl-mcDialNeedle {
+  background: linear-gradient(180deg, var(--isl-wh-button-hi), var(--isl-wh-button-lo));
+  box-shadow: 0 0 9px color-mix(in srgb, var(--isl-accent) 48%, transparent);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel:not(.isl-rwPanel) .isl-mcDialNeedle::after {
+  background: var(--isl-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--isl-surface) 86%, transparent);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel:not(.isl-rwPanel) .isl-mcDialIndex {
+  color: var(--isl-wh-accent-ink);
+  background: color-mix(in srgb, var(--isl-surface) 62%, transparent);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel:not(.isl-rwPanel) .isl-mcNowDot {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--isl-accent) 18%, transparent);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel:not(.isl-rwPanel) .isl-mcApply:not(:disabled),
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel:not(.isl-rwPanel) .isl-mcApply.is-busy:disabled {
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--isl-wh-button-hi) 0%, var(--isl-wh-button-mid) 48%, var(--isl-wh-button-lo) 100%);
+  box-shadow:
+    0 11px 21px -11px var(--isl-wh-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel:not(.isl-rwPanel) .isl-mcApply:disabled,
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-mcPanel:not(.isl-rwPanel) .isl-mcApply.is-current {
+  color: var(--isl-wh-ink-faint);
+  background: color-mix(in srgb, var(--isl-surface) 68%, transparent);
+  box-shadow: inset 0 0 0 1px var(--isl-wh-line);
+}
+
+/* ── 修道 wheel: one theme-painted stage, five realm-coloured identities ── */
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-rwPanel .isl-rwCard {
+  border-color: color-mix(in srgb, var(--mc-accent, #d8a11a) 44%, var(--isl-wh-line));
+  background:
+    radial-gradient(104% 96% at 50% 0%, var(--isl-wh-card-sheen) 0%, transparent 66%),
+    linear-gradient(148deg, var(--isl-wh-card-top) 0%, var(--isl-wh-card-bottom) 100%);
+  box-shadow:
+    0 15px 26px -17px var(--isl-wh-glow),
+    0 6px 12px -9px var(--isl-wh-shadow),
+    inset 0 1px 0 var(--isl-wh-inset);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-rwPanel .isl-rwCard.is-focus {
+  border-color: color-mix(in srgb, var(--mc-accent, #d8a11a) 62%, var(--isl-surface));
+  background:
+    radial-gradient(104% 96% at 50% 0%, var(--isl-wh-card-sheen) 0%, transparent 66%),
+    linear-gradient(148deg, var(--isl-wh-card-focus-top) 0%, var(--isl-wh-card-focus-bottom) 100%);
+  box-shadow:
+    0 17px 28px -15px var(--isl-wh-glow),
+    0 7px 14px -8px var(--isl-wh-shadow),
+    inset 0 1px 0 var(--isl-wh-inset),
+    inset 0 0 0 1px color-mix(in srgb, var(--mc-accent, #d8a11a) 20%, transparent);
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-rwPanel .isl-rwCard::before {
+  background: radial-gradient(
+    circle at 38% 34%,
+    color-mix(in srgb, var(--mc-accent, #d8a11a) 18%, transparent),
+    transparent 68%
+  );
+  opacity: 0.30;
+}
+
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-rwPanel .isl-mcApply:disabled:not(.is-busy),
+body[data-islands-ui]:is([data-ds-dark-theme], :not([data-ds-dark-theme])) .isl-rwPanel .isl-mcApply.is-current {
+  color: var(--isl-wh-ink-soft);
+  background: color-mix(in srgb, var(--isl-surface) 64%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--isl-accent) 22%, var(--isl-wh-line));
+}
+`;
+
+const ISL_ATTACHMENT_PREVIEW_CSS = `/* Draft image previews: 176px wide, the same 187px rendered height as the model selector. */
+body[data-islands-ui] [data-composer-card] ._0YAFHa_item {
+  width: 176px !important;
+  height: 187px !important;
+}
+
+body[data-islands-ui] [data-composer-card] .lJRbOW_imageItem {
+  width: 176px !important;
+  height: 187px !important;
+}
+
+body[data-islands-ui] [data-composer-card] button.lJRbOW_thumbnail {
+  width: 176px !important;
+  height: 187px !important;
+  box-sizing: border-box;
+  border-radius: 18px;
+}
+
+body[data-islands-ui] [data-composer-card] button.lJRbOW_thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Keep the remove control legible and comfortably clickable on the larger preview. */
+body[data-islands-ui] [data-composer-card] .lJRbOW_remove {
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+}
+
+/* Sent multi-image messages use the same preview size as the draft, so an image no longer
+   collapses back to a tiny tile when the message is sent. */
+body[data-islands-ui] [data-message-attachments] ._4fDIfq_frame[data-variant="tile"] {
+  width: 176px !important;
+  min-width: 176px !important;
+  height: 187px !important;
+  min-height: 187px !important;
+  box-sizing: border-box;
+  border-radius: 18px;
+}
+`;
+
+const ISL_PERMISSION_MENU_CSS = `/* Permission chooser: keep the 2x2 panel centred over its composer trigger.
+   The host menu is already anchored to the trigger button, so anchor(center)
+   tracks that button as its label changes or the window is resized. */
+body[data-islands-ui] [data-menu-material]:not([style*='--dsh-model-anchor']):not(:has([class*='yDjupa_'])):has(> [role='presentation'] > div:nth-child(4):last-child) {
+  left: calc(anchor(center) - 134px) !important;
+  right: auto !important;
+}
+`;
+
+const ISL_CREDIT_PANEL_CSS = `/* Credit balance popover: centre it horizontally on the WB balance button.
+   The widget normally pins the 248px panel to the trigger's left edge. Bind the
+   trigger as a CSS anchor so the panel follows its width and position. */
+body[data-islands-ui] button.dsm-workbuddy-composer-credits-trigger {
+  anchor-name: --isl-credit-trigger;
+}
+
+body[data-islands-ui] .dsm-workbuddy-composer-panel[role='dialog'] {
+  position-anchor: --isl-credit-trigger;
+  left: max(12px, calc(anchor(center) - 124px)) !important;
+  right: auto !important;
+}
+`;
+
+const ISL_MODEL_TRIGGER_GLASS_CSS = `/* Model trigger · join the same liquid-glass material as its three neighbours.
+
+   IslandsModelCarousel seats its own .isl-mcTrigger button (aria-haspopup=dialog)
+   in the model seat. The shared glass recipe targets the host model button,
+   which is no longer rendered, so this trigger kept its flat fallback paint.
+   Match the reasoning pill's wash and the shared glass edge/blur, only while
+   the liquid-glass material is active. Classic material is handled below. */
+
+body[data-islands-ui][data-islands-glass] [data-composer-card] button.isl-mcTrigger {
+  border: 0 !important;
+  background-color: transparent !important;
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--isl-accent) 9%, #ffffff) 0%, color-mix(in srgb, var(--isl-accent) 16%, #e9edf5) 100%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(150%) !important;
+  backdrop-filter: blur(16px) saturate(150%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    inset 0 -7px 11px -10px rgba(17, 24, 39, 0.20),
+    0 1px 2px -1px rgba(17, 24, 39, 0.10) !important;
+  transition: background-image 0.14s ease, box-shadow 0.14s ease, color 0.14s ease !important;
+}
+
+body[data-islands-ui][data-islands-glass] [data-composer-card] button.isl-mcTrigger:hover,
+body[data-islands-ui][data-islands-glass] [data-composer-card] button.isl-mcTrigger[aria-expanded='true'] {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--isl-accent) 9%, #ffffff) 0%, color-mix(in srgb, var(--isl-accent) 18%, #e4e9f4) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.62),
+    inset 0 -7px 11px -10px rgba(17, 24, 39, 0.24),
+    0 2px 5px -2px rgba(17, 24, 39, 0.16) !important;
+}
+
+body[data-islands-ui][data-islands-glass][data-ds-dark-theme] [data-composer-card] button.isl-mcTrigger {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--isl-accent) 17%, rgba(255, 255, 255, 0.16)) 0%, color-mix(in srgb, var(--isl-accent) 28%, rgba(255, 255, 255, 0.04)) 100%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.11),
+    inset 0 -8px 12px -10px rgba(0, 0, 0, 0.55),
+    0 1px 2px -1px rgba(0, 0, 0, 0.52) !important;
+}
+
+body[data-islands-ui][data-islands-glass][data-ds-dark-theme] [data-composer-card] button.isl-mcTrigger:hover,
+body[data-islands-ui][data-islands-glass][data-ds-dark-theme] [data-composer-card] button.isl-mcTrigger[aria-expanded='true'] {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--isl-accent) 18%, rgba(255, 255, 255, 0.20)) 0%, color-mix(in srgb, var(--isl-accent) 32%, rgba(255, 255, 255, 0.05)) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    inset 0 -8px 12px -10px rgba(0, 0, 0, 0.58),
+    0 2px 6px -2px rgba(0, 0, 0, 0.58) !important;
+}
+
+/* Classic material: keep the model chip on the same flat tinted recipe as
+   the other composer chips when liquid glass is switched off. */
+body[data-islands-ui]:not([data-islands-glass]) [data-composer-card] button.isl-mcTrigger {
+  border: 0 !important;
+  background-image: none !important;
+  background-color: color-mix(in srgb, var(--isl-accent) 9%, var(--isl-surface)) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--isl-accent) 8%, transparent) !important;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease, color 0.14s ease !important;
+}
+
+body[data-islands-ui]:not([data-islands-glass]) [data-composer-card] button.isl-mcTrigger:hover,
+body[data-islands-ui]:not([data-islands-glass]) [data-composer-card] button.isl-mcTrigger[aria-expanded='true'] {
+  background-color: color-mix(in srgb, var(--isl-accent) 15%, var(--isl-surface)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--isl-accent) 16%, transparent) !important;
+}
+
+body[data-islands-ui]:not([data-islands-glass])[data-ds-dark-theme] [data-composer-card] button.isl-mcTrigger {
+  background-color: color-mix(in srgb, var(--isl-accent) 18%, var(--isl-surface)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--isl-accent) 22%, transparent) !important;
+}
+
+body[data-islands-ui]:not([data-islands-glass])[data-ds-dark-theme] [data-composer-card] button.isl-mcTrigger:hover,
+body[data-islands-ui]:not([data-islands-glass])[data-ds-dark-theme] [data-composer-card] button.isl-mcTrigger[aria-expanded='true'] {
+  background-color: color-mix(in srgb, var(--isl-accent) 26%, var(--isl-surface)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--isl-accent) 32%, transparent) !important;
+}
+
+/* Keep the model name in the same quiet grey ink as the reasoning pill in
+   every state. The native model pill darkened on hover and when active; its
+   replacement inherited that on hover/focus, then jumped to a darker night ink
+   when opened. State changes now happen on the glass itself, not the letters. */
+body[data-islands-ui] [data-composer-card] button.isl-mcTrigger {
+  color: color-mix(in srgb, var(--dsw-alias-label-secondary) 58%, var(--dsw-alias-label-caption)) !important;
+}
+
+body[data-islands-ui][data-ds-dark-theme] [data-composer-card] button.isl-mcTrigger {
+  color: color-mix(in srgb, var(--dsw-alias-label-primary) 82%, transparent) !important;
+}
+`;
+
+const ISL_SLASH_MENU_CSS = `/* Slash-command suggestions open above the composer, directly across the
+   welcome activity card. Clear that card only while the menu exists: it keeps
+   its measured layout, so the composer stays put, and returns when the menu
+   closes. */
+body[data-islands-ui]:has([data-trigger-menu]) .isl-activity[data-isl-activity="1"] {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+`;
+
+const ISL_STATUS_POPOVER_CSS = `/* Center the session-stats and token-usage popovers on their own triggers.
+   The host panels are 300px wide and already reference their trigger through
+   position-anchor, so anchor(center) follows whichever pill opened the panel. */
+body[data-islands-ui] .-nJfIa_panel[role="dialog"][aria-label="会话统计"],
+body[data-islands-ui] .-nJfIa_panel[role="dialog"][aria-label="Token 用量"] {
+  left: clamp(12px, calc(anchor(center) - 150px), calc(100vw - 312px)) !important;
+  right: auto !important;
+}
+`;
+
+    /* ───────────────────────────────────────────────────────────────────────
+       Model wheel · a sliding replacement for conversation.input.model
+       A single horizontal deck spans every provider the host advertises.
+       Drag, wheel, fling-free snap, arrows, and keyboard all move the same
+       focus. Applying is explicit: browsing past a card never changes the
+       running model until the reader clicks the centre card or the apply pill.
+       Host state remains owned by modelDirectories; this component keeps only
+       open/position/busy view state.
+       ─────────────────────────────────────────────────────────────────────── */
+    const ISL_MC_COPY = Object.freeze({
+      zh: Object.freeze({
+        eyebrow: 'MODEL WHEEL',
+        title: '选择模型',
+        hint: '滚轮 · 拖动 · 方向键',
+        close: '关闭',
+        previous: '上一个模型',
+        next: '下一个模型',
+        list: '可选模型',
+        choose: '切换到此模型',
+        using: '当前正在使用',
+        busy: '正在切换…',
+        current: '当前模型',
+        loading: '正在加载模型…',
+        empty: '暂时没有可选的模型',
+        failed: '切换失败，请稍后重试',
+        model: '模型',
+        drag: '左右滑动卡片',
+      }),
+      en: Object.freeze({
+        eyebrow: 'MODEL WHEEL',
+        title: 'Choose a model',
+        hint: 'WHEEL · DRAG · ARROWS',
+        close: 'Close',
+        previous: 'Previous model',
+        next: 'Next model',
+        list: 'Available models',
+        choose: 'Switch to this model',
+        using: 'Currently in use',
+        busy: 'Switching…',
+        current: 'Current model',
+        loading: 'Loading models…',
+        empty: 'No models are available right now',
+        failed: 'Could not switch models. Please try again.',
+        model: 'Model',
+        drag: 'Swipe the cards left or right',
+      }),
+    });
+
+    const ISL_MC_PALETTE = Object.freeze({
+      'deepseek-account': Object.freeze({ accent: '#4478e8', tint: '#edf4ff', glow: 'rgba(68, 120, 232, 0.30)' }),
+      workbuddy: Object.freeze({ accent: '#e38062', tint: '#fff3ea', glow: 'rgba(227, 128, 98, 0.32)' }),
+      'workbuddy-global': Object.freeze({ accent: '#7d6be0', tint: '#f2efff', glow: 'rgba(125, 107, 224, 0.29)' }),
+      'modlens-deepseek-account': Object.freeze({ accent: '#d45f8d', tint: '#fff0f6', glow: 'rgba(212, 95, 141, 0.28)' }),
+      'our-free-model': Object.freeze({ accent: '#249d81', tint: '#eaf9f3', glow: 'rgba(36, 157, 129, 0.28)' }),
+      default: Object.freeze({ accent: '#6f7c98', tint: '#eff2f8', glow: 'rgba(111, 124, 152, 0.27)' }),
+    });
+
+    const ISL_MC_PROVIDERS = Object.freeze({
+      'deepseek-account': 'DEEPSEEK ACCOUNT',
+      workbuddy: 'WORKBUDDY',
+      'workbuddy-global': 'WORKBUDDY GLOBAL',
+      'modlens-deepseek-account': 'MODLENS VISION',
+      'our-free-model': 'OPEN MODEL COLLECTION',
+    });
+
+    function islMcPalette(provider) {
+      return ISL_MC_PALETTE[String(provider ?? '')] ?? ISL_MC_PALETTE.default;
+    }
+
+    function islMcProvider(entry) {
+      const id = String(entry?.group?.id ?? '');
+      return ISL_MC_PROVIDERS[id] ?? String(entry?.group?.name ?? 'MODELS').toUpperCase();
+    }
+
+    function islMcSplitName(raw) {
+      const value = String(raw ?? '').trim();
+      const priced = value.match(/\s*·\s*(x[0-9.]+)\s*$/iu);
+      if (priced === null) return { name: value, price: '' };
+      return { name: value.slice(0, priced.index).trim(), price: String(priced[1]) };
+    }
+
+    function islMcTitleSize(name) {
+      const n = String(name).length;
+      if (n <= 9) return 17.5;
+      if (n <= 13) return 15.5;
+      if (n <= 17) return 13.5;
+      if (n <= 21) return 12.5;
+      return 11.5;
+    }
+
+    function islMcPad(number) {
+      return String(Math.max(0, Math.floor(number))).padStart(2, '0');
+    }
+
+    function IslMcGlyph({ size = 16 }) {
+      return h(
+        'svg',
+        { width: size, height: size, viewBox: '0 0 20 20', fill: 'none', 'aria-hidden': true, focusable: 'false' },
+        h('path', {
+          d: 'M10 1.5 12.2 7.8 18.5 10 12.2 12.2 10 18.5 7.8 12.2 1.5 10 7.8 7.8Z',
+          fill: 'currentColor',
+        }),
+        h('circle', { cx: 15.4, cy: 4.6, r: 1.25, fill: 'currentColor', opacity: 0.55 }),
+      );
+    }
+
+    function IslMcChevron({ direction = 'right', size = 18 }) {
+      return h(
+        'svg',
+        { width: size, height: size, viewBox: '0 0 20 20', fill: 'none', 'aria-hidden': true, focusable: 'false' },
+        h('path', {
+          d: direction === 'left' ? 'M12.3 4.1 6.4 10l5.9 5.9' : 'M7.7 4.1 13.6 10l-5.9 5.9',
+          stroke: 'currentColor',
+          strokeWidth: 1.8,
+          strokeLinecap: 'round',
+          strokeLinejoin: 'round',
+        }),
+      );
+    }
+
+    function IslMcCheckGlyph({ size = 13 }) {
+      return h(
+        'svg',
+        { width: size, height: size, viewBox: '0 0 16 16', fill: 'none', 'aria-hidden': true, focusable: 'false' },
+        h('path', {
+          d: 'm3.2 8.3 3.1 3.1 6.5-6.6',
+          stroke: 'currentColor',
+          strokeWidth: 1.7,
+          strokeLinecap: 'round',
+          strokeLinejoin: 'round',
+        }),
+      );
+    }
+
+    function IslandsModelCarousel({ sessionId, locked }) {
+      const activeLocale = useLocale() ?? 'en';
+      const copy = String(activeLocale).toLowerCase().startsWith('zh') ? ISL_MC_COPY.zh : ISL_MC_COPY.en;
+      const directory = React.useMemo(() => {
+        try {
+          return modelDirectories !== undefined && sessionId !== undefined
+            ? modelDirectories.directoryFor(sessionId)
+            : null;
+        } catch {
+          return null;
+        }
+      }, [sessionId]);
+      const subscribe = React.useCallback(
+        (listener) => (directory === null ? () => {} : directory.store.subscribe(listener)),
+        [directory],
+      );
+      const getSnapshot = React.useCallback(
+        () => (directory === null ? EMPTY_MENU_STATE : directory.store.getSnapshot()),
+        [directory],
+      );
+      const state = React.useSyncExternalStore(subscribe, getSnapshot);
+      const [open, setOpen] = React.useState(false);
+      const [position, setPosition] = React.useState(null);
+      const [pos, setPos] = React.useState(0);
+      const [focus, setFocus] = React.useState(0);
+      const [dragging, setDragging] = React.useState(false);
+      const [busy, setBusy] = React.useState(false);
+      const [error, setError] = React.useState('');
+      const rootRef = React.useRef(null);
+      const triggerRef = React.useRef(null);
+      const panelRef = React.useRef(null);
+      const viewportRef = React.useRef(null);
+      const posRef = React.useRef(0);
+      const focusRef = React.useRef(0);
+      const dragRef = React.useRef(null);
+      // A drag ends with a browser-generated click on whichever card is under
+      // the pointer at release. Keep that click from applying a model; a fresh
+      // pointerdown clears the guard, so a normal click or tap works at once.
+      const suppressClickUntilRef = React.useRef(0);
+      const busyRef = React.useRef(false);
+      const modelsLenRef = React.useRef(0);
+
+      React.useEffect(() => {
+        if (directory === null) return undefined;
+        let live = true;
+        Promise.resolve()
+          .then(() => directory.load())
+          .catch(() => {});
+        return () => {
+          live = false;
+        };
+      }, [directory]);
+
+      const groups = Array.isArray(state.groups) ? state.groups : [];
+      const models = [];
+      for (const group of groups) {
+        const entries = Array.isArray(group?.models) ? group.models : [];
+        for (const model of entries) {
+          models.push({ index: models.length, group, model });
+        }
+      }
+      const current = state.current ?? null;
+      const currentEntry =
+        current === null
+          ? undefined
+          : models.find((entry) => entry.group.id === current.provider && entry.model.id === current.model);
+      const currentName =
+        currentEntry !== undefined
+          ? islMcSplitName(currentEntry.model.name ?? currentEntry.model.id).name
+          : current !== null
+            ? islMcSplitName(current.model).name
+            : '';
+      const currentProvider = currentEntry !== undefined ? islMcProvider(currentEntry) : String(current?.provider ?? '').toUpperCase();
+      const currentPalette = islMcPalette(current?.provider);
+      const ready = current !== null && models.length > 0;
+      const focused = models.length === 0 ? null : models[Math.max(0, Math.min(models.length - 1, focus))];
+      const sameCurrent =
+        focused !== null &&
+        current !== null &&
+        focused.group.id === current.provider &&
+        focused.model.id === current.model;
+      const focusedName =
+        focused === null ? '' : islMcSplitName(focused.model.name ?? focused.model.id).name;
+      modelsLenRef.current = models.length;
+      busyRef.current = busy;
+
+      const measure = React.useCallback(() => {
+        const rect = triggerRef.current?.getBoundingClientRect();
+        if (rect === undefined) return;
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        const width = Math.min(360, viewportWidth - 24);
+        const idealLeft = rect.left + rect.width / 2 - width / 2;
+        const left = Math.max(12, Math.min(viewportWidth - width - 12, idealLeft));
+        const bottom = Math.max(12, viewportHeight - rect.top + 9);
+        setPosition({
+          left: Math.round(left),
+          bottom: Math.round(bottom),
+          width: Math.max(240, Math.round(width)),
+        });
+      }, []);
+
+      const moveTo = (index) => {
+        if (busyRef.current || modelsLenRef.current === 0) return;
+        const next = Math.max(0, Math.min(modelsLenRef.current - 1, index));
+        posRef.current = next;
+        focusRef.current = next;
+        setFocus(next);
+        setPos(next);
+      };
+
+      const close = (refocus) => {
+        if (dragRef.current !== null) {
+          dragRef.current = null;
+          setDragging(false);
+        }
+        setOpen(false);
+        setError('');
+        if (refocus === true) {
+          try {
+            triggerRef.current?.focus?.({ preventScroll: true });
+          } catch {
+            triggerRef.current?.focus?.();
+          }
+        }
+      };
+
+      const openMenu = () => {
+        if (locked === true || busyRef.current || directory === null || modelsLenRef.current === 0) return;
+        measure();
+        let index = 0;
+        if (current !== null) {
+          const found = models.findIndex(
+            (entry) => entry.group.id === current.provider && entry.model.id === current.model,
+          );
+          if (found >= 0) index = found;
+        }
+        posRef.current = index;
+        focusRef.current = index;
+        setPos(index);
+        setFocus(index);
+        setError('');
+        setOpen(true);
+      };
+
+      const commit = () => {
+        if (busyRef.current || directory === null) return;
+        const number = Math.max(0, Math.min(modelsLenRef.current - 1, focusRef.current));
+        const target = models.length === 0 ? null : models[number];
+        if (target === null) return;
+        if (
+          current !== null &&
+          target.group.id === current.provider &&
+          target.model.id === current.model
+        ) {
+          close(true);
+          return;
+        }
+        busyRef.current = true;
+        setBusy(true);
+        setError('');
+        Promise.resolve()
+          .then(() => directory.select({ provider: target.group.id, model: target.model.id }))
+          .then((result) => {
+            busyRef.current = false;
+            setBusy(false);
+            if (result?.ok === true) {
+              close(true);
+            } else {
+              setError(result?.error?.message ?? copy.failed);
+            }
+          })
+          .catch((problem) => {
+            busyRef.current = false;
+            setBusy(false);
+            setError(String(problem?.message ?? problem));
+          });
+      };
+
+      React.useEffect(() => {
+        if (!open) return undefined;
+        const onResize = () => measure();
+        window.addEventListener('resize', onResize);
+        return () => window.removeEventListener('resize', onResize);
+      }, [open, measure]);
+
+      React.useEffect(() => {
+        if (!open) return undefined;
+        const frame = window.requestAnimationFrame(() => {
+          try {
+            panelRef.current?.focus?.({ preventScroll: true });
+          } catch {
+            /* the dialog can still be driven by its buttons */
+          }
+        });
+        return () => window.cancelAnimationFrame(frame);
+      }, [open]);
+
+      React.useEffect(() => {
+        if (!open) return undefined;
+        const onDown = (event) => {
+          if (rootRef.current?.contains(event.target) === true) return;
+          if (panelRef.current?.contains(event.target) === true) return;
+          close(false);
+        };
+        const onKey = (event) => {
+          if (event.key !== 'Escape') return;
+          event.preventDefault();
+          event.stopPropagation();
+          close(true);
+        };
+        document.addEventListener('mousedown', onDown, true);
+        document.addEventListener('keydown', onKey, true);
+        return () => {
+          document.removeEventListener('mousedown', onDown, true);
+          document.removeEventListener('keydown', onKey, true);
+        };
+      }, [open]);
+
+      React.useEffect(() => {
+        if (!open) return undefined;
+        const element = viewportRef.current;
+        if (element === null) return undefined;
+        let accumulated = 0;
+        let lastTime = 0;
+        const onWheel = (event) => {
+          if (busyRef.current || dragRef.current !== null) return;
+          const vertical = Math.abs(event.deltaY);
+          const horizontal = Math.abs(event.deltaX);
+          const dominant = horizontal > vertical ? event.deltaX : event.deltaY;
+          if (Math.abs(dominant) < 0.01) return;
+          event.preventDefault();
+          let delta = dominant;
+          if (event.deltaMode === 1) delta *= 16;
+          else if (event.deltaMode === 2) delta *= window.innerHeight;
+          const now = performance.now();
+          if (now - lastTime > 220) accumulated = 0;
+          lastTime = now;
+          accumulated += delta;
+          const threshold = 22;
+          if (Math.abs(accumulated) < threshold) return;
+          const direction = accumulated > 0 ? 1 : -1;
+          accumulated = 0;
+          const length = modelsLenRef.current;
+          if (length === 0) return;
+          const next = Math.max(0, Math.min(length - 1, focusRef.current + direction));
+          if (next === focusRef.current) return;
+          posRef.current = next;
+          focusRef.current = next;
+          setFocus(next);
+          setPos(next);
+        };
+        element.addEventListener('wheel', onWheel, { passive: false });
+        return () => element.removeEventListener('wheel', onWheel);
+      }, [open]);
+
+      const onPointerDown = (event) => {
+        if (busyRef.current || modelsLenRef.current === 0) return;
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        dragRef.current = {
+          id: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          startPos: posRef.current,
+          moved: false,
+          captured: false,
+        };
+        suppressClickUntilRef.current = 0;
+        setDragging(true);
+      };
+
+      const onPointerMove = (event) => {
+        const drag = dragRef.current;
+        if (drag === null || drag.id !== event.pointerId) return;
+        const dx = event.clientX - drag.startX;
+        const dy = event.clientY - drag.startY;
+        if (!drag.moved) {
+          if (Math.abs(dx) < 5) return;
+          if (Math.abs(dy) > Math.abs(dx) * 1.15) return;
+          drag.moved = true;
+          suppressClickUntilRef.current = Date.now() + 520;
+          // Capture only once this is a real drag. Capturing on pointerdown
+          // retargets the click to the viewport, so tapping a shoulder card
+          // would focus its button without running its click action.
+          try {
+            event.currentTarget.setPointerCapture(event.pointerId);
+            drag.captured = true;
+          } catch {
+            /* synthetic pointers may not own a capture target */
+          }
+        }
+        const raw = drag.startPos - dx / 96;
+        const upper = modelsLenRef.current - 1;
+        const nextPos = Math.max(-0.44, Math.min(upper + 0.44, raw));
+        const nearest = Math.max(0, Math.min(upper, Math.round(nextPos)));
+        posRef.current = nextPos;
+        if (nearest !== focusRef.current) {
+          focusRef.current = nearest;
+          setFocus(nearest);
+        }
+        setPos(nextPos);
+      };
+
+      const finishPointer = (event, cancelled) => {
+        const drag = dragRef.current;
+        if (drag === null || drag.id !== event.pointerId) return;
+        dragRef.current = null;
+        if (drag.captured) {
+          try {
+            event.currentTarget.releasePointerCapture(event.pointerId);
+          } catch {
+            /* the pointer may already have released its capture */
+          }
+        }
+        setDragging(false);
+        if (drag.moved) {
+          const upper = modelsLenRef.current - 1;
+          const next = Math.max(0, Math.min(upper, Math.round(posRef.current)));
+          posRef.current = next;
+          focusRef.current = next;
+          setFocus(next);
+          setPos(next);
+          window.requestAnimationFrame(() => {
+            try {
+              document.getElementById('isl-mc-card-' + next)?.focus({ preventScroll: true });
+            } catch {
+              /* the listbox still exposes the focused option through aria-activedescendant */
+            }
+          });
+        } else {
+          suppressClickUntilRef.current = 0;
+        }
+        void cancelled;
+      };
+
+      const onCardClick = (event, index) => {
+        if (Date.now() < suppressClickUntilRef.current) {
+          suppressClickUntilRef.current = 0;
+          event.preventDefault();
+          event.stopPropagation();
+          return;
+        }
+        if (busyRef.current) return;
+        if (index === focusRef.current) {
+          commit();
+        } else {
+          moveTo(index);
+        }
+      };
+
+      const onPanelKey = (event) => {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          moveTo(focusRef.current - 1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          moveTo(focusRef.current + 1);
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          moveTo(0);
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          moveTo(modelsLenRef.current - 1);
+        } else if (
+          (event.key === 'Enter' || event.key === ' ') &&
+          (event.target === panelRef.current || event.target?.classList?.contains('isl-mcCard') === true)
+        ) {
+          event.preventDefault();
+          commit();
+        }
+      };
+
+      const triggerLabel = ready ? currentName : copy.loading;
+      const trigger = h(
+        'button',
+        {
+          ref: triggerRef,
+          type: 'button',
+          className: 'isl-mcTrigger',
+          'aria-haspopup': 'dialog',
+          'aria-expanded': open,
+          'aria-controls': open ? 'isl-mc-panel' : undefined,
+          'aria-label': ready ? copy.model + ': ' + currentName : copy.loading,
+          'aria-busy': busy ? 'true' : undefined,
+          title: ready ? currentName + ' · ' + currentProvider : copy.loading,
+          disabled: locked === true || busy || !ready,
+          onClick: () => (open ? close(true) : openMenu()),
+        },
+        h(
+          'span',
+          {
+            className: 'isl-mcTriggerGlyph',
+            'aria-hidden': true,
+            style: { '--mc-accent': currentPalette.accent, '--mc-glow': currentPalette.glow },
+          },
+          busy ? h('span', { className: 'isl-mcSpinner' }) : h(IslMcGlyph, { size: 12 }),
+        ),
+        h('span', { className: 'isl-mcTriggerLabel' }, triggerLabel),
+        h(
+          'span',
+          { className: 'isl-mcTriggerChevron' + (open ? ' is-open' : ''), 'aria-hidden': true },
+          h(IslMcChevron, { direction: 'right', size: 11 }),
+        ),
+      );
+
+      let panel = null;
+      if (open && position !== null && directory !== null) {
+        const cards = [];
+        for (const entry of models) {
+          const offset = entry.index - pos;
+          const distance = Math.abs(offset);
+          // Keep one invisible card beyond either shoulder mounted so that it
+          // enters and leaves with a real transition instead of popping in.
+          if (distance > 2.05) continue;
+          const palette = islMcPalette(entry.group.id);
+          const parts = islMcSplitName(entry.model.name ?? entry.model.id);
+          const badgeText =
+            entry.model.badge === undefined ? '' : readLocalized(entry.model.badge.text, activeLocale);
+          const badgeTone = String(entry.model.badge?.tone ?? 'info').replace(/[^a-z]/g, '') || 'info';
+          const isFocused = entry.index === focus;
+          const isCurrent = current !== null && entry.group.id === current.provider && entry.model.id === current.model;
+          const modelId = String(entry.model.id ?? '');
+          const titleSize = islMcTitleSize(parts.name);
+          const description =
+            parts.name +
+            ', ' +
+            entry.group.name +
+            (badgeText === '' ? '' : ', ' + badgeText) +
+            (parts.price === '' ? '' : ', ' + parts.price) +
+            (isCurrent ? ', ' + copy.current : '');
+          // Pocket deck: a flat, collision-free track. The 140px hero shrinks
+          // linearly by 32% of its width per slot. The 123.6px travel is wider
+          // than half of any adjacent pair, so a gap remains not only at rest
+          // but also at every fractional position during drag and snap.
+          const trackShift = offset * 123.6;
+          const sideDrop = Math.min(distance, 1) * 1.2;
+          const scale = Math.max(0.16, 1 - distance * 0.32);
+          const transform =
+            'translate3d(calc(-50% ' +
+            (trackShift < 0 ? '- ' : '+ ') +
+            Math.abs(trackShift).toFixed(3) +
+            'px), calc(-50% + ' +
+            sideDrop.toFixed(2) +
+            'px), 0) scale(' +
+            scale.toFixed(4) +
+            ')';
+          // The next card is waiting at zero opacity two slots away and fades
+          // up as it approaches the shoulder. Cards beyond it are not painted.
+          const opacity =
+            distance <= 1
+              ? 1 - distance * 0.08
+              : Math.max(0, (1 - (distance - 1) / 0.85) * 0.92);
+          const cardStyle = {
+            '--mc-accent': palette.accent,
+            '--mc-tint': palette.tint,
+            '--mc-glow': palette.glow,
+            transform,
+            opacity,
+            zIndex: Math.max(0, Math.round(140 - distance * 12)),
+            pointerEvents: distance > 1.9 ? 'none' : 'auto',
+          };
+          const showTopPrice = badgeText === '' && parts.price !== '';
+          const showBottomPrice = badgeText !== '' && parts.price !== '';
+          const priceNode = (price) =>
+            h(
+              'span',
+              { className: 'isl-mcPrice' + (/^x0+(?:\.0+)?$/iu.test(price) ? ' is-free' : '') },
+              price.toUpperCase(),
+            );
+          cards.push(
+            h(
+              'button',
+              {
+                key: entry.group.id + '::' + entry.model.id,
+                id: 'isl-mc-card-' + entry.index,
+                type: 'button',
+                role: 'option',
+                className: 'isl-mcCard' + (isFocused ? ' is-focus' : '') + (isCurrent ? ' is-current' : ''),
+                'aria-selected': isFocused,
+                'aria-label': description,
+                'data-focus': isFocused ? 'true' : 'false',
+                'data-current': isCurrent ? 'true' : 'false',
+                'data-provider': entry.group.id,
+                tabIndex: isFocused ? 0 : -1,
+                style: cardStyle,
+                onClick: (event) => onCardClick(event, entry.index),
+              },
+              h(
+                'span',
+                { className: 'isl-mcCardTop' },
+                h('span', { className: 'isl-mcCardMark', 'aria-hidden': true }, h(IslMcGlyph, { size: 12 })),
+                h('span', { className: 'isl-mcCardProvider' }, islMcProvider(entry)),
+                badgeText === ''
+                  ? null
+                  : h('span', { className: 'isl-mcBadge', 'data-tone': badgeTone }, badgeText),
+                showTopPrice ? priceNode(parts.price) : null,
+              ),
+              h(
+                'span',
+                { className: 'isl-mcCardBody' },
+                h(
+                  'span',
+                  {
+                    className: 'isl-mcCardName',
+                    style: { fontSize: String(titleSize) + 'px', lineHeight: String(Math.round(titleSize * 1.19)) + 'px' },
+                  },
+                  parts.name,
+                ),
+              ),
+              h(
+                'span',
+                { className: 'isl-mcCardBottom' },
+                h('span', { className: 'isl-mcCardId', title: modelId }, modelId),
+                showBottomPrice ? priceNode(parts.price) : null,
+              ),
+            ),
+          );
+        }
+
+        const leftDisabled = busy || focus <= 0;
+        const rightDisabled = busy || focus >= models.length - 1;
+        const content =
+          models.length === 0
+            ? h(
+                'div',
+                { className: 'isl-mcEmpty' },
+                h('span', { className: 'isl-mcSpinner is-ink', 'aria-hidden': true }),
+                h('span', null, state.status === 'loading' ? copy.loading : copy.empty),
+              )
+            : h(
+                React.Fragment,
+                null,
+                h(
+                  'div',
+                  { className: 'isl-mcCarousel' },
+                  h(
+                    'button',
+                    {
+                      type: 'button',
+                      className: 'isl-mcArrow is-left',
+                      'aria-label': copy.previous,
+                      disabled: leftDisabled,
+                      onClick: () => moveTo(focusRef.current - 1),
+                    },
+                    h(IslMcChevron, { direction: 'left', size: 16 }),
+                  ),
+                  h(
+                    'div',
+                    {
+                      ref: viewportRef,
+                      className:
+                        'isl-mcViewport' + (dragging ? ' is-dragging' : '') + (busy ? ' is-busy' : ''),
+                      role: 'listbox',
+                      'aria-label': copy.list,
+                      'aria-orientation': 'horizontal',
+                      'aria-activedescendant': focused === null ? undefined : 'isl-mc-card-' + focused.index,
+                      onPointerDown,
+                      onPointerMove,
+                      onPointerUp: (event) => finishPointer(event, false),
+                      onPointerCancel: (event) => finishPointer(event, true),
+                    },
+                    h('div', { className: 'isl-mcStage' }, cards),
+                  ),
+                  h(
+                    'button',
+                    {
+                      type: 'button',
+                      className: 'isl-mcArrow is-right',
+                      'aria-label': copy.next,
+                      disabled: rightDisabled,
+                      onClick: () => moveTo(focusRef.current + 1),
+                    },
+                    h(IslMcChevron, { direction: 'right', size: 16 }),
+                  ),
+                ),
+                h(
+                  'div',
+                  { className: 'isl-mcDial', 'aria-hidden': true },
+                  h('div', {
+                    className: 'isl-mcDialTicks',
+                    style: { backgroundPositionX: (-pos * 9).toFixed(2) + 'px' },
+                  }),
+                  h('div', {
+                    className: 'isl-mcDialMajor',
+                    style: { backgroundPositionX: (-pos * 45).toFixed(2) + 'px' },
+                  }),
+                  h('span', { className: 'isl-mcDialNeedle' }),
+                  h('span', { className: 'isl-mcDialIndex' }, islMcPad(focus + 1)),
+                ),
+                error === ''
+                  ? null
+                  : h('div', { className: 'isl-mcError', role: 'alert' }, error),
+                h(
+                  'div',
+                  { className: 'isl-mcFoot' },
+                  h(
+                    'div',
+                    { className: 'isl-mcNow' },
+                    h('span', {
+                      className: 'isl-mcNowDot',
+                      'aria-hidden': true,
+                      style: { background: currentPalette.accent },
+                    }),
+                    h(
+                      'div',
+                      { className: 'isl-mcNowText' },
+                      h('span', { className: 'isl-mcNowLabel' }, copy.current),
+                      h('span', { className: 'isl-mcNowName', title: currentName }, currentName),
+                    ),
+                  ),
+                  h(
+                    'button',
+                    {
+                      type: 'button',
+                      className:
+                        'isl-mcApply' + (sameCurrent ? ' is-current' : '') + (busy ? ' is-busy' : ''),
+                      disabled: busy || sameCurrent,
+                      onClick: commit,
+                    },
+                    busy
+                      ? h('span', { className: 'isl-mcSpinner', 'aria-hidden': true })
+                      : sameCurrent
+                        ? h(IslMcCheckGlyph, { size: 13 })
+                        : h(IslMcGlyph, { size: 13 }),
+                    h('span', null, busy ? copy.busy : sameCurrent ? copy.using : copy.choose),
+                    busy || sameCurrent ? null : h(IslMcChevron, { direction: 'right', size: 14 }),
+                  ),
+                ),
+              );
+
+        panel = ReactDOM.createPortal(
+          h(
+            'div',
+            {
+              ref: panelRef,
+              id: 'isl-mc-panel',
+              className: 'isl-mcPanel',
+              role: 'dialog',
+              'aria-modal': 'false',
+              'aria-label': copy.title,
+              tabIndex: -1,
+              style: { left: position.left, bottom: position.bottom, width: position.width },
+              onKeyDown: onPanelKey,
+              'data-current-name': focusedName,
+            },
+            h(
+              'div',
+              { className: 'isl-mcHead' },
+              h(
+                'div',
+                { className: 'isl-mcHeading' },
+                h(
+                  'span',
+                  { className: 'isl-mcEyebrow' },
+                  h('span', { className: 'isl-mcPulse', 'aria-hidden': true }),
+                  copy.eyebrow,
+                ),
+                h(
+                  'div',
+                  { className: 'isl-mcTitleRow' },
+                  h('h2', { className: 'isl-mcTitle' }, copy.title),
+                  models.length === 0
+                    ? null
+                    : h(
+                        'span',
+                        { className: 'isl-mcCount', 'aria-hidden': true },
+                        islMcPad(focus + 1),
+                        h('span', { className: 'isl-mcCountSlash' }, ' / ' + islMcPad(models.length)),
+                      ),
+                ),
+              ),
+              h(
+                'div',
+                { className: 'isl-mcHeadRight' },
+                h('span', { className: 'isl-mcHint' }, copy.hint),
+              ),
+            ),
+            content,
+          ),
+          document.body,
+        );
+      }
+
+      return h('div', { className: 'isl-mcTriggerWrap', ref: rootRef }, trigger, panel);
+    }
+
+    /* 修道五境 · card art: 03 聚气(green) · 08 灵泉(blue) · 09 金珠(yellow)
+       · 31 坐忘(purple, 元婴仙姿十相) · 20 周天(red, 灵纹二十式).
+       Inner artwork is copied verbatim from the selected source SVG; every stroke/
+       fill reads currentColor, so each card tints its own glyph. Decorative only:
+       the parent option already announces the realm, ordinal and colour. */
+    const ISL_RW_ART = Object.freeze({
+      qi: Object.freeze({ no: '03', name: '聚气', slug: 'juqi', svg: '<g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="18" opacity=".32" stroke-width="4.5"/><circle cx="60" cy="60" r="9" fill="currentColor" stroke="none"/><g><path d="M104 54 C96 46 86 46 77 53"/><path d="M86 44 L75 53 L87 60"/></g><g transform="rotate(120 60 60)"><path d="M104 54 C96 46 86 46 77 53"/><path d="M86 44 L75 53 L87 60"/></g><g transform="rotate(240 60 60)"><path d="M104 54 C96 46 86 46 77 53"/><path d="M86 44 L75 53 L87 60"/></g></g>' }),
+      foundation: Object.freeze({ no: '08', name: '灵泉', slug: 'lingquan', svg: '<g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="60" cy="79" rx="46" ry="21" fill="currentColor" fill-opacity=".10"/><ellipse cx="60" cy="79" rx="28" ry="11" opacity=".62" stroke-width="5"/><path d="M60 19 C53 30 45 40 45 49 C45 58 52 65 60 65 C68 65 75 58 75 49 C75 40 67 30 60 19 Z" fill="currentColor" fill-opacity=".22"/><path d="M53 49 Q53 55 58 57" stroke-width="4" opacity=".55"/></g>' }),
+      core: Object.freeze({ no: '09', name: '金珠', slug: 'jinzhu', svg: '<g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray=".1 12" opacity=".58"/><circle cx="60" cy="60" r="30" fill="currentColor" fill-opacity=".13"/><circle cx="60" cy="60" r="14" fill="currentColor" stroke="none"/><path d="M43 48 C48 40 57 36 66 36" stroke-width="4.5" opacity=".62"/></g>' }),
+      soul: Object.freeze({ no: '31', name: '坐忘', slug: 'zuo_wang', svg: "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <circle cx=\"60\" cy=\"55\" r=\"46\" fill=\"currentColor\" fill-opacity=\".045\" stroke=\"none\"/> <circle cx=\"60\" cy=\"55\" r=\"46\" stroke-width=\"2.8\" opacity=\".2\"/> <circle cx=\"60\" cy=\"55\" r=\"41\" stroke-width=\"1.8\" opacity=\".34\" stroke-dasharray=\"12 7\"/> <path d=\"M23 30 C24.5 36 27 38.5 33 40 C27 41.5 24.5 44 23 50 C21.5 44 19 41.5 13 40 C19 38.5 21.5 36 23 30 Z\" fill=\"currentColor\" stroke=\"none\" opacity=\".55\"/> <path d=\"M98 25 C99.2 30 101 32 106 33 C101 34.2 99.2 36 98 41 C96.8 36 95 34.2 90 33 C95 32 96.8 30 98 25 Z\" fill=\"currentColor\" stroke=\"none\" opacity=\".48\"/> <!-- high bun with jade hairpin --> <path d=\"M55 30 C49 25 51 16 60 9 C61 16 68 18 69 25 C70 29 65 32 62 31 Z\" fill=\"currentColor\" fill-opacity=\".88\" stroke-width=\"3.6\"/> <path d=\"M48 20 L73 16\" stroke-width=\"2.8\" opacity=\".85\"/> <circle cx=\"47\" cy=\"20.2\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/> <circle cx=\"74\" cy=\"15.8\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/> <!-- face and centre-parted hair --> <ellipse cx=\"60\" cy=\"39\" rx=\"12.4\" ry=\"13.2\" fill=\"currentColor\" fill-opacity=\".085\" stroke-width=\"4.2\"/> <path d=\"M47.8 42 C46 31 51 24.5 60 24.5 C69 24.5 74 31 72.2 42 C70.3 35.5 66 31.3 60 30 C54 31.3 49.7 35.5 47.8 42 Z\" fill=\"currentColor\" fill-opacity=\".9\" stroke=\"none\"/> <path d=\"M48.3 35 C45.8 41 46.2 47 49.2 51.2 C47.3 46.5 48.2 41 50.6 36.2 Z\" fill=\"currentColor\" stroke=\"none\" opacity=\".86\"/> <path d=\"M71.7 35 C74.2 41 73.8 47 70.8 51.2 C72.7 46.5 71.8 41 69.4 36.2 Z\" fill=\"currentColor\" stroke=\"none\" opacity=\".86\"/> <path d=\"M52.2 39 Q54.6 41.3 57 39 M63 39 Q65.4 41.3 67.8 39\" stroke-width=\"2.2\" opacity=\".8\"/> <path d=\"M60 32 C61 33.5 60.8 34.8 60 35.6 C59.2 34.8 59 33.5 60 32 Z\" fill=\"currentColor\" stroke=\"none\" opacity=\".68\"/> <path d=\"M58.9 44.3 Q60 45.3 61.1 44.3\" stroke-width=\"1.7\" opacity=\".58\"/> <!-- crossed collar and upper robe --> <path d=\"M55.5 51 V55 M64.5 51 V55\" stroke-width=\"3.4\" opacity=\".72\"/> <path d=\"M52 54 C49 59 49 66 52 72 L68 72 C71 66 71 59 68 54 C64 58 56 58 52 54 Z\" fill=\"currentColor\" fill-opacity=\".17\" stroke-width=\"4.1\"/> <path d=\"M54.5 55 C56 60 60 66 65 71 M65.5 55 C63.5 61 61 66 57.5 71\" stroke-width=\"2.5\" opacity=\".62\"/> <!-- pooled skirt --> <path d=\"M51 74 C44 78 32 88 27 97 C29 103 38 105 48 102 C52 106 56 106 60 105 C64 106 68 106 72 102 C82 105 91 103 93 97 C88 88 76 78 69 74 Z\" fill=\"currentColor\" fill-opacity=\".15\" stroke-width=\"4.2\"/> <path d=\"M54 78 C48 85 40 93 36 99 M66 78 C72 85 80 93 84 99 M60 79 C59 86 58 94 56 102\" stroke-width=\"2.4\" opacity=\".42\"/> <!-- sash and knotted ribbons --> <path d=\"M51 69 Q60 73 69 69 L68 75 Q60 79 52 75 Z\" fill=\"currentColor\" fill-opacity=\".82\" stroke=\"none\"/> <path d=\"M60 73 C57 80 54 86 53 92 M60 73 C63 80 66 86 68 92\" stroke-width=\"2.2\" opacity=\".55\"/> <circle cx=\"60\" cy=\"73\" r=\"2.1\" fill=\"currentColor\" stroke=\"none\"/> <!-- draped wide sleeves and hands in lap --> <path d=\"M52 55 C44 60 39 70 37 82 C38 88 47 89 55 84 C51 80 49 76 50 70 C50 64 51 59 53 56 Z\" fill=\"currentColor\" fill-opacity=\".2\" stroke-width=\"4\"/> <path d=\"M68 55 C76 60 81 70 83 82 C82 88 73 89 65 84 C69 80 71 76 70 70 C70 64 69 59 67 56 Z\" fill=\"currentColor\" fill-opacity=\".2\" stroke-width=\"4\"/> <path d=\"M42 79 C45 82 49 83 54 82 M78 79 C75 82 71 83 66 82\" stroke-width=\"2.2\" opacity=\".48\"/> <ellipse cx=\"57.4\" cy=\"82.3\" rx=\"3.2\" ry=\"2.1\" fill=\"currentColor\" stroke=\"none\" opacity=\".75\"/> <ellipse cx=\"62.6\" cy=\"82.3\" rx=\"3.2\" ry=\"2.1\" fill=\"currentColor\" stroke=\"none\" opacity=\".75\"/> </g>" }),
+      spirit: Object.freeze({ no: '20', name: '周天', slug: 'zhoutian', svg: "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"6.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <circle cx=\"60\" cy=\"60\" r=\"45\" stroke-width=\"4.2\" opacity=\".36\" stroke-dasharray=\"1 8\"/> <circle cx=\"60\" cy=\"60\" r=\"36\" stroke-width=\"6\"/> <ellipse cx=\"60\" cy=\"60\" rx=\"51\" ry=\"19\" transform=\"rotate(35 60 60)\" stroke-width=\"5.2\"/> <ellipse cx=\"60\" cy=\"60\" rx=\"51\" ry=\"19\" transform=\"rotate(-35 60 60)\" stroke-width=\"5.2\" opacity=\".68\"/> <circle cx=\"60\" cy=\"60\" r=\"8.5\" fill=\"currentColor\" stroke=\"none\"/> <circle cx=\"60\" cy=\"60\" r=\"15\" stroke-width=\"3.8\" opacity=\".6\"/> <circle cx=\"102\" cy=\"28\" r=\"3.5\" fill=\"currentColor\" stroke=\"none\" opacity=\".72\"/> <circle cx=\"18\" cy=\"91\" r=\"3\" fill=\"currentColor\" stroke=\"none\" opacity=\".6\"/> </g>" }),
+    });
+
+
+    /* ───────────────────────────────────────────────────────────────────────
+       修道 · a cultivation deck sized to the active model's real effort tiers
+       Lives in conversation.input.right behind the same pill. Only one realm
+       is shown per reasoningEffort advertised by the active model (at most
+       five). Models with fewer tiers expose fewer cards; hidden realms never
+       appear in the wheel, counter, footer or trigger. Every visible realm
+       maps to a real, distinct provider tier. The chosen realm is remembered
+       per provider/model.
+       Browsing only turns the wheel; the footer or centre card commits.
+       ─────────────────────────────────────────────────────────────────────── */
+    const ISL_RW_COPY = Object.freeze({
+      zh: Object.freeze({
+        title: '选择修为',
+        hint: '滚轮 · 拖动 · 方向键',
+        close: '关闭',
+        previous: '上一境界',
+        next: '下一境界',
+        list: '修为境界',
+        choose: '切换至此境界',
+        using: '已在此境',
+        busy: '正在入境…',
+        current: '当前境界',
+        failed: '入境失败，请稍后重试',
+        effort: '修道境界',
+        effortShort: '修道',
+        drag: '左右滑动境界卡片',
+      }),
+      en: Object.freeze({
+        title: 'Cultivation',
+        hint: 'WHEEL · DRAG · ARROWS',
+        close: 'Close',
+        previous: 'Previous realm',
+        next: 'Next realm',
+        list: 'Cultivation realms',
+        choose: 'Enter this realm',
+        using: 'In this realm',
+        busy: 'Entering…',
+        current: 'Current realm',
+        failed: 'Could not enter this realm. Please try again.',
+        effort: 'Cultivation realm',
+        effortShort: 'Cultivation',
+        drag: 'Swipe the realm cards left or right',
+      }),
+    });
+
+    // The five realms are intentionally ordered from the first threshold to
+    // the last. Their colours are the classic five: green, blue, yellow,
+    // purple, cinnabar red. The ink field keeps the centred realm labels
+    // readable on tinted paper; the brighter accent drives borders and glow.
+    const ISL_RW_REALMS = Object.freeze([
+      Object.freeze({
+        id: 'qi', name: '练气', roman: 'Qi Refining', ordinal: '第一境',
+        color: '绿色', accent: '#2d9d70', tint: '#e2f7eb', glow: 'rgba(45, 157, 112, 0.38)',
+        ink: '#145f41', deep: '#187650',
+      }),
+      Object.freeze({
+        id: 'foundation', name: '筑基', roman: 'Foundation', ordinal: '第二境',
+        color: '蓝色', accent: '#3681dd', tint: '#e5f0ff', glow: 'rgba(54, 129, 221, 0.36)',
+        ink: '#1d4e9a', deep: '#225fb8',
+      }),
+      Object.freeze({
+        id: 'core', name: '金丹', roman: 'Golden Core', ordinal: '第三境',
+        color: '黄色', accent: '#d8a11a', tint: '#fff2c1', glow: 'rgba(216, 161, 26, 0.40)',
+        ink: '#795500', deep: '#956b08',
+      }),
+      Object.freeze({
+        id: 'soul', name: '元婴', roman: 'Nascent Soul', ordinal: '第四境',
+        color: '紫色', accent: '#8a5bd8', tint: '#f0e8ff', glow: 'rgba(138, 91, 216, 0.37)',
+        ink: '#4f2b96', deep: '#5f35b0',
+      }),
+      Object.freeze({
+        id: 'spirit', name: '化神', roman: 'Spirit Transformation', ordinal: '第五境',
+        color: '红色', accent: '#df5353', tint: '#ffe7e5', glow: 'rgba(223, 83, 83, 0.36)',
+        ink: '#952b35', deep: '#a8323b',
+      }),
+    ]);
+
+    const ISL_RW_REALM_KEY = 'isl.cultivation.realm.v2:';
+
+    // Pick evenly spaced realms from the five-stage progression. A three-tier
+    // model shows 练气 / 金丹 / 化神 (one per real effort); the other two are
+    // not rendered at all. One tier shows 练气, two show 练气 / 化神, four
+    // show 练气 / 筑基 / 元婴 / 化神, and five show the complete deck.
+    const ISL_RW_SPREAD = Object.freeze([
+      Object.freeze([]),
+      Object.freeze([0]),
+      Object.freeze([0, 4]),
+      Object.freeze([0, 2, 4]),
+      Object.freeze([0, 1, 3, 4]),
+      Object.freeze([0, 1, 2, 3, 4]),
+    ]);
+
+    function islRwRealmIndices(effortCount) {
+      const count = Math.max(0, Math.min(ISL_RW_REALMS.length, Math.floor(effortCount)));
+      return ISL_RW_SPREAD[count];
+    }
+
+    // Each visible slot maps one-to-one onto a real advertised effort tier.
+    // Providers with more than five tiers keep the five realms and sample the
+    // provider's full range, endpoints included. Never invent an effort id.
+    function islRwRealmEffortIndex(slotIndex, effortCount) {
+      const count = Math.min(effortCount, ISL_RW_REALMS.length);
+      if (effortCount <= 0 || slotIndex < 0 || slotIndex >= count) return -1;
+      if (effortCount <= ISL_RW_REALMS.length) return slotIndex;
+      return Math.round((slotIndex * (effortCount - 1)) / (ISL_RW_REALMS.length - 1));
+    }
+
+    // Resolve an active backend effort to its visible realm slot. For <= 5
+    // tiers the slot equals the effort index. With more tiers, choose the
+    // nearest displayed endpoint when the active tier lies between samples.
+    function islRwCanonicalRealm(effortIndex, effortCount) {
+      const count = Math.min(effortCount, ISL_RW_REALMS.length);
+      if (count <= 0 || effortIndex < 0) return -1;
+      if (effortCount <= ISL_RW_REALMS.length) return Math.min(count - 1, effortIndex);
+      let best = 0;
+      let distance = Infinity;
+      for (let slot = 0; slot < count; slot += 1) {
+        const gap = Math.abs(islRwRealmEffortIndex(slot, effortCount) - effortIndex);
+        if (gap < distance) {
+          best = slot;
+          distance = gap;
+        }
+      }
+      return best;
+    }
+
+    function islRwRealmStorageKey(current) {
+      return ISL_RW_REALM_KEY + String(current?.provider ?? '') + ':' + String(current?.model ?? '');
+    }
+
+    function islRwReadRealm(key, effortCount, effortIndex) {
+      if (key === '' || effortCount <= 0 || effortIndex < 0) return -1;
+      try {
+        const id = window.localStorage.getItem(key);
+        if (id === null || id === '') return -1;
+        const slot = islRwRealmIndices(effortCount).findIndex(
+          (realmIndex) => ISL_RW_REALMS[realmIndex].id === id,
+        );
+        return slot >= 0 && islRwRealmEffortIndex(slot, effortCount) === effortIndex ? slot : -1;
+      } catch {
+        return -1;
+      }
+    }
+
+    function islRwRememberRealm(key, id) {
+      if (key === '' || id === '') return;
+      try {
+        window.localStorage.setItem(key, id);
+      } catch {
+        /* the current session still remembers the selected realm in state */
+      }
+    }
+
+    // A compact yin-yang seal that rides inside the realm trigger. The two
+    // halves share one S-curved boundary, and each carries the other's dot.
+    // The quiet ink comes from the pill; the paper half is theme-aware.
+    function IslRwTaijiGlyph() {
+      return h(
+        'svg',
+        {
+          width: 16,
+          height: 16,
+          viewBox: '0 0 24 24',
+          fill: 'none',
+          'aria-hidden': true,
+          focusable: 'false',
+        },
+        h('circle', { className: 'isl-rwTaijiPaper', cx: 12, cy: 12, r: 10.5 }),
+        h('path', {
+          className: 'isl-rwTaijiDark',
+          d: 'M12 1.5a10.5 10.5 0 0 1 0 21 5.25 5.25 0 0 1 0-10.5 5.25 5.25 0 0 0 0-10.5Z',
+        }),
+        h('circle', { className: 'isl-rwTaijiPaper', cx: 12, cy: 17.25, r: 2 }),
+        h('circle', { className: 'isl-rwTaijiDark', cx: 12, cy: 6.75, r: 2 }),
+        h('circle', { className: 'isl-rwTaijiRing', cx: 12, cy: 12, r: 10.5 }),
+      );
+    }
+
+    function IslandsReasoningWheel({ sessionId, locked }) {
+      const activeLocale = useLocale() ?? 'en';
+      const zh = String(activeLocale).toLowerCase().startsWith('zh');
+      const copy = zh ? ISL_RW_COPY.zh : ISL_RW_COPY.en;
+      const directory = React.useMemo(() => {
+        try {
+          return modelDirectories !== undefined && sessionId !== undefined
+            ? modelDirectories.directoryFor(sessionId)
+            : null;
+        } catch {
+          return null;
+        }
+      }, [sessionId]);
+      const subscribe = React.useCallback(
+        (listener) => (directory === null ? () => {} : directory.store.subscribe(listener)),
+        [directory],
+      );
+      const getSnapshot = React.useCallback(
+        () => (directory === null ? EMPTY_MENU_STATE : directory.store.getSnapshot()),
+        [directory],
+      );
+      const state = React.useSyncExternalStore(subscribe, getSnapshot);
+      const [open, setOpen] = React.useState(false);
+      const [position, setPosition] = React.useState(null);
+      const [pos, setPos] = React.useState(0);
+      const [focus, setFocus] = React.useState(0);
+      const [dragging, setDragging] = React.useState(false);
+      const [busy, setBusy] = React.useState(false);
+      const [error, setError] = React.useState('');
+      // Remembers the chosen realm id for this provider/model. It is only a
+      // display preference; the backend effort always comes from a real tier.
+      const [chosenRealm, setChosenRealm] = React.useState({ key: '', id: '' });
+      const rootRef = React.useRef(null);
+      const triggerRef = React.useRef(null);
+      const panelRef = React.useRef(null);
+      const viewportRef = React.useRef(null);
+      const posRef = React.useRef(0);
+      const focusRef = React.useRef(0);
+      const dragRef = React.useRef(null);
+      // A release after a drag can dispatch a click on whichever card sits
+      // beneath the pointer. Suppress only that synthetic follow-up click.
+      const suppressClickUntilRef = React.useRef(0);
+      const busyRef = React.useRef(false);
+      const levelsLenRef = React.useRef(0);
+
+      React.useEffect(() => {
+        if (directory === null) return undefined;
+        Promise.resolve()
+          .then(() => directory.load())
+          .catch(() => {});
+        return undefined;
+      }, [directory]);
+
+      const current = state.current ?? null;
+      const reasoning =
+        current !== null && directory !== null ? directory.catalog.reasoningFor(current) : undefined;
+      const efforts = Array.isArray(reasoning?.efforts) ? reasoning.efforts : [];
+      const effective = current?.reasoningEffort ?? reasoning?.defaultEffort;
+      const activeIndex = efforts.findIndex((level) => level.id === effective);
+      const retainedIndex =
+        state.retainedEffort === undefined
+          ? -1
+          : efforts.findIndex((level) => level.id === state.retainedEffort);
+      const effortCount = efforts.length;
+      const effectiveEffortIndex = activeIndex >= 0 ? activeIndex : retainedIndex >= 0 ? retainedIndex : -1;
+      const visibleIndices = current !== null && effortCount > 0 ? islRwRealmIndices(effortCount) : ISL_RW_SPREAD[0];
+      const visibleRealms = visibleIndices.map((realmIndex) => ISL_RW_REALMS[realmIndex]);
+      const realmCount = visibleRealms.length;
+      const modelKey = current === null ? '' : String(current.provider) + ':' + String(current.model);
+      const realmStorageKey = current === null ? '' : islRwRealmStorageKey(current);
+      const savedRealm = React.useMemo(
+        () => islRwReadRealm(realmStorageKey, effortCount, effectiveEffortIndex),
+        [realmStorageKey, effortCount, effectiveEffortIndex],
+      );
+      const chainedRealm =
+        chosenRealm.key === modelKey ? visibleRealms.findIndex((realm) => realm.id === chosenRealm.id) : -1;
+      const chainedEffort =
+        chainedRealm >= 0 ? islRwRealmEffortIndex(chainedRealm, effortCount) : -1;
+      const validChainedRealm = chainedEffort === effectiveEffortIndex ? chainedRealm : -1;
+      const canonicalRealm = islRwCanonicalRealm(effectiveEffortIndex, effortCount);
+      const currentRealmIndex =
+        validChainedRealm >= 0 && validChainedRealm < realmCount
+          ? validChainedRealm
+          : savedRealm >= 0
+            ? savedRealm
+            : canonicalRealm;
+      const currentRealm =
+        currentRealmIndex >= 0 && currentRealmIndex < realmCount ? visibleRealms[currentRealmIndex] : null;
+      const realmName = currentRealm === null ? '' : currentRealm.name;
+      const currentDisplay = realmName;
+      const ready = current !== null && effortCount > 0;
+      const focusedIndex = realmCount === 0 ? -1 : Math.max(0, Math.min(realmCount - 1, focus));
+      const focusedRealm = focusedIndex < 0 ? null : visibleRealms[focusedIndex];
+      const sameCurrent = focusedIndex >= 0 && focusedIndex === currentRealmIndex;
+      const currentPalette = currentRealm ?? ISL_RW_REALMS[0];
+      levelsLenRef.current = realmCount;
+      busyRef.current = busy;
+
+      const measure = React.useCallback(() => {
+        const rect = triggerRef.current?.getBoundingClientRect();
+        if (rect === undefined) return;
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        const width = Math.min(360, viewportWidth - 24);
+        const idealLeft = rect.left + rect.width / 2 - width / 2;
+        const left = Math.max(12, Math.min(viewportWidth - width - 12, idealLeft));
+        const bottom = Math.max(12, viewportHeight - rect.top + 9);
+        setPosition({
+          left: Math.round(left),
+          bottom: Math.round(bottom),
+          width: Math.max(240, Math.round(width)),
+        });
+      }, []);
+
+      const moveTo = (index) => {
+        if (busyRef.current || levelsLenRef.current === 0) return;
+        const next = Math.max(0, Math.min(levelsLenRef.current - 1, index));
+        posRef.current = next;
+        focusRef.current = next;
+        setFocus(next);
+        setPos(next);
+      };
+
+      const close = (refocus) => {
+        if (dragRef.current !== null) {
+          dragRef.current = null;
+          setDragging(false);
+        }
+        setOpen(false);
+        setError('');
+        if (refocus === true) {
+          try {
+            triggerRef.current?.focus?.({ preventScroll: true });
+          } catch {
+            triggerRef.current?.focus?.();
+          }
+        }
+      };
+
+      const openMenu = () => {
+        if (locked === true || busyRef.current || directory === null || levelsLenRef.current === 0) return;
+        const opening = currentRealmIndex < 0 ? 0 : currentRealmIndex;
+        measure();
+        posRef.current = opening;
+        focusRef.current = opening;
+        setPos(opening);
+        setFocus(opening);
+        setError('');
+        setOpen(true);
+      };
+
+      const commit = () => {
+        if (busyRef.current || directory === null || current === null) return;
+        const number = Math.max(0, Math.min(realmCount - 1, focusRef.current));
+        const chosen = visibleRealms[number];
+        if (chosen === undefined) return;
+        const targetEffortIndex = islRwRealmEffortIndex(number, effortCount);
+        const target = targetEffortIndex < 0 ? null : efforts[targetEffortIndex];
+        if (target === null || target === undefined) return;
+        const remember = () => {
+          setChosenRealm({ key: modelKey, id: chosen.id });
+          islRwRememberRealm(realmStorageKey, chosen.id);
+        };
+        if (number === currentRealmIndex) {
+          close(true);
+          return;
+        }
+        busyRef.current = true;
+        setBusy(true);
+        setError('');
+        Promise.resolve()
+          .then(() =>
+            directory.select({
+              provider: current.provider,
+              model: current.model,
+              reasoningEffort: target.id,
+            }),
+          )
+          .then((result) => {
+            busyRef.current = false;
+            setBusy(false);
+            if (result?.ok === true) {
+              remember();
+              close(true);
+            } else {
+              setError(result?.error?.message ?? copy.failed);
+            }
+          })
+          .catch((problem) => {
+            busyRef.current = false;
+            setBusy(false);
+            setError(String(problem?.message ?? problem));
+          });
+      };
+
+      React.useEffect(() => {
+        if (!open) return undefined;
+        const onResize = () => measure();
+        window.addEventListener('resize', onResize);
+        return () => window.removeEventListener('resize', onResize);
+      }, [open, measure]);
+
+      React.useEffect(() => {
+        if (!open) return undefined;
+        const frame = window.requestAnimationFrame(() => {
+          try {
+            panelRef.current?.focus?.({ preventScroll: true });
+          } catch {
+            /* the dialog can still be driven by its buttons */
+          }
+        });
+        return () => window.cancelAnimationFrame(frame);
+      }, [open]);
+
+      React.useEffect(() => {
+        if (!open) return undefined;
+        const onDown = (event) => {
+          if (rootRef.current?.contains(event.target) === true) return;
+          if (panelRef.current?.contains(event.target) === true) return;
+          close(false);
+        };
+        const onKey = (event) => {
+          if (event.key !== 'Escape') return;
+          event.preventDefault();
+          event.stopPropagation();
+          close(true);
+        };
+        document.addEventListener('mousedown', onDown, true);
+        document.addEventListener('keydown', onKey, true);
+        return () => {
+          document.removeEventListener('mousedown', onDown, true);
+          document.removeEventListener('keydown', onKey, true);
+        };
+      }, [open]);
+
+      React.useEffect(() => {
+        if (!open) return undefined;
+        const element = viewportRef.current;
+        if (element === null) return undefined;
+        let accumulated = 0;
+        let lastTime = 0;
+        const onWheel = (event) => {
+          if (busyRef.current || dragRef.current !== null) return;
+          const vertical = Math.abs(event.deltaY);
+          const horizontal = Math.abs(event.deltaX);
+          const dominant = horizontal > vertical ? event.deltaX : event.deltaY;
+          if (Math.abs(dominant) < 0.01) return;
+          event.preventDefault();
+          let delta = dominant;
+          if (event.deltaMode === 1) delta *= 16;
+          else if (event.deltaMode === 2) delta *= window.innerHeight;
+          const now = performance.now();
+          if (now - lastTime > 220) accumulated = 0;
+          lastTime = now;
+          accumulated += delta;
+          if (Math.abs(accumulated) < 22) return;
+          const direction = accumulated > 0 ? 1 : -1;
+          accumulated = 0;
+          const length = levelsLenRef.current;
+          if (length === 0) return;
+          const next = Math.max(0, Math.min(length - 1, focusRef.current + direction));
+          if (next === focusRef.current) return;
+          posRef.current = next;
+          focusRef.current = next;
+          setFocus(next);
+          setPos(next);
+        };
+        element.addEventListener('wheel', onWheel, { passive: false });
+        return () => element.removeEventListener('wheel', onWheel);
+      }, [open]);
+
+      const onPointerDown = (event) => {
+        if (busyRef.current || levelsLenRef.current === 0) return;
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        dragRef.current = {
+          id: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          startPos: posRef.current,
+          moved: false,
+          captured: false,
+        };
+        suppressClickUntilRef.current = 0;
+        setDragging(true);
+      };
+
+      const onPointerMove = (event) => {
+        const drag = dragRef.current;
+        if (drag === null || drag.id !== event.pointerId) return;
+        const dx = event.clientX - drag.startX;
+        const dy = event.clientY - drag.startY;
+        if (!drag.moved) {
+          if (Math.abs(dx) < 5) return;
+          if (Math.abs(dy) > Math.abs(dx) * 1.15) return;
+          drag.moved = true;
+          suppressClickUntilRef.current = Date.now() + 520;
+          // Capture only once this is a real drag. Capturing on pointerdown
+          // retargets the click to the viewport, so tapping a shoulder card
+          // would focus its button without running its click action.
+          try {
+            event.currentTarget.setPointerCapture(event.pointerId);
+            drag.captured = true;
+          } catch {
+            /* synthetic pointers may not own a capture target */
+          }
+        }
+        const raw = drag.startPos - dx / 96;
+        const upper = levelsLenRef.current - 1;
+        const nextPos = Math.max(-0.44, Math.min(upper + 0.44, raw));
+        const nearest = Math.max(0, Math.min(upper, Math.round(nextPos)));
+        posRef.current = nextPos;
+        if (nearest !== focusRef.current) {
+          focusRef.current = nearest;
+          setFocus(nearest);
+        }
+        setPos(nextPos);
+      };
+
+      const finishPointer = (event, cancelled) => {
+        const drag = dragRef.current;
+        if (drag === null || drag.id !== event.pointerId) return;
+        dragRef.current = null;
+        if (drag.captured) {
+          try {
+            event.currentTarget.releasePointerCapture(event.pointerId);
+          } catch {
+            /* the pointer may already have released its capture */
+          }
+        }
+        setDragging(false);
+        if (drag.moved) {
+          const upper = levelsLenRef.current - 1;
+          const next = Math.max(0, Math.min(upper, Math.round(posRef.current)));
+          posRef.current = next;
+          focusRef.current = next;
+          setFocus(next);
+          setPos(next);
+          window.requestAnimationFrame(() => {
+            try {
+              document.getElementById('isl-rw-card-' + next)?.focus({ preventScroll: true });
+            } catch {
+              /* the listbox still exposes focus through aria-activedescendant */
+            }
+          });
+        } else {
+          suppressClickUntilRef.current = 0;
+        }
+        void cancelled;
+      };
+
+      const onCardClick = (event, index) => {
+        if (Date.now() < suppressClickUntilRef.current) {
+          suppressClickUntilRef.current = 0;
+          event.preventDefault();
+          event.stopPropagation();
+          return;
+        }
+        if (busyRef.current) return;
+        if (index === focusRef.current) {
+          commit();
+        } else {
+          moveTo(index);
+        }
+      };
+
+      const onPanelKey = (event) => {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          moveTo(focusRef.current - 1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          moveTo(focusRef.current + 1);
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          moveTo(0);
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          moveTo(levelsLenRef.current - 1);
+        } else if (
+          (event.key === 'Enter' || event.key === ' ') &&
+          (event.target === panelRef.current || event.target?.classList?.contains('isl-mcCard') === true)
+        ) {
+          event.preventDefault();
+          commit();
+        }
+      };
+
+      const triggerLabel =
+        realmName === '' ? copy.effortShort : copy.effortShort + '\uFF1A' + realmName;
+      const trigger = h(
+        'button',
+        {
+          ref: triggerRef,
+          type: 'button',
+          className: 'isl-effortPill',
+          'aria-haspopup': 'dialog',
+          'aria-expanded': open,
+          'aria-controls': open ? 'isl-rw-panel' : undefined,
+          'aria-label':
+            realmName === '' ? copy.effort : copy.effort + '\uFF1A' + realmName,
+          'aria-busy': busy ? 'true' : undefined,
+          title: copy.effort,
+          disabled: locked === true || busy || !ready,
+          onClick: () => (open ? close(true) : openMenu()),
+        },
+        h(
+          'span',
+          { className: 'isl-effortPillTaiji', 'aria-hidden': true },
+          h(IslRwTaijiGlyph),
+        ),
+        h('span', { className: 'isl-effortPillLabel' }, triggerLabel),
+        h(
+          'span',
+          { className: 'isl-effortPillChevron' + (open ? ' is-open' : ''), 'aria-hidden': true },
+          h(ChevronGlyph),
+        ),
+      );
+
+      let panel = null;
+      if (open && position !== null && directory !== null) {
+        const cards = [];
+        for (let index = 0; index < realmCount; index += 1) {
+          const realm = visibleRealms[index];
+          const art = ISL_RW_ART[realm.id];
+          const offset = index - pos;
+          const distance = Math.abs(offset);
+          // Mount one zero-opacity card beyond each shoulder for a smooth entry.
+          if (distance > 2.05) continue;
+          const label = realm.name;
+          const isFocused = index === focus;
+          const isCurrent = index === currentRealmIndex;
+          const description = zh
+            ? label + '，' + realm.ordinal + '，' + realm.color + (isCurrent ? '，' + copy.current : '')
+            : label + ', ' + realm.roman + (isCurrent ? ', ' + copy.current : '');
+          // Identical pocket-wheel metric: the 140px hero shrinks by 32% per
+          // slot and travels 123.6px per slot. At every fractional drag or snap
+          // position adjacent widths sum to less than the stride, so cards never
+          // overlap. No rotateY or perspective projection is involved.
+          const trackShift = offset * 123.6;
+          const sideDrop = Math.min(distance, 1) * 1.2;
+          const scale = Math.max(0.16, 1 - distance * 0.32);
+          const transform =
+            'translate3d(calc(-50% ' +
+            (trackShift < 0 ? '- ' : '+ ') +
+            Math.abs(trackShift).toFixed(3) +
+            'px), calc(-50% + ' +
+            sideDrop.toFixed(2) +
+            'px), 0) scale(' +
+            scale.toFixed(4) +
+            ')';
+          const opacity =
+            distance <= 1
+              ? 1 - distance * 0.08
+              : Math.max(0, (1 - (distance - 1) / 0.85) * 0.92);
+          const cardStyle = {
+            '--mc-accent': realm.accent,
+            '--mc-tint': realm.tint,
+            '--mc-glow': realm.glow,
+            '--rw-ink': realm.ink,
+            '--rw-deep': realm.deep,
+            transform,
+            opacity,
+            zIndex: Math.max(0, Math.round(140 - distance * 12)),
+            pointerEvents: distance > 1.9 ? 'none' : 'auto',
+          };
+          cards.push(
+            h(
+              'button',
+              {
+                key: realm.id + '::' + index,
+                id: 'isl-rw-card-' + index,
+                type: 'button',
+                role: 'option',
+                className:
+                  'isl-mcCard isl-rwCard' +
+                  (isFocused ? ' is-focus' : '') +
+                  (isCurrent ? ' is-current' : ''),
+                'aria-selected': isFocused,
+                'aria-label': description,
+                'data-focus': isFocused ? 'true' : 'false',
+                'data-current': isCurrent ? 'true' : 'false',
+                'data-realm': realm.id,
+                'data-color': realm.color,
+                tabIndex: isFocused ? 0 : -1,
+                style: cardStyle,
+                onClick: (event) => onCardClick(event, index),
+              },
+              h(
+                'span',
+                { className: 'isl-rwBody' },
+                h(
+                  'span',
+                  {
+                    className: 'isl-rwIcon',
+                    'data-icon': art.slug,
+                    'aria-hidden': true,
+                  },
+                  h('svg', {
+                    xmlns: 'http://www.w3.org/2000/svg',
+                    viewBox: '0 0 120 120',
+                    focusable: 'false',
+                    dangerouslySetInnerHTML: { __html: art.svg },
+                  }),
+                ),
+                h('span', { className: 'isl-rwName' }, label),
+              ),
+            ),
+          );
+        }
+
+        const leftDisabled = busy || focus <= 0;
+        const rightDisabled = busy || focus >= realmCount - 1;
+        const content =
+          realmCount === 0
+            ? h('div', { className: 'isl-mcEmpty' }, h('span', null, '—'))
+            : h(
+                React.Fragment,
+                null,
+                h(
+                  'div',
+                  { className: 'isl-mcCarousel' },
+                  h(
+                    'button',
+                    {
+                      type: 'button',
+                      className: 'isl-mcArrow is-left',
+                      'aria-label': copy.previous,
+                      disabled: leftDisabled,
+                      onClick: () => moveTo(focusRef.current - 1),
+                    },
+                    h(IslMcChevron, { direction: 'left', size: 16 }),
+                  ),
+                  h(
+                    'div',
+                    {
+                      ref: viewportRef,
+                      className:
+                        'isl-mcViewport' + (dragging ? ' is-dragging' : '') + (busy ? ' is-busy' : ''),
+                      role: 'listbox',
+                      'aria-label': copy.list,
+                      'aria-orientation': 'horizontal',
+                      'aria-activedescendant': focusedRealm === null ? undefined : 'isl-rw-card-' + focusedIndex,
+                      onPointerDown,
+                      onPointerMove,
+                      onPointerUp: (event) => finishPointer(event, false),
+                      onPointerCancel: (event) => finishPointer(event, true),
+                    },
+                    h('div', { className: 'isl-mcStage' }, cards),
+                  ),
+                  h(
+                    'button',
+                    {
+                      type: 'button',
+                      className: 'isl-mcArrow is-right',
+                      'aria-label': copy.next,
+                      disabled: rightDisabled,
+                      onClick: () => moveTo(focusRef.current + 1),
+                    },
+                    h(IslMcChevron, { direction: 'right', size: 16 }),
+                  ),
+                ),
+                h(
+                  'div',
+                  { className: 'isl-mcDial', 'aria-hidden': true },
+                  h('div', {
+                    className: 'isl-mcDialTicks',
+                    style: { backgroundPositionX: (-pos * 9).toFixed(2) + 'px' },
+                  }),
+                  h('div', {
+                    className: 'isl-mcDialMajor',
+                    style: { backgroundPositionX: (-pos * 45).toFixed(2) + 'px' },
+                  }),
+                  h('span', { className: 'isl-mcDialNeedle' }),
+                  h('span', { className: 'isl-mcDialIndex' }, islMcPad(focus + 1)),
+                ),
+                error === ''
+                  ? null
+                  : h('div', { className: 'isl-mcError', role: 'alert' }, error),
+                h(
+                  'div',
+                  { className: 'isl-mcFoot' },
+                  h(
+                    'div',
+                    { className: 'isl-mcNow' },
+                    h('span', {
+                      className: 'isl-mcNowDot',
+                      'aria-hidden': true,
+                      style: { background: currentPalette.accent },
+                    }),
+                    h(
+                      'div',
+                      { className: 'isl-mcNowText' },
+                      h('span', { className: 'isl-mcNowLabel' }, copy.current),
+                      h(
+                        'span',
+                        { className: 'isl-mcNowName', title: currentDisplay },
+                        currentDisplay === '' ? '—' : currentDisplay,
+                      ),
+                    ),
+                  ),
+                  h(
+                    'button',
+                    {
+                      type: 'button',
+                      className:
+                        'isl-mcApply' + (sameCurrent ? ' is-current' : '') + (busy ? ' is-busy' : ''),
+                      disabled: busy || sameCurrent || focusedRealm === null,
+                      onClick: commit,
+                    },
+                    busy
+                      ? h('span', { className: 'isl-mcSpinner', 'aria-hidden': true })
+                      : sameCurrent
+                        ? h(IslMcCheckGlyph, { size: 13 })
+                        : h(IslMcGlyph, { size: 13 }),
+                    h('span', null, busy ? copy.busy : sameCurrent ? copy.using : copy.choose),
+                    busy || sameCurrent ? null : h(IslMcChevron, { direction: 'right', size: 14 }),
+                  ),
+                ),
+              );
+
+        panel = ReactDOM.createPortal(
+          h(
+            'div',
+            {
+              ref: panelRef,
+              id: 'isl-rw-panel',
+              className: 'isl-mcPanel isl-rwPanel',
+              role: 'dialog',
+              'aria-modal': 'false',
+              'aria-label': copy.title,
+              'aria-describedby': 'isl-rw-hint',
+              tabIndex: -1,
+              style: {
+                left: position.left,
+                bottom: position.bottom,
+                width: position.width,
+                '--rw-accent': (focusedRealm ?? currentPalette).accent,
+                '--rw-deep': (focusedRealm ?? currentPalette).deep,
+                '--rw-ink': (focusedRealm ?? currentPalette).ink,
+              },
+              onKeyDown: onPanelKey,
+              'data-focused-realm': focusedRealm === null ? '' : focusedRealm.id,
+              'data-current-realm': currentRealm === null ? '' : currentRealm.id,
+            },
+            h(
+              'div',
+              { className: 'isl-mcHead' },
+              h(
+                'div',
+                { className: 'isl-mcHeading' },
+                h(
+                  'div',
+                  { className: 'isl-mcTitleRow' },
+                  h('h2', { className: 'isl-mcTitle' }, copy.title),
+                  h(
+                    'span',
+                    { className: 'isl-mcCount', 'aria-hidden': true },
+                    islMcPad(focus + 1),
+                    h('span', { className: 'isl-mcCountSlash' }, ' / ' + islMcPad(realmCount)),
+                  ),
+                ),
+              ),
+              h(
+                'div',
+                { className: 'isl-mcHeadRight' },
+                h('span', { id: 'isl-rw-hint', className: 'isl-mcHint' }, copy.hint),
+              ),
+            ),
+            content,
+          ),
+          document.body,
+        );
+      }
+
+      return h('div', { className: 'isl-effortPillWrap', ref: rootRef }, trigger, panel);
     }
 
     const EMPTY_MENU_STATE = Object.freeze({ current: null, groups: [], status: 'idle', retainedEffort: undefined, error: null });
@@ -7250,12 +12100,23 @@ function createYieldGuard(deps) {
     function IslandsLogo({ size = 30 }) {
       return h(
         'svg',
-        { width: size, height: size, viewBox: '0 0 64 64', fill: 'none', 'aria-hidden': true },
-        h('rect', { width: 64, height: 64, rx: 16, fill: '#0f1115' }),
-        h('rect', { x: 10, y: 10, width: 44, height: 44, rx: 11, fill: '#22252b' }),
-        h('rect', { x: 16, y: 16, width: 14, height: 32, rx: 6, fill: '#4176e6' }),
-        h('rect', { x: 34, y: 16, width: 14, height: 14, rx: 6, fill: '#f5f7fa' }),
-        h('rect', { x: 34, y: 34, width: 14, height: 14, rx: 6, fill: '#7aaaff' }),
+        { width: size, height: size, viewBox: '0 0 40 40', fill: 'none', 'aria-hidden': true, focusable: 'false', className: 'isl-brandMark' },
+        h(
+          'defs',
+          null,
+          h(
+            'linearGradient',
+            { id: 'islBrandAura', x1: 4, y1: 2, x2: 36, y2: 39, gradientUnits: 'userSpaceOnUse' },
+            h('stop', { offset: '0', style: { stopColor: 'var(--isl-accent, #4176e6)' } }),
+            h('stop', { offset: '.52', style: { stopColor: 'color-mix(in srgb, var(--isl-accent, #4176e6) 80%, #151a24)' } }),
+            h('stop', { offset: '1', style: { stopColor: 'color-mix(in srgb, var(--isl-accent, #4176e6) 46%, #151a24)' } }),
+          ),
+        ),
+        h('rect', { x: 1, y: 1, width: 38, height: 38, rx: 12, fill: 'url(#islBrandAura)' }),
+        h('rect', { x: 1.75, y: 1.75, width: 36.5, height: 36.5, rx: 11.25, stroke: '#fff', strokeOpacity: '.3', strokeWidth: 1.5 }),
+        h('path', { d: 'M20 8 32 14 20 20 8 14 20 8Z', fill: '#fff', fillOpacity: '.2', stroke: '#fff', strokeWidth: 2, strokeLinejoin: 'round' }),
+        h('path', { d: 'M8 19.5 20 25.5 32 19.5', stroke: '#fff', strokeWidth: 2.1, strokeLinecap: 'round', strokeLinejoin: 'round' }),
+        h('path', { d: 'M8 25 20 31 32 25', stroke: '#fff', strokeWidth: 2.1, strokeLinecap: 'round', strokeLinejoin: 'round' }),
       );
     }
 
@@ -9122,6 +13983,7 @@ function createYieldGuard(deps) {
       applyTheme(readTheme());
       applyPalette(readPalette());
       applyMaterial(readMaterial());
+      applyTypographyRhythm(typographySnapshotOf());
       try {
         skinRegistrar();
       } catch (error) {
@@ -9365,44 +14227,18 @@ function createYieldGuard(deps) {
       startCountdown();
     }
 
-    /** Islands settings page: skin switch + accent color. */
+    /** Islands settings page: typography studio. Colours and theme stay in the quick panel. */
     function IslandsSettingsPage() {
       const on = useEnabled();
       const compat = useCompat();
       const yielded = useYield();
       const lang = useLocale() ?? 'en';
       const copy = String(lang).toLowerCase().startsWith('zh') ? COPY.zh : COPY.en;
-      const blocked = compat.status === 'missing';
-      const { theme, palette, material, accent } = usePrefs();
       // Opening the page re-probes: the composer may have mounted since the
       // controller's last look, and the live caret must not run on a stale verdict.
       React.useEffect(() => {
         probeCaretCompatibility();
       }, []);
-      const chooseAccent = (color) => {
-        applyAccent(color);
-        storeAccent(color);
-        publishPrefs();
-      };
-      const chooseTheme = (mode) => {
-        applyTheme(mode);
-        storeTheme(mode);
-        publishPrefs();
-      };
-      const choosePalette = (id) => {
-        applyPalette(id);
-        storePalette(id);
-        // Each scheme suggests a fresh accent unless the user picked a custom one.
-        const nextAccent = paletteById(id).accent;
-        applyAccent(nextAccent);
-        storeAccent(nextAccent);
-        publishPrefs();
-      };
-      const chooseMaterial = (mode) => {
-        applyMaterial(mode);
-        storeMaterial(mode);
-        publishPrefs();
-      };
       return h(
         'div',
         { className: 'isl-settingsPage' },
@@ -9432,120 +14268,7 @@ function createYieldGuard(deps) {
         ),
         h(CompatibilityBanner, { copy, compat, onForce: forceEnable }),
         compat.forced ? h('div', { className: 'isl-compatForced' }, copy.compatForced) : null,
-        h(
-          'div',
-          { className: 'isl-prefRow' },
-          h(
-            'div',
-            { className: 'isl-prefText' },
-            h('div', { className: 'isl-prefTitle' }, copy.enable),
-            h('div', { className: 'isl-prefDesc' }, copy.enableDesc),
-          ),
-          h(
-            'button',
-            {
-              type: 'button',
-              role: 'switch',
-              className: 'isl-switch',
-              'aria-checked': on,
-              'aria-label': copy.enable,
-              title: blocked ? copy.compatBannerTitle : copy.enable,
-              disabled: blocked,
-              onClick: () => setEnabled(!on),
-            },
-            h('span', { className: 'isl-switchThumb' }),
-          ),
-        ),
-        h(
-          'div',
-          { className: 'isl-prefRow' },
-          h(
-            'div',
-            { className: 'isl-prefText' },
-            h('div', { className: 'isl-prefTitle' }, copy.theme),
-            h('div', { className: 'isl-prefDesc' }, copy.themeDesc),
-          ),
-          h(
-            'div',
-            { className: 'isl-themeSegment', role: 'group', 'aria-label': copy.theme },
-            THEME_MODES.map((mode) =>
-              h(
-                'button',
-                {
-                  type: 'button',
-                  key: mode,
-                  className: 'isl-themeOption',
-                  'aria-pressed': theme === mode,
-                  onClick: () => chooseTheme(mode),
-                },
-                mode === 'light' ? copy.themeLight : mode === 'dark' ? copy.themeDark : copy.themeAuto,
-              ),
-            ),
-          ),
-        ),
-        h(
-          'div',
-          { className: 'isl-prefRow' },
-          h(
-            'div',
-            { className: 'isl-prefText' },
-            h('div', { className: 'isl-prefTitle' }, copy.material),
-            h('div', { className: 'isl-prefDesc' }, copy.materialDesc),
-          ),
-          h(
-            'div',
-            { className: 'isl-themeSegment', role: 'group', 'aria-label': copy.material },
-            ['glass', 'classic'].map((mode) =>
-              h(
-                'button',
-                {
-                  type: 'button',
-                  key: mode,
-                  className: 'isl-themeOption',
-                  'aria-pressed': material === mode,
-                  onClick: () => chooseMaterial(mode),
-                },
-                mode === 'glass' ? copy.materialGlass : copy.materialClassic,
-              ),
-            ),
-          ),
-        ),
-        h(
-          'div',
-          { className: 'isl-prefRow' },
-          h(
-            'div',
-            { className: 'isl-prefText' },
-            h('div', { className: 'isl-prefTitle' }, copy.palette),
-            h('div', { className: 'isl-prefDesc' }, copy.paletteDesc),
-          ),
-          h(
-            'div',
-            { className: 'isl-palettePicker', role: 'group', 'aria-label': copy.palette },
-            PALETTES.map((p) =>
-              h('button', {
-                type: 'button',
-                key: p.id,
-                className: 'isl-paletteChip',
-                title: lang && String(lang).toLowerCase().startsWith('zh') ? p.label : p.labelEn,
-                'aria-label': lang && String(lang).toLowerCase().startsWith('zh') ? p.label : p.labelEn,
-                'aria-pressed': palette === p.id,
-                style: { background: `linear-gradient(135deg, ${p.swatch}, ${p.accent})` },
-                onClick: () => choosePalette(p.id),
-              }),
-            ),
-            h(
-              'label',
-              { className: 'isl-accentCustom', title: copy.accentCustom },
-              h('input', {
-                type: 'color',
-                value: accent ?? DEFAULT_ACCENT,
-                'aria-label': copy.accentCustom,
-                onChange: (event) => chooseAccent(event.target.value),
-              }),
-            ),
-          ),
-        ),
+        h(IslandsTypographySettings, null),
         // Only worth explaining while the skin is still wanted: a user who
         // turned it off themselves should not be told it stepped aside.
         on && yielded.status === 'yielded'
@@ -9577,43 +14300,7 @@ function createYieldGuard(deps) {
               ),
             )
           : null,
-        h(
-          'div',
-          { className: 'isl-prefRow' },
-          h(
-            'div',
-            { className: 'isl-prefText' },
-            h('div', { className: 'isl-prefTitle' }, copy.accent),
-            h('div', { className: 'isl-prefDesc' }, copy.accentDesc),
-          ),
-          h(
-            'div',
-            { className: 'isl-accentPicker' },
-            PALETTES.map((p) =>
-              h('button', {
-                type: 'button',
-                key: p.id,
-                className:
-                  'isl-accentSwatch' + (accent !== null && accent.toLowerCase() === p.accent.toLowerCase() ? ' is-selected' : ''),
-                style: { background: `linear-gradient(135deg, ${p.swatch}, ${p.accent})` },
-                title: lang && String(lang).toLowerCase().startsWith('zh') ? p.label : p.labelEn,
-                'aria-label': lang && String(lang).toLowerCase().startsWith('zh') ? p.label : p.labelEn,
-                'aria-pressed': accent !== null && accent.toLowerCase() === p.accent.toLowerCase(),
-                onClick: () => chooseAccent(p.accent),
-              }),
-            ),
-            h(
-              'label',
-              { className: 'isl-accentCustom', title: copy.accentCustom },
-              h('input', {
-                type: 'color',
-                value: accent ?? DEFAULT_ACCENT,
-                'aria-label': copy.accentCustom,
-                onChange: (event) => chooseAccent(event.target.value),
-              }),
-            ),
-          ),
-        ),
+
       );
     }
 
@@ -9662,6 +14349,7 @@ function createYieldGuard(deps) {
         applyTheme(readTheme());
         applyPalette(readPalette());
       applyMaterial(readMaterial());
+        applyTypographyRhythm(typographySnapshotOf());
         document.body?.removeAttribute('data-islands-rail-minimal');
         ctx.effect(installThemeMediaListener, 'dsh-islands-ui-plus: system theme listener');
 
@@ -9671,6 +14359,11 @@ function createYieldGuard(deps) {
         ctx.effect(() => {
           const off = ctx.on('theme/change', (snapshot) => {
             if (snapshot === undefined || snapshot === null) return;
+            // The presenter has just written the native family/size variables.
+            // Re-assert our rhythm and notify the studio (which reads the fresh
+            // native snapshot), including for changes made in native Settings.
+            applyTypographyRhythm(typographySnapshotOf());
+            publishTypography();
             const mode = snapshot.preference === 'system' ? 'auto' : snapshot.preference;
             if (THEME_MODES.includes(mode)) {
               const html = document.documentElement;
@@ -9704,7 +14397,7 @@ function createYieldGuard(deps) {
           const override = document.createElement('style');
           override.dataset.plugin = 'dsh-islands-ui-plus';
           override.dataset.pluginCss = 'dsh-islands-ui-plus/theme.css';
-          override.textContent = THEME_OVERRIDE_CSS + '\n' + ISL_DOCK_CSS + '\n' + ISL_ACTIVITY_CSS;
+          override.textContent = THEME_OVERRIDE_CSS + '\n' + ISL_DOCK_CSS + '\n' + ISL_ACTIVITY_CSS + '\n' + ISL_TYPOGRAPHY_CSS + '\n' + ISL_MODEL_CAROUSEL_CSS + '\n' + ISL_REASONING_WHEEL_CSS + '\n' + ISL_WHEEL_THEME_CSS + '\n' + ISL_ATTACHMENT_PREVIEW_CSS + '\n' + ISL_PERMISSION_MENU_CSS + '\n' + ISL_CREDIT_PANEL_CSS + '\n' + ISL_MODEL_TRIGGER_GLASS_CSS + '\n' + ISL_SLASH_MENU_CSS + '\n' + ISL_STATUS_POPOVER_CSS;
           styleTag = tag;
           document.head.appendChild(tag);
           document.head.appendChild(override);
@@ -9715,6 +14408,12 @@ function createYieldGuard(deps) {
              document.body?.removeAttribute(ATTRIBUTE);
              document.body?.removeAttribute('data-islands-palette');
       document.body?.removeAttribute('data-islands-glass');
+             document.body?.removeAttribute('data-islands-type');
+             if (document.body) {
+               document.body.style.removeProperty('--isl-type-leading');
+               document.body.style.removeProperty('--isl-type-weight');
+               document.body.style.removeProperty('--isl-type-strong-weight');
+             }
              document.body?.removeAttribute('data-islands-rail-minimal');
              document.documentElement?.removeAttribute('data-islands-theme');
              document.documentElement?.removeAttribute('data-islands-dark');
@@ -9919,6 +14618,32 @@ function createYieldGuard(deps) {
               'dsh-islands-ui: reasoning slider seat',
             );
 
+            // Model wheel: occupy the composer's model seat with the cover-flow
+            // deck. This is independent of the native model-menu path (those
+            // older opt-in rules are dormant); applying a card always goes
+            // through the live directory store.
+            let modelWheelOff = null;
+            try {
+              modelWheelOff = scope.slots.inject('conversation.input.model', () =>
+                scope.slots.register(
+                  { name: 'conversation.input.model', priority: -1 },
+                  IslandsModelCarousel,
+                ),
+              );
+            } catch (error) {
+              console.warn('[glass-cards] model wheel seat unavailable', error);
+              modelWheelOff = null;
+            }
+            scope.effect(
+              () => () => {
+                if (modelWheelOff === null) return;
+                const off = modelWheelOff;
+                modelWheelOff = null;
+                off();
+              },
+              'dsh-islands-ui-plus: model wheel seat',
+            );
+
             // The level needs its own hit target. It moves out of the shipped
             // model button (the stylesheet hides that button's effort segment)
             // and into this seat. conversation.input.right is a list slot the
@@ -9929,7 +14654,7 @@ function createYieldGuard(deps) {
               effortPillOff = scope.slots.inject('conversation.input.right', () =>
                 scope.slots.register(
                   { name: 'conversation.input.right', id: 'islands-effort-pill' },
-                  EffortPill,
+                  IslandsReasoningWheel,
                 ),
               );
             } catch (error) {

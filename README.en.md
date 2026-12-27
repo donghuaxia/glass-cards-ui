@@ -24,13 +24,13 @@
 
 ![Light · Session dashboard](assets/preview-session-dashboard.png)
 
-**Mint · Overview** — switching to a cool mint palette recolours the canvas, panels, selected states, heatmap and controls together; with the right guide rail open, the activity card stays balanced and width-matched.
+**Mint · Model selector** — under the cool mint glass theme, the welcome activity dashboard, composer and bottom status dock stay airy and translucent. Opening the model carousel dresses its cards, scale and confirmation control in the same green accent, with the current model visible at a glance.
 
-![Mint · Overview](assets/preview-mint-overview.png)
+![Mint · Model selector](assets/preview-mint-model-selector.png)
 
-**Lavender · Overview** — the soft lavender palette in light theme carries its calm violet tone through accents, the heatmap, buttons and composer while the guide entries keep their colourful icon accents, keeping the screen fresh for long sessions.
+**Mint · Reasoning selector** — opening the cultivation-level wheel in the same mint interface: cards such as Foundation and Golden Core keep their own realm accents, while the scale, current level and selected outline remain clearly legible. The activity dashboard and status dock keep their original alignment and breathing room.
 
-![Lavender · Overview](assets/preview-lavender-overview.png)
+![Mint · Reasoning selector](assets/preview-mint-reasoning-selector.png)
 
 ---
 
@@ -103,7 +103,7 @@ The settings page leads with the switches you actually touch: master switch, the
 
 ## Compatibility
 
-- DeepSeek Harness `0.2.2-rc.1` – `0.3.x`
+- DeepSeek Harness `0.2.2-rc.1` – `0.4.x` (including prereleases such as `0.4.0-r1` and `0.4.0-rc.1`)
 - Node.js ≥ 20
 - macOS / Windows / Linux (Windows uses the native title bar layout)
 

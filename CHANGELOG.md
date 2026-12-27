@@ -8,6 +8,52 @@ publish.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.17] — 2026-12-27
+
+### 中文
+
+这个版本让 Glass Cards UI 跟上了 DeepSeek Harness `0.4.0-r1`，并刷新了插件市场里排序第五、第六的两张预览截图，把近期完成的界面改进一并带到最新版本。
+
+**兼容**
+
+- **支持 DeepSeek Harness 0.4.x（含 `0.4.0-r1`）。** 将 `engines.dsh` 与 `dsh.compatibility.dsh` 的版本范围更新为 `>=0.2.2-rc.1 <0.5.0-0 || >=0.3.0-0 <0.5.0-0 || >=0.4.0-0 <0.5.0-0`，使 `0.2.2-rc.1` 至 `0.4.x` 的稳定版以及 `0.3.0-rc.3`、`0.4.0-r1`、`0.4.0-rc.1` 等预览版均可安装和启用；`0.5.0-0` 及之后的版本仍不在兼容范围内。中英文说明同步更新。
+
+**新增**
+
+- **模型与修为浮轮。** 底部模型选择与修为选择改用紧凑的浮轮：精选卡片居中，拖拽、滚轮与键盘均可切换，适应窗口宽度并贴靠输入区。修为浮轮保留练气、筑基、金丹、元婴与化神的识别色，当前境界、刻度与选中态清楚可见。
+
+- **主题响应与新的应用图标。** 浮轮的表面、卡片与文字会随当前配色和明暗主题换肤，不再固定成一套颜色；插件图标换新，并同步更新 180 px 市场图标。
+
+**调整**
+
+- **界面细节整理。** 修为选择标题、轮盘排版与文字对齐统一；模型选择按钮采用与输入区一致的玻璃材质；权限菜单、账户面板与底部会话统计 / Token 用量弹框贴齐触发按钮中心；输入框里的待发送图片预览放大为与模型选择面板一致的 `176 × 187 px`，移除按钮同步适配。
+
+**修复**
+
+- **弹层遮挡与对齐。** 修复模型菜单文字重叠、右下角状态弹框偏离触发按钮，以及较窄宽度下浮层被裁切或遮挡底部控件的问题；多个浮层打开时保持清晰的边界和留白。
+
+### English
+
+This release brings Glass Cards UI in line with DeepSeek Harness `0.4.0-r1` and refreshes positions five and six in the marketplace preview set, shipping the recent interface improvements in the latest version.
+
+**Compatibility**
+
+- **DeepSeek Harness 0.4.x support, including `0.4.0-r1`.** The `engines.dsh` and `dsh.compatibility.dsh` declarations now use `>=0.2.2-rc.1 <0.5.0-0 || >=0.3.0-0 <0.5.0-0 || >=0.4.0-0 <0.5.0-0`, so stable releases from `0.2.2-rc.1` through `0.4.x` as well as prereleases including `0.3.0-rc.3`, `0.4.0-r1` and `0.4.0-rc.1` can install and enable the skin. `0.5.0-0` and later remain outside the supported range. Both READMEs are updated to match.
+
+**Added**
+
+- **Compact model and reasoning wheels.** The bottom model and cultivation-level controls now use pocket carousels: a focused hero card, shoulders peeking from either side, drag, wheel and keyboard switching, and layout that adapts to the window and anchors to the composer. The reasoning wheel keeps distinct realm accents for Qi Refining, Foundation, Golden Core, Nascent Soul and Spirit Transformation, with a legible scale, current level and selection.
+
+- **Theme-reactive surfaces and a new app icon.** Wheel surfaces, cards and text now follow the active palette and light / dark appearance instead of staying on one fixed colour set. The plugin icon is redrawn and the 180 px marketplace icon is updated with it.
+
+**Changed**
+
+- **Interface finish.** Reasoning titles, wheel typography and text alignment are unified; the model trigger adopts the same glass material as the composer; permission, account, session-statistics and token-usage popovers centre under their triggers; pending composer image previews are enlarged to `176 × 187 px`, matching the model panel, with controls scaled to fit.
+
+**Fixed**
+
+- **Popup overlap and alignment.** Model-menu text overlap, right-hand status popovers drifting away from their triggers, and clipping or bottom-control overlap at narrower widths are fixed, keeping popup edges and surrounding spacing clean when several layers are open.
+
 ## [1.0.16] — 2026-12-25
 
 ### 中文

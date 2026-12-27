@@ -1,3 +1,6 @@
+import { execFile } from 'node:child_process';
+import { join } from 'node:path';
+
 /**
  * Host half of the Glass Cards skin.
  *
@@ -19,6 +22,95 @@ const UPSTREAM_PATH = '/__bili/sessions';
 const DEFAULT_ORIGIN = 'http://127.0.0.1:18787';
 const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '::1', '[::1]']);
 const MAX_UPSTREAM_BYTES = 4 * 1024 * 1024;
+const FONTS_PATH = '/glass-cards/local-fonts';
+const FONT_SCAN_TIMEOUT = 12000;
+const FONT_SCAN_MAX_BYTES = 1024 * 1024;
+const FONT_CACHE_MS = 5 * 60 * 1000;
+let fontCache = null;
+let fontScan = null;
+
+/**
+ * Read the installed font family names for the typography studio. This is a
+ * read-only, argument-free query: no family name ever reaches a shell.
+ * Windows uses GDI's InstalledFontCollection (the localized family names are
+ * the ones CSS expects); macOS asks AppKit, and Linux reads fontconfig.
+ */
+function runFontLister(file, args) {
+  return new Promise((resolve, reject) => {
+    execFile(file, args, {
+      encoding: 'utf8',
+      windowsHide: true,
+      timeout: FONT_SCAN_TIMEOUT,
+      maxBuffer: FONT_SCAN_MAX_BYTES,
+    }, (error, stdout) => {
+      if (error) reject(error);
+      else resolve(stdout);
+    });
+  });
+}
+
+function cleanFontFamilies(raw) {
+  const seen = new Set();
+  const fonts = [];
+  for (const line of String(raw || '').split(/\r?\n/u)) {
+    const name = line.replace(/[\u0000-\u001f\u007f]/gu, ' ').replace(/\s+/gu, ' ').trim();
+    // Commas separate families in the native font API; quotes/backslashes are
+    // not a safe part of a single family name there. Skip such rare aliases.
+    if (name === '' || name.length > 96 || /[,"'\\<>`]/u.test(name)) continue;
+    const key = name.toLocaleLowerCase('en-US');
+    if (seen.has(key)) continue;
+    seen.add(key);
+    fonts.push(name);
+  }
+  return fonts.sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base', numeric: true }));
+}
+
+async function scanInstalledFonts() {
+  if (process.platform === 'win32') {
+    const root = process.env.SystemRoot || process.env.windir || 'C:\\Windows';
+    const powershell = join(root, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
+    const script = '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; Add-Type -AssemblyName System.Drawing; (New-Object System.Drawing.Text.InstalledFontCollection).Families | ForEach-Object { $_.Name }';
+    const raw = await runFontLister(powershell, ['-NoLogo', '-NoProfile', '-NonInteractive', '-Command', script]);
+    return { source: 'windows-gdi', fonts: cleanFontFamilies(raw) };
+  }
+  if (process.platform === 'darwin') {
+    const script = "ObjC.import('AppKit'); ObjC.unwrap($.NSFontManager.sharedFontManager.availableFontFamilies).join('\\n')";
+    const raw = await runFontLister('/usr/bin/osascript', ['-l', 'JavaScript', '-e', script]);
+    return { source: 'macos-appkit', fonts: cleanFontFamilies(raw) };
+  }
+  const raw = await runFontLister('fc-list', ['--format=%{family}\\n']);
+  return { source: 'fontconfig', fonts: cleanFontFamilies(raw.replace(/,/gu, '\n')) };
+}
+
+async function installedFontFamilies(refresh) {
+  if (!refresh && fontCache && Date.now() - fontCache.at < FONT_CACHE_MS) {
+    return { ...fontCache, cached: true };
+  }
+  if (fontScan) return fontScan;
+  fontScan = (async () => {
+    try {
+      const result = await scanInstalledFonts();
+      fontCache = { ...result, at: Date.now() };
+      return { ...fontCache, cached: false };
+    } catch (error) {
+      if (fontCache) return { ...fontCache, cached: true, stale: true };
+      throw error;
+    } finally {
+      fontScan = null;
+    }
+  })();
+  return fontScan;
+}
+
+function sendJson(response, method, status, body) {
+  try {
+    response.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
+    // A HEAD reply carries the headers of the GET but no payload.
+    response.end(method === 'HEAD' ? undefined : JSON.stringify(body));
+  } catch (error) {
+    /* client already gone */
+  }
+}
 
 function loopbackOrigin(raw) {
   const source = typeof raw === 'string' && raw.trim() !== ''
@@ -165,6 +257,36 @@ export function apply(ctx) {
       const mount = () => ws.register(route);
       if (typeof sub.effect === 'function') sub.effect(mount, 'glass-cards: dock stats relay');
       else mount();
+
+      // Typography studio: read-only installed-family catalog. The client
+      // always keeps a manual family-name fallback if a platform cannot scan.
+      const fontsRoute = {
+        kind: 'exact',
+        path: FONTS_PATH,
+        handler: async (request, response) => {
+          const method = request && typeof request.method === 'string' ? request.method.toUpperCase() : 'GET';
+          if (method !== 'GET' && method !== 'HEAD') {
+            sendJson(response, method, 405, { ok: false, error: 'method-not-allowed' });
+            return;
+          }
+          let refresh = false;
+          try {
+            const url = new URL(request.url || FONTS_PATH, 'http://127.0.0.1');
+            refresh = url.searchParams.get('refresh') === '1';
+          } catch (error) {
+            refresh = false;
+          }
+          try {
+            const result = await installedFontFamilies(refresh);
+            sendJson(response, method, 200, { ok: true, fonts: result.fonts, source: result.source, at: result.at, cached: result.cached === true });
+          } catch (error) {
+            sendJson(response, method, 200, { ok: false, error: 'font-enumeration-unavailable', fonts: [], at: Date.now() });
+          }
+        },
+      };
+      const mountFonts = () => ws.register(fontsRoute);
+      if (typeof sub.effect === 'function') sub.effect(mountFonts, 'glass-cards: local font catalog');
+      else mountFonts();
     });
   } catch (error) {
     /* hosts without the optional webServer service keep the skin as-is */

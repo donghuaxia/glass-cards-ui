@@ -24,13 +24,13 @@
 
 ![浅色 · 会话仪表盘](assets/preview-session-dashboard.png)
 
-**薄荷绿 · 概览**　把配色拨到清冷的薄荷绿，画布、面板、选中态、热图与控件一起换色；右侧引导栏展开时，中间活动面板仍然稳居同宽位置。
+**薄荷绿 · 模型选择**　薄荷绿的玻璃主题下，欢迎页活动面板、输入区与底部状态栏保持通透；打开模型选择轮盘，精选卡片、刻度与确认入口都沿用同一组绿色强调色，当前模型一眼可见。
 
-![薄荷绿 · 概览](assets/preview-mint-overview.png)
+![薄荷绿 · 模型选择](assets/preview-mint-model-selector.png)
 
-**淡紫 · 概览**　淡紫配色配浅色主题，强调色、热图与按钮统一成柔和的紫调，右侧入口图标保留多彩点缀，长时间看屏也保持清爽。
+**薄荷绿 · 修为选择**　在同一套薄荷绿界面里打开「选择修为」轮盘：筑基、金丹等境界卡保留各自的识别色，刻度、当前境界与选中描边清晰可辨，活动面板与状态栏仍保持原有的位置和留白。
 
-![淡紫 · 概览](assets/preview-lavender-overview.png)
+![薄荷绿 · 修为选择](assets/preview-mint-reasoning-selector.png)
 
 ---
 
@@ -103,7 +103,7 @@ dsh plugin --profile desktop add .
 
 ## 兼容性
 
-- DeepSeek Harness `0.2.2-rc.1` ~ `0.3.x`
+- DeepSeek Harness `0.2.2-rc.1` ~ `0.4.x`（含 `0.4.0-r1`、`0.4.0-rc.1` 等预览版）
 - Node.js ≥ 20
 - macOS / Windows / Linux（Windows 走原生标题栏布局）
 

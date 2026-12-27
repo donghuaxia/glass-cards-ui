@@ -1,7 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Glass Cards">
-  <rect width="64" height="64" rx="16" fill="#0f1115"/>
-  <rect x="10" y="10" width="44" height="44" rx="11" fill="#22252b"/>
-  <rect x="16" y="16" width="14" height="32" rx="6" fill="#4176e6"/>
-  <rect x="34" y="16" width="14" height="14" rx="6" fill="#f5f7fa"/>
-  <rect x="34" y="34" width="14" height="14" rx="6" fill="#7aaaff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="gc-title gc-desc">
+  <title id="gc-title">Glass Cards UI · 翡翠灵玉</title>
+  <desc id="gc-desc">Deep jade rounded tile with three overlapping frosted-glass cards, a luminous jade tile and four-point glints.</desc>
+  <defs>
+    <clipPath id="gc-tile">
+      <rect x="4" y="4" width="172" height="172" rx="40"/>
+    </clipPath>
+    <linearGradient id="gc-base" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c4a3d"/>
+      <stop offset=".55" stop-color="#062820"/>
+      <stop offset="1" stop-color="#020e0c"/>
+    </linearGradient>
+    <radialGradient id="gc-aurora-mint" cx="0" cy="0" r="1" gradientTransform="translate(0 0) rotate(49) scale(1 .9)">
+      <stop offset="0" stop-color="#59f0c2" stop-opacity=".75"/>
+      <stop offset=".5" stop-color="#18ae94" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#084038" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gc-aurora-jade" cx="0" cy="0" r="1" gradientTransform="translate(.5 .5) rotate(38) scale(.5 .48)">
+      <stop offset="0" stop-color="#31d6a1" stop-opacity=".62"/>
+      <stop offset=".55" stop-color="#12836e" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#04342c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gc-aurora-warm" cx="0" cy="0" r="1" gradientTransform="translate(.5 .5) rotate(-48) scale(.5 .46)">
+      <stop offset="0" stop-color="#f3d989" stop-opacity=".57"/>
+      <stop offset=".55" stop-color="#c69c4a" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#8f6c32" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gc-glass-back" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0fff5" stop-opacity=".51"/>
+      <stop offset=".45" stop-color="#53ccb0" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#145f50" stop-opacity=".36"/>
+    </linearGradient>
+    <linearGradient id="gc-glass-mid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ccfff0" stop-opacity=".65"/>
+      <stop offset=".37" stop-color="#69e0be" stop-opacity=".40"/>
+      <stop offset=".72" stop-color="#199679" stop-opacity=".40"/>
+      <stop offset="1" stop-color="#064f43" stop-opacity=".59"/>
+    </linearGradient>
+    <linearGradient id="gc-front" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4ffe5"/>
+      <stop offset=".42" stop-color="#bdf8d0"/>
+      <stop offset="1" stop-color="#65dcb2"/>
+    </linearGradient>
+    <linearGradient id="gc-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2fff9" stop-opacity=".96"/>
+      <stop offset=".45" stop-color="#9bf5d9" stop-opacity=".54"/>
+      <stop offset="1" stop-color="#52dbb3" stop-opacity=".72"/>
+    </linearGradient>
+    <linearGradient id="gc-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9fff1" stop-opacity=".58"/>
+      <stop offset=".42" stop-color="#50baa1" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#b9ffe2" stop-opacity=".46"/>
+    </linearGradient>
+    <filter id="gc-shadow" x="-35%" y="-35%" width="170%" height="180%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#001a15" flood-opacity=".55"/>
+    </filter>
+    <filter id="gc-glow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="3.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#gc-tile)">
+    <rect x="4" y="4" width="172" height="172" fill="url(#gc-base)"/>
+    <circle cx="31" cy="27" r="118" fill="url(#gc-aurora-mint)"/>
+    <circle cx="164" cy="139" r="98" fill="url(#gc-aurora-jade)"/>
+    <circle cx="158" cy="20" r="59" fill="url(#gc-aurora-warm)"/>
+
+    <g transform="rotate(-15 67 83)">
+      <rect x="23" y="31" width="78" height="102" rx="19" fill="url(#gc-glass-back)" stroke="#d8fff2" stroke-opacity=".46" stroke-width="1.4"/>
+      <path d="M37 48V42Q37 38 41 38H61" fill="none" stroke="#ecfff9" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+
+    <g transform="rotate(-24 88 86)" filter="url(#gc-shadow)">
+      <rect x="34" y="34" width="94" height="108" rx="20" fill="url(#gc-glass-mid)" stroke="url(#gc-rim)" stroke-width="1.7"/>
+      <rect x="38.8" y="38.8" width="86.4" height="100.4" rx="16" fill="none" stroke="#eafff6" stroke-opacity=".21" stroke-width=".9"/>
+      <path d="M51 52V47Q51 43.5 55 43.5H79" fill="none" stroke="#f3fffa" stroke-opacity=".68" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M102 129H111" stroke="#9af8d9" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+
+    <g transform="rotate(11 124 90)">
+      <rect x="103" y="62" width="44" height="56" rx="15" fill="url(#gc-front)" stroke="#f6fff2" stroke-opacity=".9" stroke-width="1.3"/>
+      <rect x="108.5" y="67.5" width="33" height="46" rx="11" fill="none" stroke="#ffffff" stroke-opacity=".44" stroke-width="1"/>
+      <path d="M113 75Q113 72 116 72H126" fill="none" stroke="#ffffff" stroke-opacity=".82" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+
+    <g fill="#d9fff0" filter="url(#gc-glow)">
+      <path d="M0-8C1-2 2-1 8 0C2 1 1 2 0 8C-1 2-2 1-8 0C-2-1-1-2 0-8Z" transform="translate(43 46) scale(.88)"/>
+      <path d="M0-8C1-2 2-1 8 0C2 1 1 2 0 8C-1 2-2 1-8 0C-2-1-1-2 0-8Z" transform="translate(150 53) scale(.63)" fill="#fff4c1"/>
+      <path d="M0-8C1-2 2-1 8 0C2 1 1 2 0 8C-1 2-2 1-8 0C-2-1-1-2 0-8Z" transform="translate(147 136) scale(.74)"/>
+    </g>
+    <g fill="#e8fff6">
+      <circle cx="51" cy="58" r="1.5" opacity=".8"/>
+      <circle cx="142" cy="37" r="1.15" opacity=".66"/>
+      <circle cx="133" cy="147" r="1.2" opacity=".57"/>
+      <circle cx="41" cy="128" r="1" opacity=".42"/>
+    </g>
+  </g>
+  <rect x="4.8" y="4.8" width="170.4" height="170.4" rx="39.2" fill="none" stroke="url(#gc-edge)" stroke-width="1.6"/>
 </svg>
