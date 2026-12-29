@@ -8,6 +8,52 @@ publish.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] — 2026-12-29
+
+### 中文
+
+1.1.0 以底部状态栏的整体重做为重点：把分散的原生读数与插件统计收进一条安静、可读、随窗口自适应的状态栏，并让所有弹框围绕各自的触发按钮居中。
+
+**新增**
+
+- **桌面端原生重启入口。** 宿主侧新增受同源令牌保护的本地控制接口，Windows 桌面端可以从原生标题栏直接重启应用；同源校验、请求体大小限制与恒定时间令牌比较阻止跨站或伪造调用。
+- **底栏节省与缓存合并摘要。** 将 Billion Context 压缩节省量与会话缓存命中率合并为一条紧凑读数，完整的压缩次数、调用次数、缓存读取／计费输入与会话 Token 总计保留在悬浮提示及仪表盘中。
+
+**调整**
+
+- **底栏重构为安静的单行布局。** 当前活动、上下文占用、账户余额、提示音与仪表盘统一成一行，精确贴合输入框宽度；窄屏按优先级逐项收起次要读数，不再出现重复统计、无意义的在线／版本占位或“去充值”按钮。
+- **活动读数只在运行时展开。** 空闲时只显示轮次；运行中才显示平均输出速度与本轮耗时，速度按量级格式化，低于 10 tok/s 时也保留一位小数。
+- **底栏弹框统一以触发按钮为中心对齐。** 账户概览、上下文、提示音与会话仪表盘都以对应按钮的水平中心为基准；靠近视口边缘时自动收敛，保证面板完整可见。
+- **对比度与可读性。** 底栏主文字改用主题次级标签色，浅色底上的对比度由约 3.01:1 提升到 6.32:1；次要标签保持弱化层级。
+
+**修复**
+
+- **DOM 降级模式不再丢失原生统计。** 只在真实插槽模式下隐藏重复的宿主统计，降级时继续保留宿主读数；极端窄屏下也不会隐藏整条状态栏。
+- **键盘焦点与语义。** 上下文按钮、图标按钮补齐 `focus-visible` 焦点轮廓，活动区、节省摘要与离线徽章补充无障碍角色。
+- **清理旧样式与文档。** 移除已废弃的分隔点与旧在线／充值样式，同步更新中英文 README 的底栏说明。
+
+### English
+
+Version 1.1.0 centres on a ground-up redesign of the bottom status dock: scattered native readouts and skin counters now live in one quiet, legible, width-adaptive strip, and every dock popover is centred on its own trigger button.
+
+**Added**
+
+- **Native desktop restart control.** A loopback, same-origin token-protected control route lets the Windows desktop host restart directly from the native title bar; same-origin checks, a request-size cap and constant-time token comparison reject cross-site or forged calls.
+- **Combined savings and cache summary.** Billion Context compression savings and the session cache-hit rate now share one compact readout, while full fold/call counts, cached/billed input and session token totals remain in the tooltip and dashboard.
+
+**Changed**
+
+- **Quieter single-row dock.** Session activity, context occupancy, account balance, chimes and the dashboard share one strip aligned to the composer width. Secondary readings drop away in priority order on narrow windows, with no duplicate stats, no always-on online/version filler and no redundant top-up button.
+- **Activity expands only while running.** Idle shows just the turn count; running adds average output speed and this turn's elapsed time. Speed is formatted by magnitude so rates below 10 tok/s keep one decimal instead of rounding to zero.
+- **Dock popovers centred on their buttons.** Account overview, context, chime settings and the session dashboard all align horizontally to their trigger's centre, clamping gently near viewport edges so the panel stays fully visible.
+- **Contrast and legibility.** Primary dock text now uses the theme's secondary label colour, lifting contrast on the light surface from ~3.01:1 to 6.32:1 while keeping secondary labels quiet.
+
+**Fixed**
+
+- **DOM fallback keeps native statistics.** Duplicate host pills are hidden only in the real slot mode; the DOM fallback keeps the host's own readouts, and the whole strip is never hidden at extreme widths.
+- **Keyboard focus and semantics.** Context and icon buttons gain `focus-visible` outlines; the activity group, savings summary and offline badge carry appropriate ARIA roles.
+- **Cleanup and docs.** Removed obsolete separator, online and top-up styles, and refreshed the dock description in both READMEs.
+
 ## [1.0.18] — 2026-12-27
 
 ### 中文

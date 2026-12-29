@@ -43,7 +43,7 @@
 | 🎨 | **13 palettes** | 7 solid (Classic, Violet, Emerald, Amber, Rose, Crimson, Mist) + 6 gradient (Aurora, Sunset, Lavender, Ocean, Peach, Slate). One click swaps canvas, surfaces, borders, hover and text tokens — light and dark adapted separately |
 | ✨ | **Gradient canvas** | The 6 gradient palettes paint the whole backdrop as a diagonal gradient, not just one swatch |
 | 🪟 | **Glass / Classic materials** | Glass keeps frosted translucency, backdrop blur and inner highlights. Classic turns panels, the welcome activity card and the bottom status dock into opaque solid surfaces with no blur or sheen. Dark glass also tones down blur and highlights so it no longer reads as a heavy slab |
-| 🎛 | **Adaptive bottom status dock** | Context ring, account balance, version / online state, chimes, dashboard and TOKEN SAVER sit on one strip that matches both edges of the composer and drops secondary readings as space narrows |
+| 🎛 | **Adaptive bottom status dock** | Activity, context usage, account balance and one combined savings/cache summary share a single strip. Speed and elapsed time appear only while running; offline warnings, chimes and the dashboard stay on demand, and secondary readings drop away as space narrows |
 | 💧 | **Custom colours** | Both the palette card and the accent card carry a colour picker |
 | 🚪 | **Floating control popover** | A rail button near the middle opens a compact popover for theme, material, palette and accent |
 | 👁 | **Eye-comfort palette** | Warm off-white instead of pure white, soft charcoal instead of near-black |
@@ -123,7 +123,7 @@ body[data-islands-palette="aurora|sunset|…"]    /* palette */
 
 Theme takes the host's `theme` service as the single source of truth: it reads `getTheme().preference` and maps it onto the three options, and writes back through `setTheme()` — the host then lands `body[data-ds-dark-theme]` itself. That way the host's own token set (including foreground colours) switches as a whole, dark mode stays readable instead of black-on-black, and the skin never fights the host over the attribute. Palettes only overlay `--isl-*` variables, and the accent stays independent of the palette so the two combine freely. The material switch works by the mere presence of an attribute: without it the whole glass block is inert and the solid cards render as before.
 
-`index.js` stays an empty implementation (client-only skin).
+`index.js` registers only optional host capabilities: the local font catalog, the dock statistics relay, and desktop restart control on Windows. The client degrades gracefully when a capability is unavailable.
 
 ---
 
@@ -136,7 +136,6 @@ skin.json          ← skin metadata
 cordis.patch.yml   ← bundle mount description
 locale/            ← zh / en copy
 assets/            ← icon and previews
-docs/              ← host contract notes
 ```
 
 ---

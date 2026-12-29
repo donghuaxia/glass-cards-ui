@@ -27,6 +27,11 @@ _verify_*.py
 _check_*.js
 *.bak
 *.bak-*
+*.bak_*
+*.bk_*
+_*.txt
+_*.js
+_*.png
 islands-css-extracted.css
 release-notes.md
 

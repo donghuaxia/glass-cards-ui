@@ -1,4 +1,6 @@
-import { execFile } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
+import { randomUUID, timingSafeEqual } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
@@ -26,8 +28,32 @@ const FONTS_PATH = '/glass-cards/local-fonts';
 const FONT_SCAN_TIMEOUT = 12000;
 const FONT_SCAN_MAX_BYTES = 1024 * 1024;
 const FONT_CACHE_MS = 5 * 60 * 1000;
+const CLIENT_CONTROL_PATH = '/glass-cards/client-control';
+const CLIENT_CONTROL_TOKEN = randomUUID();
+const CLIENT_CONTROL_MAX_BYTES = 4096;
+const RESTART_HELPER = `
+const { spawn } = require('node:child_process');
+const [hostPid, mainPid, executable] = process.argv.slice(1);
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+(async () => {
+  await wait(350);
+  for (const value of [hostPid, mainPid]) {
+    const pid = Number(value);
+    if (!Number.isInteger(pid) || pid <= 1) continue;
+    try { process.kill(pid, 'SIGTERM'); } catch (error) {}
+  }
+  await wait(1100);
+  const env = { ...process.env };
+  delete env.ELECTRON_RUN_AS_NODE;
+  const child = spawn(executable, [], { env, detached: true, stdio: 'ignore', windowsHide: false });
+  child.unref();
+  await wait(1500);
+  process.exit(0);
+})().catch(() => process.exit(1));
+`;
 let fontCache = null;
 let fontScan = null;
+let restartInProgress = false;
 
 /**
  * Read the installed font family names for the typography studio. This is a
@@ -112,6 +138,88 @@ function sendJson(response, method, status, body) {
   }
 }
 
+function desktopRestartExecutable() {
+  if (process.platform !== 'win32') return '';
+  const configured = process.env.DSH_NODE_EXECUTABLE;
+  if (typeof configured === 'string') {
+    const candidate = configured.trim();
+    // A plain Node/Electron runtime cannot relaunch the packaged desktop host
+    // here; treating it as the app would only start a REPL after we shut down.
+    if (
+      candidate !== '' &&
+      !/(^|[\\/])(?:node|node64|electron)\.exe$/iu.test(candidate) &&
+      existsSync(candidate)
+    ) return candidate;
+  }
+  // The desktop host runs inside Electron's packaged executable. Its child
+  // environment does not reliably retain every launch variable, so prefer the
+  // running executable rather than disabling restart on a missing flag.
+  const current = process.execPath;
+  if (typeof current !== 'string' || !/\.exe$/iu.test(current)) return '';
+  if (/(^|[\\/])(?:node|node64|electron)\.exe$/iu.test(current)) return '';
+  return existsSync(current) ? current : '';
+}
+
+function desktopRestartAvailable() {
+  return desktopRestartExecutable() !== '';
+}
+
+function sameOriginControlRequest(request) {
+  const site = request.headers['sec-fetch-site'];
+  if (typeof site === 'string' && site !== '' && site !== 'same-origin') return false;
+  const origin = request.headers.origin;
+  if (typeof origin !== 'string' || origin === '') return true;
+  try {
+    return new URL(origin).host === request.headers.host;
+  } catch (error) {
+    return false;
+  }
+}
+
+function validControlToken(value) {
+  if (typeof value !== 'string') return false;
+  const candidate = Buffer.from(value);
+  const expected = Buffer.from(CLIENT_CONTROL_TOKEN);
+  return candidate.length === expected.length && timingSafeEqual(candidate, expected);
+}
+
+async function readControlBody(request) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of request) {
+    size += chunk.length;
+    if (size > CLIENT_CONTROL_MAX_BYTES) {
+      const error = new Error('request-too-large');
+      error.code = 'too-large';
+      throw error;
+    }
+    chunks.push(chunk);
+  }
+  if (size === 0) return {};
+  return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+}
+
+function scheduleClientRestart(onFailure) {
+  const executable = desktopRestartExecutable();
+  if (executable === '') return false;
+  const helper = spawn(
+    executable,
+    ['-e', RESTART_HELPER, String(process.ppid), String(process.pid), executable],
+    {
+      env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
+      detached: true,
+      stdio: 'ignore',
+      windowsHide: true,
+    },
+  );
+  helper.once('error', (error) => {
+    console.warn('[glass-cards] restart helper failed', error);
+    onFailure?.();
+  });
+  helper.unref();
+  return true;
+}
+
 function loopbackOrigin(raw) {
   const source = typeof raw === 'string' && raw.trim() !== ''
     ? raw.trim()
@@ -168,7 +276,10 @@ async function relaySessions(origin) {
     headers: { Accept: 'application/json', 'accept-encoding': 'identity' },
     signal: AbortSignal.timeout(3500),
   });
-  if (!response.ok) return { ok: false, status: response.status };
+  if (!response.ok) {
+    try { await response.body?.cancel(); } catch (error) { /* already closed */ }
+    return { ok: false, status: response.status };
+  }
   const declared = Number(response.headers.get('content-length'));
   if (Number.isFinite(declared) && declared > MAX_UPSTREAM_BYTES) {
     try { await response.body?.cancel(); } catch (error) { /* already closed */ }
@@ -287,6 +398,90 @@ export function apply(ctx) {
       const mountFonts = () => ws.register(fontsRoute);
       if (typeof sub.effect === 'function') sub.effect(mountFonts, 'glass-cards: local font catalog');
       else mountFonts();
+
+      // Native title-bar actions. The token is readable only by this same
+      // loopback origin (no CORS headers); POST also has to be same-origin JSON.
+      const controlRoute = {
+        kind: 'exact',
+        path: CLIENT_CONTROL_PATH,
+        handler: async (request, response) => {
+          const method = request && typeof request.method === 'string' ? request.method.toUpperCase() : 'GET';
+          if (method !== 'GET' && method !== 'HEAD' && method !== 'POST') {
+            sendJson(response, method, 405, { ok: false, error: 'method-not-allowed' });
+            return;
+          }
+          if (method === 'GET' || method === 'HEAD') {
+            sendJson(response, method, 200, {
+              ok: true,
+              token: CLIENT_CONTROL_TOKEN,
+              capabilities: { restart: desktopRestartAvailable() },
+              runtime: { pid: process.pid, parentPid: process.ppid },
+            });
+            return;
+          }
+          if (!sameOriginControlRequest(request)) {
+            sendJson(response, method, 403, { ok: false, error: 'cross-origin-control' });
+            return;
+          }
+          const contentType = typeof request.headers['content-type'] === 'string'
+            ? request.headers['content-type'].toLowerCase()
+            : '';
+          if (!contentType.startsWith('application/json')) {
+            sendJson(response, method, 415, { ok: false, error: 'json-required' });
+            return;
+          }
+          let body;
+          try {
+            body = await readControlBody(request);
+          } catch (error) {
+            sendJson(response, method, error && error.code === 'too-large' ? 413 : 400, {
+              ok: false,
+              error: error && error.code === 'too-large' ? 'request-too-large' : 'invalid-json',
+            });
+            return;
+          }
+          if (!body || typeof body !== 'object' || Array.isArray(body)) {
+            sendJson(response, method, 400, { ok: false, error: 'invalid-json' });
+            return;
+          }
+          if (!validControlToken(body.token)) {
+            sendJson(response, method, 403, { ok: false, error: 'invalid-token' });
+            return;
+          }
+          if (body.action !== 'restart') {
+            sendJson(response, method, 400, { ok: false, error: 'unsupported-action' });
+            return;
+          }
+          if (!desktopRestartAvailable()) {
+            sendJson(response, method, 409, { ok: false, error: 'restart-unavailable' });
+            return;
+          }
+          // Only one accepted restart may be in flight; a double click or a
+          // retried request must not spawn two helpers that race each other.
+          if (restartInProgress) {
+            sendJson(response, method, 409, { ok: false, error: 'restart-in-progress' });
+            return;
+          }
+          restartInProgress = true;
+          // Let the accepted response leave the socket before the helper ends
+          // this host process. The helper then brings the desktop app back.
+          sendJson(response, method, 202, { ok: true, action: 'restart', accepted: true });
+          setTimeout(() => {
+            try {
+              if (!scheduleClientRestart(() => { restartInProgress = false; })) {
+                restartInProgress = false;
+                console.warn('[glass-cards] restart is unavailable');
+              }
+            } catch (error) {
+              restartInProgress = false;
+              console.warn('[glass-cards] restart helper failed', error);
+            }
+          }, 300).unref();
+        },
+      };
+      const mountControl = () => ws.register(controlRoute);
+      if (typeof sub.effect === 'function') sub.effect(mountControl, 'glass-cards: native caption controls');
+      else mountControl();
     });
   } catch (error) {
     /* hosts without the optional webServer service keep the skin as-is */
