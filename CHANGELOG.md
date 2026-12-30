@@ -8,6 +8,40 @@ publish.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] — 2026-12-30
+
+### 中文
+
+1.1.1 是界面交互与细节修整版本：集中完善侧栏图标的整理方式，让右键菜单和拖拽都能在上下栏之间移动图标，并统一收细深色模式的高光、修正配色与标题栏过渡。
+
+**调整**
+
+- **统一的侧栏图标菜单。** 右键任意侧栏图标（包括设置与 Glass Cards）即可看到完整图标总览；点选图标后可将其放到上栏、下栏或隐藏，已隐藏的图标可随时恢复。
+- **跨上下栏拖拽排序。** 图标可以在上栏、下栏之间移动并自由排序，设置与 Glass Cards 也纳入同一套位置记忆；拖动过程中即时保存，页面重载后不再回到旧顺序。
+- **右键响应更直接。** 右键在按下时即打开菜单，不再等待松开触发系统菜单事件；同时保留键盘菜单键、触摸长按与纯鼠标事件的兼容回退。
+- **配色与标题栏过渡。** 自定义强调色改为动态派生，使配色预览与圆角、按钮、焦点等位置实时联动；深色玻璃标题栏继续与主画布颜色衔接。
+
+**修复**
+
+- **深色模式顶部描边。** 去除左侧工作区、中间对话区、右侧工作台和输入框顶部的额外内高光，只保留单层 `1px` 边框与柔和投影，不再出现双层亮边。
+- **侧栏菜单定位。** 图标菜单与二级菜单统一贴在侧栏右侧并按窗口边界收拢，不再遮挡图标列；图标较多时自动压缩排布，避免末尾入口滚出可视区域。
+
+### English
+
+Version 1.1.1 is a focused interaction and polish release: sidebar icons can now be arranged consistently through both menus and drag-and-drop, dark-mode highlights are reduced to hairlines, and palette and caption transitions are corrected.
+
+**Changed**
+
+- **Unified sidebar icon menu.** Right-click any rail icon, including Settings and Glass Cards, to see the complete icon overview. Open an icon to place it above, place it below, or hide it, and restore hidden icons at any time.
+- **Drag across the upper and lower rails.** Icons can move between rails and be reordered freely; Settings and Glass Cards now share the same remembered placement. Changes are persisted during the drag, so reloading no longer restores an older order.
+- **Faster right-click response.** The menu opens on pointer down instead of waiting for the context-menu event on release, while keyboard menu keys, touch long-press and mouse-only event fallbacks remain supported.
+- **Palette and caption transitions.** Custom accent colours now derive dynamically for live previews and for corners, buttons, focus rings and related states. The dark glass caption continues to blend with the canvas below it.
+
+**Fixed**
+
+- **Dark-mode top outlines.** Removed the extra inset highlight from the top of the left workspace, centre conversation, right workbench and composer. Each now keeps a single `1px` border with a soft ambient shadow instead of a doubled bright edge.
+- **Sidebar menu positioning.** Primary and secondary icon menus stay beside the rail and clamp to the viewport instead of covering the icon column. Dense rails share the available height evenly so the final entry does not scroll out of view.
+
 ## [1.1.0] — 2026-12-29
 
 ### 中文
