@@ -16283,6 +16283,190 @@ body[data-islands-ui][data-ds-dark-theme] [class*='heroWorkspaceRow'] button[cla
 
         const ISL_MIN_COMPOSER_CSS = "/* full labels: tighten rhythm before any fold */\n/* measure the composer itself so the three stages follow the space it really has */\n:root body[data-islands-ui][data-islands-ui] [data-composer-card] { container-type:inline-size!important; container-name:isl-composer!important; }\n:root body[data-islands-ui][data-islands-ui] [data-composer-card] > [class$=\"_row\"] {\n  flex-wrap:nowrap!important; align-items:center!important; column-gap:4px!important; row-gap:0!important;\n}\n:root body[data-islands-ui][data-islands-ui] [data-composer-card] > [class$=\"_row\"] > [class$=\"_tools\"] {\n  display:flex!important; flex:0 0 auto!important; align-items:center!important; flex-wrap:nowrap!important; gap:3px!important;\n}\n:root body[data-islands-ui][data-islands-ui] [data-composer-card] > [class$=\"_row\"] > [class$=\"_trailing\"] {\n  display:flex!important; flex:1 1 0%!important; width:auto!important; min-width:0!important; max-width:100%!important; flex-wrap:nowrap!important; align-items:center!important; justify-content:flex-end!important; gap:3px!important;\n}\n:root body[data-islands-ui][data-islands-ui] [data-composer-card] [class$=\"_trailing\"] [class$=\"standardControls\"] {\n  display:flex!important; flex:0 0 auto!important; min-width:0!important; max-width:100%!important; flex-wrap:nowrap!important; align-items:center!important; justify-content:flex-end!important; gap:3px!important;\n}\n:root body[data-islands-ui][data-islands-ui] [data-composer-card] [class$=\"_trailing\"] > [class$=\"_primary\"] { flex:0 0 auto!important; }\n:root body[data-islands-ui][data-islands-ui] [data-composer-card] button[class*=\"composer-credits-trigger\"] {\n  display:inline-flex!important; align-items:center!important; box-sizing:border-box!important; flex:0 0 auto!important; width:auto!important; max-width:max-content!important;\n  padding:1px 5px!important; gap:3px!important; font-size:11.5px!important; line-height:16px!important; white-space:nowrap!important; order:0!important;\n}\n:root body[data-islands-ui][data-islands-ui] [data-composer-card] .isl-mcTriggerWrap,\n:root body[data-islands-ui][data-islands-ui] [data-composer-card] .isl-effortPillWrap {\n  display:inline-flex!important; align-items:center!important; flex:0 0 auto!important; width:auto!important; min-width:0!important; max-width:none!important; height:auto!important; justify-content:flex-start!important;\n}\n:root body[data-islands-ui][data-islands-ui] [data-composer-card] .isl-mcTriggerWrap { order:1!important; }\n:root body[data-islands-ui][data-islands-ui] [data-composer-card] .isl-effortPillWrap { order:2!important; }\n:root body[data-islands-ui][data-islands-ui] [data-composer-card] .isl-mcTrigger,\n:root body[data-islands-ui][data-islands-ui] [data-composer-card] .isl-effortPill {\n  box-sizing:border-box!important; display:inline-flex!important; align-items:center!important; flex:0 0 auto!important; width:auto!important; min-width:0!important; max-width:none!important; height:28px!important; justify-content:center!important; overflow:hidden!important; white-space:nowrap!important; font-size:11.5px!important; line-height:20px!important;\n}\n:root body[data-islands-ui][data-islands-ui] [data-composer-card] .isl-mcTrigger {\n  gap:4px!important; padding:0 5px!important;\n}\n:root body[data-islands-ui][data-islands-ui] [data-composer-card] .isl-effortPill {\n  gap:2px!important; padding:0 3px 0 6px!important;\n}\n:root body[data-islands-ui][data-islands-ui] [data-composer-card] .isl-mcTriggerLabel,\n:root body[data-islands-ui][data-islands-ui] [data-composer-card] .isl-effortPillLabel { display:inline-block!important; }\n:root body[data-islands-ui][data-islands-ui] [data-composer-card] .isl-mcTriggerChevron,\n:root body[data-islands-ui][data-islands-ui] [data-composer-card] .isl-effortPillChevron { display:inline-flex!important; }\n\n/* Stage 0: third-party additions to the toolbar are optional. When space gets tight,\n   leave them out before any original composer control has to fold. The whitelist is\n   the host-native add/permission/model/effort/send controls plus the balance capsule. */\n@container isl-composer (max-width:650px) {\n  :root body[data-islands-ui][data-islands-ui] [data-composer-card] [class$=\"_row\"] :is(button, a[href], [role=\"button\"], [role=\"combobox\"]):not(:is(button[class$=\"_add\"], [class$=\"_modes\"] button, .isl-mcTrigger, .isl-effortPill, [class*=\"composer-credits-trigger\"], [class$=\"_primary\"])) { display:none!important; }\n  :root body[data-islands-ui][data-islands-ui] [data-composer-card] [class$=\"_row\"] *:has(> :is(button, a[href], [role=\"button\"], [role=\"combobox\"]):not(:is(button[class$=\"_add\"], [class$=\"_modes\"] button, .isl-mcTrigger, .isl-effortPill, [class*=\"composer-credits-trigger\"], [class$=\"_primary\"]))) { display:none!important; }\n}\n\n/* Stage 1: hide the optional balance capsule as soon as the composer is too narrow for every label. */\n@container isl-composer (max-width:570px) {\n  :root body[data-islands-ui][data-islands-ui] [data-composer-card] [class$=\"_trailing\"] [class*=\"composer-credits\"] { display:none!important; }\n}\n/* Stage 2: after the balance capsule is gone, collapse only the model selector. */\n@container isl-composer (max-width:475px) {\n  :root body[data-islands-ui][data-islands-ui] [data-composer-card] .isl-mcTriggerWrap {\n    order:1!important; flex:0 0 48px!important; width:48px!important; min-width:48px!important; max-width:48px!important; height:28px!important; justify-content:center!important;\n  }\n  :root body[data-islands-ui][data-islands-ui] [data-composer-card] .isl-mcTrigger {\n    flex:0 0 48px!important; width:48px!important; min-width:48px!important; max-width:48px!important; padding:0!important; gap:2px!important;\n  }\n  :root body[data-islands-ui][data-islands-ui] [data-composer-card] .isl-mcTriggerLabel { display:none!important; }\n}\n/* Stage 3: reasoning is the last thing to collapse. */\n@container isl-composer (max-width:430px) {\n  :root body[data-islands-ui][data-islands-ui] [data-composer-card] .isl-effortPillWrap {\n    order:2!important; flex:0 0 48px!important; width:48px!important; min-width:48px!important; max-width:48px!important; height:28px!important; justify-content:center!important;\n  }\n  :root body[data-islands-ui][data-islands-ui] [data-composer-card] .isl-effortPill {\n    flex:0 0 48px!important; width:48px!important; min-width:48px!important; max-width:48px!important; padding:0!important; gap:2px!important;\n  }\n  :root body[data-islands-ui][data-islands-ui] [data-composer-card] .isl-effortPillLabel { display:none!important; }\n}\n";
 
+        /*
+         * Performance guard.
+         *
+         * The theme uses relational `:has(...)` selectors to style a parent
+         * whenever a child appears. Chromium must invalidate those selectors
+         * across large subtrees whenever DSH streams a response, which keeps
+         * the renderer busy even when nothing is animating. Prune those rules
+         * from the generated sheets once, before they are ever painted.
+         */
+        /*
+         * Keep the common menu, dock and composer hooks without asking the
+         * engine to re-evaluate parent selectors. The marker observer below
+         * supplies the same facts as plain data attributes; anything not
+         * covered by these exact rewrites is dropped rather than left as a
+         * live relational selector.
+         */
+        const RELATIONAL_REWRITES = [
+          [/:not\(:has\(\[class\*=['"]yDjupa_['"]\]\)\)/g, ':not([data-isl-model-group])'],
+          [/:has\(>\s*\[role=['"]presentation['"]\]\s*>\s*div:nth-child\(4\):last-child\)/g, '[data-isl-tier-grid]'],
+          [/\[data-menu-material\]:has\(button\[role=['"]menuitemradio['"]\]\)/g, '[data-menu-material][data-isl-has-radio]'],
+          [/span:has\(>\s*input\[role=['"]searchbox['"]\]\)/g, 'span[data-isl-search-well]'],
+          [/span:not\(:has\(>\s*svg\)\)/g, 'span:not([data-isl-has-svg-child])'],
+          [/span:has\(>\s*svg\)/g, 'span[data-isl-has-svg-child]'],
+          [/:has\(\.isl-updateButton\)/g, '[data-isl-has-update]'],
+          [/div:only-child:not\(:has\(button\)\)/g, 'div:only-child[data-isl-no-button]'],
+          [/:has\(\[data-trigger-menu\]\)/g, '[data-isl-has-trigger-menu]'],
+          [/\[data-row-key\^=['"]session:['"]\]:has\(\[data-islands-part~=['"]pin-indicator['"]\]\)/g, '[data-row-key^="session:"][data-isl-pinned]'],
+          [/\[data-composer-dock\]:has\(\[data-isl-dock-status\]:not\(\[data-isl-dock-fallback\]\)\)/g, '[data-composer-dock][data-isl-dock-live]'],
+          [/\[data-composer-dock\]:has\(\[data-isl-dock-status\]\)/g, '[data-composer-dock][data-isl-dock-ready]'],
+          [/\[data-composer-dock\]:has\(\[data-isl-dock-dom\]\)/g, '[data-composer-dock][data-isl-dock-ready]'],
+          [/:has\(\.isl-mcTriggerWrap\)/g, '[data-isl-has-mc]'],
+          [/body\[data-islands-ui\]:has\(\[data-dsh-bottom-panel\]:not\(\[class\*=['"]Hidden['"]\]\)\)/g, 'body[data-islands-ui][data-isl-bottom-open]'],
+          [/body\[data-islands-ui\]:not\(:has\(\[data-conversation-content\]\[data-content-phase=['"]hero['"]\]\[data-isl-act-ready=['"]1['"]\]\)\)/g, 'body[data-islands-ui]:not([data-isl-act-ready-body])'],
+        ];
+
+        function rewriteRelationalSelector(selector) {
+          let next = selector;
+          for (const [pattern, replacement] of RELATIONAL_REWRITES) next = next.replace(pattern, replacement);
+          return next.indexOf(':has(') === -1 ? next : null;
+        }
+
+        function pruneRelationalSelectors(container) {
+          const rules = container.cssRules;
+          if (!rules) return;
+          for (let index = rules.length - 1; index >= 0; index -= 1) {
+            const rule = rules[index];
+            if (typeof rule.selectorText === 'string' && rule.selectorText.indexOf(':has(') !== -1) {
+              const rewritten = rewriteRelationalSelector(rule.selectorText);
+              if (rewritten === null) {
+                container.deleteRule(index);
+              } else {
+                try {
+                  rule.selectorText = rewritten;
+                } catch (error) {
+                  container.deleteRule(index);
+                }
+              }
+            } else if (rule.cssRules) {
+              pruneRelationalSelectors(rule);
+            }
+          }
+        }
+
+        /*
+         * Supply the parent facts previously inferred with :has(). Only the
+         * attributes named here are observed, and our own markers are not in
+         * that filter, so writing a marker never schedules another pass.
+         */
+        function installRelationalMarkers() {
+          let disposed = false;
+          let queued = false;
+          const markerNames = [
+            'data-isl-model-group', 'data-isl-tier-grid', 'data-isl-has-radio',
+            'data-isl-search-well', 'data-isl-has-svg-child', 'data-isl-has-update',
+            'data-isl-no-button', 'data-isl-has-trigger-menu', 'data-isl-pinned',
+            'data-isl-dock-live', 'data-isl-dock-ready', 'data-isl-has-mc',
+            'data-isl-bottom-open', 'data-isl-act-ready-body',
+          ];
+          const setFlag = (element, name, on) => {
+            if (!element) return;
+            if (on) {
+              if (!element.hasAttribute(name)) element.setAttribute(name, '');
+            } else if (element.hasAttribute(name)) {
+              element.removeAttribute(name);
+            }
+          };
+          const sync = () => {
+            if (disposed || !document.body) return;
+            const body = document.body;
+            for (const menu of document.querySelectorAll('[data-menu-material]')) {
+              setFlag(menu, 'data-isl-model-group', Boolean(menu.querySelector('[class*="yDjupa_"]')));
+              setFlag(menu, 'data-isl-tier-grid', Boolean(menu.querySelector(':scope > [role="presentation"] > div:nth-child(4):last-child')));
+              setFlag(menu, 'data-isl-has-radio', Boolean(menu.querySelector('button[role="menuitemradio"]')));
+              for (const span of menu.querySelectorAll('span')) {
+                setFlag(span, 'data-isl-search-well', Boolean(span.querySelector(':scope > input[role="searchbox"]')));
+                setFlag(span, 'data-isl-has-svg-child', Boolean(span.querySelector(':scope > svg')));
+              }
+            }
+            setFlag(body, 'data-isl-has-update', Boolean(document.querySelector('.isl-updateButton')));
+            setFlag(body, 'data-isl-has-trigger-menu', Boolean(document.querySelector('[data-trigger-menu]')));
+            setFlag(body, 'data-isl-bottom-open', Boolean(document.querySelector("[data-dsh-bottom-panel]:not([class*='Hidden'])")));
+            setFlag(body, 'data-isl-act-ready-body', Boolean(document.querySelector('[data-conversation-content][data-content-phase="hero"][data-isl-act-ready="1"]')));
+            for (const dock of document.querySelectorAll('[data-composer-dock]')) {
+              setFlag(dock, 'data-isl-dock-ready', Boolean(dock.querySelector('[data-isl-dock-status], [data-isl-dock-dom]')));
+              setFlag(dock, 'data-isl-dock-live', Boolean(dock.querySelector('[data-isl-dock-status]:not([data-isl-dock-fallback])')));
+            }
+            for (const node of document.querySelectorAll('[data-composer-card] > div[data-isl-has-mc]')) {
+              setFlag(node, 'data-isl-has-mc', Boolean(node.querySelector('.isl-mcTriggerWrap')));
+            }
+            for (const wrap of document.querySelectorAll('[data-composer-card] .isl-mcTriggerWrap')) {
+              let node = wrap.parentElement;
+              while (node && !node.matches('[data-composer-card]')) {
+                if (node.matches('[data-composer-card] > div')) setFlag(node, 'data-isl-has-mc', true);
+                node = node.parentElement;
+              }
+            }
+            for (const row of document.querySelectorAll('[data-row-key^="session:"]')) {
+              setFlag(row, 'data-isl-pinned', Boolean(row.querySelector("[data-islands-part~='pin-indicator']")));
+            }
+            for (const root of document.querySelectorAll('[aria-label*="推理等级"], [aria-label*="reasoning effort"]')) {
+              const div = root.querySelector(':scope > .scrollable > div:only-child');
+              setFlag(div, 'data-isl-no-button', Boolean(div && !div.querySelector('button')));
+            }
+          };
+          const schedule = () => {
+            if (queued || disposed) return;
+            queued = true;
+            queueMicrotask(() => {
+              queued = false;
+              sync();
+            });
+          };
+          const observer = new MutationObserver(schedule);
+          observer.observe(document.documentElement, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: [
+              'class', 'data-menu-material', 'data-islands-part', 'data-isl-act-ready',
+              'data-trigger-menu', 'data-isl-dock-status', 'data-isl-dock-fallback',
+              'data-isl-dock-dom', 'data-isl-mc-trigger',
+            ],
+          });
+          sync();
+          return () => {
+            disposed = true;
+            observer.disconnect();
+            for (const name of markerNames) {
+              for (const element of document.querySelectorAll(`[${name}]`)) element.removeAttribute(name);
+            }
+          };
+        }
+
+        /*
+         * Large live backdrops are continuously re-blurred while the host
+         * streams responses and moves panels. Keep the layered glass borders,
+         * gradients, highlights and shadows, but suspend the expensive GPU
+         * blur declarations until the plugin is unloaded again.
+         */
+        function suspendBackdropFilters() {
+          const saved = [];
+          const suspend = (style) => {
+            for (const prop of ['backdrop-filter', '-webkit-backdrop-filter']) {
+              const value = style.getPropertyValue(prop);
+              if (typeof value === 'string' && value !== '' && value !== 'none') {
+                saved.push({ style, prop, value, priority: style.getPropertyPriority(prop) });
+                style.removeProperty(prop);
+              }
+            }
+          };
+          const visit = (container) => {
+            for (const rule of container.cssRules ?? []) {
+              if (rule.style) suspend(rule.style);
+              if (rule.cssRules) visit(rule);
+            }
+          };
+          for (const sheet of Array.from(document.styleSheets)) {
+            try { visit(sheet); } catch (error) { /* inaccessible sheet */ }
+          }
+          for (const element of document.querySelectorAll('*')) suspend(element.style);
+          return () => {
+            for (const item of saved) item.style.setProperty(item.prop, item.value, item.priority);
+          };
+        }
         ctx.effect(() => {
           const tag = document.createElement('style');
           tag.dataset.plugin = 'dsh-islands-ui-plus';
@@ -16295,7 +16479,11 @@ body[data-islands-ui][data-ds-dark-theme] [class*='heroWorkspaceRow'] button[cla
           styleTag = tag;
           document.head.appendChild(tag);
           document.head.appendChild(override);
+          pruneRelationalSelectors(tag.sheet);
+          pruneRelationalSelectors(override.sheet);
+          const restoreBackdropFilters = suspendBackdropFilters();
           return () => {
+            restoreBackdropFilters();
             styleTag = null;
             tag.remove();
             override.remove();
@@ -16318,6 +16506,8 @@ body[data-islands-ui][data-ds-dark-theme] [class*='heroWorkspaceRow'] button[cla
              }
           };
         }, 'dsh-islands-ui-plus: stylesheet');
+
+        ctx.effect(() => installRelationalMarkers(), 'dsh-islands-ui-plus: relation markers');
 
         // Mark host nodes before the gate reads them. The walker is the only
         // place that turns a host local class name into a skin part.
