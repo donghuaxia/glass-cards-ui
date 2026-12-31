@@ -8,16 +8,6 @@ publish.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.1.3] — 2026-12-31
-
-### 中文
-
-修复会话切换和流式输出时的卡顿。移除了会让 Chromium 在大量消息更新时反复扫描整个子树的实时 `:has()` 关系选择器，并用明确的 `data-isl-*` 标记保留菜单、输入区、停靠栏与活动面板所需的样式；同时停止叠加多层实时背景模糊。玻璃层次、渐变、描边和投影保留。
-
-### English
-
-Fixed sluggish session switching and streaming. Removed live `:has()` relational selectors that forced Chromium to rescan large subtrees on every message update, replacing the menu, composer, dock and activity-panel hooks with explicit `data-isl-*` markers. Suspended stacked live backdrop blur while retaining the glass layering, gradients, outlines and shadows.
-
 ## [1.1.2] — 2026-12-31
 
 ### 中文
