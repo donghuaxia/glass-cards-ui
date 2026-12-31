@@ -8,6 +8,26 @@ publish.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.2] — 2026-12-31
+
+### 中文
+
+1.1.2 统一深色模式的细边线，让卡片、输入区、菜单与侧栏控件的轮廓更清楚，同时保持原有布局和配色。
+
+**调整**
+
+- **统一的深色模式轮廓线。** 深色模式下，较弱的柔和边线、常规边线、玻璃边缘和输入区描边统一使用与标题栏分隔线相同的、随配色变化的轮廓色。侧栏卡片、会话行、输入区、弹出菜单、胶囊按钮与设置控件不再各自使用强弱不一的低透明度白线。
+- **只改线条，不改变层次。** 保留顶部高光、渐变填充、强调色描边、圆角、模糊和投影；浅色模式继续使用原有边线色值。
+
+### English
+
+Version 1.1.2 unifies the fine outlines in dark mode, making the contours of cards, the composer, menus and sidebar controls easier to read while keeping the existing layout and colours.
+
+**Changed**
+
+- **One dark-mode outline colour.** In dark mode, the softer borders, regular borders, glass edges and composer edge now all use the same palette-aware outline colour as the titlebar separator. Sidebar cards, session rows, the composer, popup menus, pill buttons and settings controls no longer each use a different low-opacity white line.
+- **Lines only, with the layering preserved.** Top highlights, gradient fills, accent borders, radii, blur and elevation stay as they were. Light mode keeps its original border colours.
+
 ## [1.1.1] — 2026-12-30
 
 ### 中文
