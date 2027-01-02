@@ -8,6 +8,48 @@ publish.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.3] — 2027-01-02
+
+### 中文
+
+1.1.3 带来主题启动动画与可保存的开关：每套配色都有对应的手绘场景，开启时在启动阶段播放一次，关闭时直接进入界面；同时精简配色入口并加固开关状态。
+
+**新增**
+
+- **启动主题动画。** 为 13 套配色分别绘制独立的 SVG + CSS 场景和中文题签，沿用当前配色的色彩语言。动画使用合成层变换与透明度，不依赖位图、滤镜或背景模糊；支持系统的「减少动态效果」设置，也可按 `Esc` 或点击提前跳过。
+- **主题动画开关。** Glass Cards UI 设置面板新增独立开关，开启后立即预览一次并持久化，关闭后直接进入界面；状态保存在本地，重新启动应用时仍然有效。
+
+**调整**
+
+- **配色与强调色统一。** 移除自定义强调色入口，强调色由当前主题配色统一决定，保留 13 套完整配色，避免自由调色破坏场景、文字和控件的对比度。
+- **启动动画界面收敛。** 题签只保留主题名称和中文副标题，移除英文品牌标识及多余的装饰样式。
+
+**修复**
+
+- **关闭后仍播放动画。** 启动读取失败时改为默认不播放，切换时直接读取已保存的值，避免冷启动存储尚未就绪或界面状态陈旧时误播。
+- **重载或热更新重复播放。** 每次应用会话只自动播放一次；重载界面或加载更新后的插件不会重播，也不会先后出现新旧两种题签。重新开启开关仍可主动预览，真正重启应用且开关开启时只播放一次。
+- **启动阶段原生标题栏按钮。** 在动画开始退场时立即恢复原生窗口按钮的显示条件，避免工作区已出现但标题栏按钮短暂空白的闪烁。
+
+### English
+
+Version 1.1.3 introduces illustrated theme startup animations and a persistent switch. Each palette now has its own scene that plays once at launch when enabled, while disabling the switch opens the interface directly. Palette controls are simplified and stored preferences are hardened.
+
+**Added**
+
+- **Theme startup animation.** Each of the 13 palettes has an original SVG + CSS scene with a Chinese caption that follows the active colour scheme. Motion uses compositor transforms and opacity only — no bitmaps, filters or backdrop blur. It respects the system reduced-motion preference and can be skipped with `Esc` or a click.
+- **Theme animation switch.** A dedicated toggle in the Glass Cards UI panel previews the animation immediately when switched on and saves the choice. Turn it off to enter the interface directly; the setting survives application restarts.
+
+**Changed**
+
+- **Palette-owned accents.** The free-form custom accent control is retired so each palette owns its accent colour consistently. All 13 palettes remain available, protecting scene, text and control contrast.
+- **Cleaner startup caption.** The caption now shows only the theme title and Chinese subtitle; the English brand label and its extra decorative styling were removed.
+
+**Fixed**
+
+- **Animation playing while switched off.** Startup now fails closed when storage cannot be read, and toggling reads the durable value directly. A cold-boot storage delay or stale interface snapshot can no longer enable playback unexpectedly.
+- **Duplicate playback on reload or hot update.** The story is automatically shown once per application session. Reloading the interface or loading an updated plugin no longer replays it or alternates between old and new captions. Switching the animation back on still previews it on demand, and a real app restart with the switch on plays it exactly once.
+- **Native caption buttons during startup.** Native window buttons are released as soon as the exit fade begins, preventing a brief blank titlebar after the workspace becomes visible.
+
 ## [1.1.2] — 2026-12-31
 
 ### 中文
